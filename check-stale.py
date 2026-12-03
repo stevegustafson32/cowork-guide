@@ -46,6 +46,9 @@ STALE_RULES = {
     "superseded model: Opus 5": re.compile(r"\bOpus 5(?![.\d])"),
     "superseded model: Sonnet 5": re.compile(r"\bSonnet 5(?![.\d])"),
     "superseded model: Fable 5": re.compile(r"\bFable 5(?![.\d])"),
+    "superseded model: Fable 5.1": re.compile(r"\bFable 5\.1\b"),
+    "superseded model: Haiku 4.5": re.compile(r"\bHaiku 4\.5\b"),
+    "computer use is no longer Mac only": re.compile(r"Mac only"),
     "old github.io address": re.compile(r"github\.io/cowork-guide"),
     "double-encoded characters": re.compile(r"[\u0080-\u009f]"),
 }
@@ -64,6 +67,7 @@ STALE_ALLOWED = [
     re.compile(r"SAG-ROLLOUT"),              # generated rollout notice
     re.compile(r"earned one badge"),         # Nov 6, 2026 memory study: models as tested
     re.compile(r"Told to record only failures"),  # same study
+    re.compile(r"level of Fable 5\.1, then the top model"),  # Opus 5.5 launch claim, as dated
 ]
 
 GUIDE_COUNT_RE = re.compile(

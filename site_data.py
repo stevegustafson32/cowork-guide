@@ -106,7 +106,7 @@ COVERS = {
     "prompting.html": Cover("The <i>Prompting</i> Guide", "From search bar to strategic partner. Stop Googling. Start engineering."),
     "beginner.html": Cover("Claude <i>Beginner</i>", "Your first week. The files that turn a chatbot into a partner."),
     "level-2.html": Cover("Claude <i>Advanced</i>", "Skills, plugins, agents, and Claude as your operating system."),
-    "workflows.html": Cover("Claude <i>in Action</i>", "Eight workflows Steve runs every week. Copy them."),
+    "workflows.html": Cover("Claude <i>in Action</i>", "Eight workflows for the work that repeats. Copy them."),
     "claude-code-2.html": Cover("Claude <i>Code 2.0</i>", "Action AI for people who do not write code."),
     "claude-design.html": Cover("Claude <i>Design</i>", "Decks, sites, and one-pagers that look finished."),
     "claude-office.html": Cover("Claude <i>in Office</i>", "Excel, PowerPoint, and PDF, worked on inside the file."),
@@ -165,6 +165,10 @@ ANALYTICS_TOKEN = ""
 # Product changes since the August 2026 edition, oldest first. Every entry
 # was read on the source page on 2026-10-04. Wording stays close to the
 # source; anything the source does not say is left out.
+# Entries added 2026-12-03 were read that day on claude.com/changelog (the
+# listing text) and on the help or blog page each one links to. An entry
+# with no `applied` date is logged but the guides have not been revised
+# for it yet; the page shows "Guide updates in progress."
 CHANGES = [
     Change(
         "2026-08-25",
@@ -199,6 +203,20 @@ CHANGES = [
         "https://claude.com/blog/cowork-built-in-browser",
         ("level-2.html", "claude-everywhere.html"),
         "2026-10-05",
+    ),
+    Change(
+        "2026-08-26",
+        "Compliance API covers Cowork and Claude Code",
+        "Anthropic's Compliance API now covers Cowork across the desktop app, web "
+        "and mobile, and Claude Code in the CLI and desktop app, for Claude "
+        "Enterprise. An August 26 update calls that coverage generally available, "
+        "with Microsoft 365 add-ins in beta; the body of the same post still says "
+        "beta. Not covered: Claude Code on the web, Claude Code through the "
+        "Claude Platform, or sessions on Amazon Bedrock, Google Cloud's Vertex AI "
+        "or Microsoft Foundry.",
+        "https://claude.com/blog/compliance-api-cowork-and-claude-code",
+        ("level-2.html",),
+        "2026-12-03",
     ),
     Change(
         "2026-09-01",
@@ -304,6 +322,16 @@ CHANGES = [
         "2026-10-05",
     ),
     Change(
+        "2026-10-07",
+        "Claude Haiku 5.5",
+        "Anthropic's cheapest and fastest model. It costs around 75% less to run "
+        "than Claude Haiku 4.5, and replaced it in the model selector for Free, "
+        "Pro and Max on October 29.",
+        "https://claude.com/changelog/claude-haiku-5-5",
+        ("beginner.html",),
+        "2026-12-03",
+    ),
+    Change(
         "2026-10-08",
         "Claude Dashboards and Claude Motion",
         "Both in beta. Dashboards connects to a data platform (Amazon Redshift, "
@@ -320,6 +348,15 @@ CHANGES = [
         "2026-10-14",
     ),
     Change(
+        "2026-10-30",
+        "The Max 20x plan is now called Ultra",
+        "Max 20x moved to Ultra automatically with no price change. The Max plan "
+        "includes five times Pro's usage.",
+        "https://claude.com/changelog/ultra-plan",
+        ("beginner.html", "claude-code-2.html"),
+        "2026-12-03",
+    ),
+    Change(
         "2026-11-06",
         "Anthropic measures what memory is worth",
         "Research, not a product change, but it changes the advice. On a long "
@@ -333,5 +370,108 @@ CHANGES = [
         "https://www.anthropic.com/research/components-of-agent-memory",
         ("level-2.html", "beginner.html"),
         "2026-11-12",
+    ),
+    Change(
+        "2026-11-09",
+        "Claude Fable 5.2",
+        "For the hardest, longest-running technical work. Anthropic says it is up "
+        "to 30% faster than Claude Fable 5.1 and 20% cheaper.",
+        "https://claude.com/changelog/claude-fable-5-2-and-mythos-5-2",
+        ("beginner.html",),
+        "2026-12-03",
+    ),
+    Change(
+        "2026-11-10",
+        "Claude Dashboards becomes Claude Data",
+        "Claude Dashboards is generally available under a new name, Claude Data. "
+        "It adds data stories, certified queries, live sharing, design systems, "
+        "caching and tracked changes. Certified queries and live sharing are in "
+        "beta.",
+        "https://claude.com/changelog/claude-data-generally-available",
+        ("workflows.html", "claude-office.html", "claude-design.html", "level-2.html"),
+        "2026-12-03",
+    ),
+    Change(
+        "2026-11-10",
+        "Claude Sheets and Claude Whiteboards",
+        "Both in beta. Sheets builds a spreadsheet from a prompt, with tabs and "
+        "formulas, that you, your team and Claude edit together. Whiteboards is "
+        "one shared board for brainstorming with your team and Claude, which you "
+        "can turn into a doc or a deck.",
+        "https://claude.com/changelog/claude-sheets-beta",
+        ("claude-office.html",),
+    ),
+    Change(
+        "2026-11-12",
+        "Claude Meetings",
+        "In beta. Add Claude to a Google Meet call and it writes notes, answers "
+        "questions and builds docs live with your team.",
+        "https://claude.com/changelog/claude-meetings-beta",
+        ("workflows.html",),
+    ),
+    Change(
+        "2026-11-12",
+        "Unified Claude reaches Team and Enterprise",
+        "Unified Claude, which brings chat and Cowork together in one "
+        "conversation, is generally available on Team plans. On November 16 it "
+        "became the default for eligible existing Enterprise organizations.",
+        "https://claude.com/changelog/unified-claude-team-plans",
+        ("beginner.html",),
+    ),
+    Change(
+        "2026-11-12",
+        "Gmail connector: attachments, and sending",
+        "With the Gmail connector, Claude can now download a file attached to an "
+        "email, such as a PDF or Office file, and work with it. Anthropic's help "
+        "page also lists sending, replying to and forwarding email; outside Auto "
+        "mode, Claude asks for your approval before each of these actions.",
+        "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        ("workflows.html",),
+        "2026-12-03",
+    ),
+    Change(
+        "2026-11-17",
+        "Claude for Outlook",
+        "The Claude add-in for your Outlook inbox and calendar is out of public "
+        "beta and available on all paid plans.",
+        "https://claude.com/changelog/claude-for-outlook-generally-available",
+        ("claude-office.html",),
+    ),
+    Change(
+        "2026-11-20",
+        "One Plugins page",
+        "One Plugins page now replaces the separate Skills, Connectors and "
+        "Plugins tabs on Free, Pro, Max and Ultra plans. It began rolling out to "
+        "Team plans on November 30, with Enterprise to follow.",
+        "https://claude.com/changelog/plugins-page",
+        ("beginner.html", "level-2.html", "claude-plugins.html"),
+    ),
+    Change(
+        "2026-11-20",
+        "Computer use: Windows, and a Team and Enterprise beta",
+        "Computer use is rolling out in beta to Team and Enterprise plans, and "
+        "stays off until an owner turns it on. Anthropic's help page lists it on "
+        "Pro, Max and Ultra in the Claude desktop app for both macOS and Windows.",
+        "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork",
+        ("level-2.html",),
+        "2026-12-03",
+    ),
+    Change(
+        "2026-11-30",
+        "A new Projects, in beta",
+        "The new Projects, where Claude runs related work as parallel threads, is "
+        "in beta on Team and Enterprise plans.",
+        "https://claude.com/changelog/claude-projects-beta-team-enterprise",
+        ("beginner.html",),
+    ),
+    Change(
+        "2026-12-01",
+        "Claude Design has moved into Claude",
+        "Claude Design now lives in Claude. The standalone site at "
+        "claude.ai/design closes on December 14; move or download your projects "
+        "before then.",
+        "https://claude.com/changelog/claude-design-has-moved-into-claude",
+        ("claude-design.html",),
+        "2026-12-03",
     ),
 ]

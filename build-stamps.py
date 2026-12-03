@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Stamp a "Checked <month>" line at the end of every guide section.
+"""Stamp a dated line at the end of every guide section.
 
-The date is the day the page was last revised for a product change
-(site_blocks.page_date, the same source as the hero's SAG-STAMP), unless
-site_data.SECTION_CHECKS names a later date for that one section. The line
-links to the change log. Markup sits between SAG-CHECKED markers as the
+"Checked <month>" appears only where site_data.SECTION_CHECKS records that
+the section was re-read against the product, and that check is no older
+than the page's last revision. Every other section reads "Updated <month>":
+the day its page was last revised for a product change
+(site_blocks.page_date, the same source as the hero's SAG-STAMP). A page
+revision does not prove each section on it was verified, so it does not
+earn the word "Checked". The line links to the change log. Markup sits between SAG-CHECKED markers as the
 last child of each `.accordion[id]`, so a rerun replaces it.
 
     python3 build-stamps.py
@@ -28,9 +31,13 @@ DIV_RE = re.compile(r"<div\b|</div>")
 INDENT = "  "
 
 
-def stamp_html(iso, label):
+CHECKED = "Checked"
+UPDATED = "Updated"
+
+
+def stamp_html(iso, label, verb):
     markup = (
-        f'<p class="sag-checked"><span>Checked <time datetime="{iso}">{label}</time></span>'
+        f'<p class="sag-checked"><span>{verb} <time datetime="{iso}">{label}</time></span>'
         f'<a href="{CHANGELOG_PAGE}">What changed &rarr;</a></p>'
     )
     return markup
@@ -41,6 +48,13 @@ def section_date(page, section_id):
     override = SECTION_CHECKS.get((page, section_id), "")
     iso = max(page_date(page), override)
     return iso
+
+
+def section_verb(page, section_id):
+    """"Checked" when a recorded re-read is at least as new as the page."""
+    override = SECTION_CHECKS.get((page, section_id), "")
+    verb = CHECKED if override and override >= page_date(page) else UPDATED
+    return verb
 
 
 def closing_div(source, open_start):
@@ -65,7 +79,8 @@ def stamp_page(page, source):
     for section in SECTION_RE.finditer(cleaned):
         close = closing_div(cleaned, section.start())
         iso = section_date(page, section.group(1))
-        block = f"\n{INDENT}{START}\n{INDENT}{stamp_html(iso, month_label(iso))}\n{INDENT}{END}\n{INDENT}"
+        verb = section_verb(page, section.group(1))
+        block = f"\n{INDENT}{START}\n{INDENT}{stamp_html(iso, month_label(iso), verb)}\n{INDENT}{END}\n{INDENT}"
         pieces.append(cleaned[cursor:close].rstrip(" "))
         pieces.append(block)
         cursor = close
