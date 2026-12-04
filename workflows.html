@@ -704,7 +704,7 @@
       <div>
         <div class="accordion-label">Workflow 1</div>
         <h2 class="accordion-title">The 6 AM Dispatch</h2>
-        <div class="accordion-subtitle">Queue 5 tasks from your phone before breakfast. Review finished work over coffee.</div>
+        <div class="accordion-subtitle">Queue three tasks from your phone before breakfast. Review finished work over coffee.</div>
       </div>
     </div>
     <div class="accordion-content open">
@@ -724,7 +724,7 @@
         </div>
         <div class="step-card">
           <h4>Claude on Your Phone</h4>
-          <p>Install Claude on your phone. As of the July 2026 mobile release, you can start the whole session from your phone at 6 AM and it runs in the cloud — your Mac can be closed. The catch: a cloud session can't touch your local desktop folders. Route these outputs to a connector (Drive, Notion) if you want to review them on your phone. See the note below.</p>
+          <p>Install Claude on your phone. You can start the whole session from your phone at 6 AM and it runs in the cloud. For anything that uses connectors, your computer can be closed. The catch: a folder on your computer is reachable only while the Claude desktop app is open there. Send outputs to a connector (Drive, Notion) if you want them with the laptop shut. See the note below.</p>
         </div>
 
         <h3>The Prompts</h3>
@@ -740,12 +740,12 @@
 
         <div class="info-box key">
           <strong>Why It Works</strong>
-          You fire 5 tasks from your phone in 5 minutes and they run in the cloud — no Mac left running, no laptop open. You queue, walk away, review outputs over coffee from any device. No waiting. No context switching.
+          You send three tasks from your phone in a few minutes and they run in the cloud. The first two need nothing from your computer. The third sorts a local folder, so pick your computer under Devices when you send it and leave the desktop app open at home. You queue, walk away, review outputs over coffee from any device.
         </div>
 
         <div class="info-box warning">
-          <strong>One-Way Mirror: Where This Work Lives</strong>
-          A session you start on your phone runs in the cloud and shows up everywhere — phone, web, and desktop. But work you do in a <em>local</em> desktop session stays on the desktop; your phone never sees it. Rule of thumb: the cloud is visible everywhere, your desktop is a one-way mirror. So if a task writes to a local folder (like "Today's Work"), you'll only see those files on your Mac. Point the output at a connector — Google Drive, Notion — and the finished work follows you to your phone.
+          <strong>Where This Work Lives</strong>
+          A session you start on your phone runs in the cloud and shows up on every screen. Your folders stay on your computer, and Claude reaches them only while the desktop app is open there. So if a task writes to a local folder (like "Today's Work"), leave the desktop app running, or point the output at a connector such as Google Drive or Notion. Connector output follows you to your phone with the laptop shut. The full rule is in <a href="claude-everywhere.html#one-way-mirror">Claude Everywhere</a>, Step 3.
         </div>
 
         <div class="info-box tip">
@@ -755,7 +755,7 @@
 
         <div class="info-box levelup">
           <strong>Level Up: Turn This Into a Skill</strong>
-          If you're running this dispatch every morning, stop copy-pasting the prompt. Tell Claude: <em>"Build me a skill called 'morning-dispatch' that runs my 5 morning tasks. Read my current dispatch prompt and convert it into a reusable skill with my email rules, content platform, and folder structure baked in."</em> Once it's a skill, one sentence triggers the whole thing, and it gets smarter as your MEMORY.md grows. <span style="font-size: 13px; color: var(--text-dim);">New to skills? See <a href="level-2.html">Claude Advanced</a>, Section 1. Scheduled tasks? Section 6.</span>
+          If you're running this dispatch every morning, stop copy-pasting the prompt. Tell Claude: <em>"Build me a skill called 'morning-dispatch' that runs my three morning tasks. Read my current dispatch prompt and convert it into a reusable skill with my email rules, content platform, and folder structure baked in."</em> Once it's a skill, one sentence triggers the whole thing, and it gets smarter as your MEMORY.md grows. <span style="font-size: 13px; color: var(--text-dim);">New to skills? See <a href="level-2.html">Claude Advanced</a>, Section 1. Scheduled tasks? Section 6.</span>
         </div>
 
         <p style="margin-top: 24px; font-size: 13px; color: var(--text-dim);">Inspired by Christian Pean MD, Techy Surgeon</p>
@@ -823,8 +823,8 @@
         </div>
 
         <div class="info-box key">
-          <strong>These Run in the Cloud — Laptop Can Be Closed</strong>
-          Since the July 2026 release, scheduled tasks run in the cloud on Anthropic's servers. Your Mac can be asleep or shut. The three tasks here are pure-connector (they read Gmail and Calendar and write an HTML briefing), so they fire on schedule and land on your phone whether or not you opened your laptop. The one exception: a task that reads or writes a <em>local</em> desktop folder still needs the Mac awake and the desktop app open, because the cloud can't see your local files.
+          <strong>These Run With the Laptop Closed</strong>
+          Scheduled tasks run on Anthropic's servers, so your computer can be asleep or shut. The three tasks here use only connectors (they read Gmail and Calendar and write an HTML briefing), so they fire on schedule and land on your phone whether or not you opened your laptop. The one exception: a task with a folder on your computer picked runs only while that computer is awake and the desktop app is open. Leave the folder off and the briefing is saved to your Claude account instead.
         </div>
 
         <div class="info-box tip">

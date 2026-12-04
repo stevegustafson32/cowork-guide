@@ -55,6 +55,10 @@ STALE_RULES = {
     "not Anthropic's name: Claude Code 2.0": re.compile(r"Claude Code 2\.0|Code 2\.0</i>"),
     "renamed: Routines are scheduled tasks": re.compile(r"\bRoutines?\b"),
     "retired model: DALL-E": re.compile(r"DALL-E"),
+    "superseded: cloud tasks reach connected folders since Oct 6": re.compile(
+        r"can't touch your local|can't see your local|desktop-only forever"
+        r"|phone will never see it|phone never sees it"
+    ),
     "retired feature taught as current: Dispatch": re.compile(
         r"Click <strong>Dispatch|\(Dispatch\)|with Dispatch for|for Dispatch to work"
         r"|Dispatch (?:maintains|includes|lets you)"

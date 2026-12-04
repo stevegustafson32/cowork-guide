@@ -109,6 +109,10 @@ SECTION_CHECKS = {
     ("claude-writing.html", "cheat-sheet"): "2026-12-03",
     # Rewritten 2026-12-03 from Anthropic's Dispatch and surfaces help pages.
     ("level-2.html", "dispatch-amp-mobile-control"): "2026-12-03",
+    # Rewritten 2026-12-03 for the October 6 cloud change, from the same help pages.
+    ("claude-everywhere.html", "one-way-mirror"): "2026-12-03",
+    ("claude-everywhere.html", "cloud-vs-local"): "2026-12-03",
+    ("claude-everywhere.html", "limits"): "2026-12-03",
 }
 
 # Keyed by guide file. Volume number is the guide's position in GUIDES.
@@ -330,6 +334,18 @@ CHANGES = [
         "https://claude.com/blog/claude-code-mods",
         ("claude-code-2.html", "claude-plugins.html"),
         "2026-10-05",
+    ),
+    Change(
+        "2026-10-06",
+        "Every new task runs in the cloud on Pro, Max and Ultra",
+        "New tasks on Pro, Max and Ultra plans run on Anthropic's servers on every "
+        "screen, and the setting that kept work on your own computer was removed. "
+        "Folders stay on your computer: Claude reaches the ones you have connected "
+        "through the desktop app, only while it is open. Team and Enterprise can "
+        "still run tasks locally.",
+        "https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile",
+        ("claude-everywhere.html", "workflows.html", "beginner.html", "level-2.html"),
+        "2026-12-03",
     ),
     Change(
         "2026-10-07",
