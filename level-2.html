@@ -1042,14 +1042,15 @@ When the user asks you to research a company:
         <h3>The "Come Back to Review" Pattern</h3>
         <p>Combine Computer Use with a task started from your phone:</p>
         <div class="code-block">1. Start the task in the Claude mobile app and choose your computer under Devices.
-2. Claude works on your desktop while you're away.
-3. Your phone gets a notification when it finishes or needs your go-ahead.
-4. You review the result when you're back at your desk.</div>
+2. Approve each app when Claude asks.
+3. Claude works on your desktop while you're away.
+4. Your phone gets a notification when it finishes or needs your go-ahead.
+5. You review the result when you're back at your desk.</div>
         <p style="margin-top: 8px; font-size: 15px; color: var(--text-dim);">This works when the desktop app is open on a Mac or Windows computer that is awake. Export a deck to PDF and attach it to a calendar invite while you're at lunch.</p>
 
         <div class="info-box warning">
           <strong>Limitations & Safety</strong>
-          Runs in the Claude desktop app on macOS 14 or later and on Windows, on Pro, Max, and Ultra plans. Team and Enterprise have it in beta, rolling out gradually and off until an owner turns it on (Anthropic's <a href="https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans" target="_blank" rel="noopener">setup page</a>). On those plans it works only in the new Claude experience, the one with no Chat / Cowork switch. Claude asks permission per app before interacting. Browsers are read-only via Computer Use (use Claude in Chrome or the built-in browser instead for clicking and typing in web apps). Terminals and IDEs allow clicking but not typing (use the built-in Bash tool instead). In Computer Use, Claude won't enter passwords, execute trades, or move money on your behalf.
+          Runs in the Claude desktop app on macOS 14 or later and on Windows, on Pro, Max, and Ultra plans. Team and Enterprise have it in beta, rolling out gradually and off until an owner turns it on (Anthropic's <a href="https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans" target="_blank" rel="noopener">setup page</a>). On those plans it works only in the new Claude experience, the one with no Chat / Cowork switch. Claude asks permission per app before interacting. In browsers, and in many trading and crypto apps, it can look but not click or type (use Claude in Chrome or the built-in browser for web apps). In terminals and code editors it can click and scroll but not type, and a click can still run code. Computer use also reaches past the folders you connected: through an approved app, Claude can open, change or delete files anywhere, and deletion protection does not cover it. Claude is trained to avoid typing passwords and card numbers and to avoid trading, but <a href="https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork" target="_blank" rel="noopener">Anthropic says</a> these safeguards are not perfect. Block the apps that hold your money or your records.
         </div>
       </div>
     </div>
@@ -1635,49 +1636,48 @@ When the user asks you to research a company:
           Anthropic's <a href="https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork" target="_blank" rel="noopener">help page</a> says Dispatch turns off account by account, with a notice seven days before yours goes. New users cannot get it. The steps below are what Anthropic points people to instead.
         </div>
 
-        <p>Start a task in the Claude mobile app and it runs on Anthropic's servers, so it keeps going with your laptop closed. Each task is its own session, and you can open it later from the web or the desktop app.</p>
+        <p>Start a task in the Claude mobile app and it runs on Anthropic's servers, so it keeps going with your laptop closed. Each task is its own session, and you can open it later from the web or the desktop app. Files Claude creates are saved to your Claude account, so you can preview them on the phone.</p>
 
         <h3>How to Start a Task From Your Phone</h3>
         <div class="step-card highlighted">
           <h3>3 Steps</h3>
-          <p>1. Update the Claude app on your phone (iOS or Android) to the latest version<br>
-          2. Describe the task in a new conversation. If your app still shows the Chat / Cowork switch, pick the Cowork side first<br>
-          3. Put the phone away. Claude sends a notification when it finishes or needs your go-ahead</p>
+          <p>1. Update the Claude app on your phone (iOS or Android) to the latest version.<br>
+          2. Describe the task in a new conversation. If your app still shows the Chat / Cowork switch, pick the Cowork side first.<br>
+          3. Send it. Claude sends a notification when it finishes or needs your go-ahead.</p>
         </div>
 
         <h3>When the Task Needs Your Computer</h3>
-        <p>The connectors on your account work from the phone. Files in a local folder, your browser and your desktop apps are different. Those need the Claude desktop app open on a computer that is awake. In the mobile app, choose that computer under <strong>Devices</strong> when you start the task. Claude asks before it uses a folder. If the desktop app is closed, the session keeps running but cannot reach your files.</p>
+        <p>Connectors such as Gmail and Drive work from the phone. A local folder, your browser, your desktop apps and any connector that runs on your computer are different. Those need the Claude desktop app open on a computer that is awake. In the mobile app, choose that computer under <strong>Devices</strong> when you start the task. Claude asks before it uses a folder. If the desktop app is closed, the session keeps running but cannot reach your files.</p>
+        <p>Set this up at your desk first. Connect the folder you want Claude to reach. For tasks that drive desktop apps, open the desktop app's <strong>Settings &rarr; Capabilities</strong> (on some versions, Settings &rarr; System) and turn on <strong>Enable computer use</strong>. Claude asks you to approve each app the first time it uses it in a session, so expect that request on your phone before the work starts.</p>
+        <p>On Team and Enterprise, tasks that drive desktop apps run only where there is no Chat / Cowork switch, and only after an owner turns computer use on.</p>
 
         <h3>What Changes From Dispatch</h3>
         <div class="two-col">
           <div class="step-card">
             <h3>Laptop Closed</h3>
-            <p>Dispatch needed your computer awake for every task. Now that applies only to tasks that touch local files, local connectors, the browser or desktop apps. Everything else runs in the cloud.</p>
+            <p>Dispatch needed your computer awake for every task. On Pro, Max and Ultra every new task now runs in the cloud. The computer has to be awake only when the task touches something on it.</p>
           </div>
           <div class="step-card">
             <h3>No Single Thread</h3>
-            <p>Dispatch kept one running conversation. Now each task is its own session, and Anthropic says the replacements "don't match Dispatch feature for feature." One option it lists is the new Projects, in beta and still rolling out: message a project from your phone and connect a folder on your computer.</p>
+            <p>Dispatch kept one running conversation. Now each task is its own session, and Anthropic says the replacements "don't match Dispatch feature for feature." Memory still carries over, because cloud tasks share the memory you use in chat. One option Anthropic lists is the new Projects, in beta and still rolling out: message a project from your phone and connect a folder on your computer.</p>
           </div>
           <div class="step-card">
-            <h3>Fire &amp; Forget</h3>
-            <p>"Export the pitch deck as PDF and attach it to my 2pm meeting invite." Pick your computer under Devices and send it. Claude opens the app and does both while your phone is in your pocket.</p>
+            <h3>Send It and Leave</h3>
+            <p>"Export the pitch deck as PDF and attach it to my 2pm meeting invite." Pick your computer under Devices and send it. Approve the app when Claude asks, then put the phone away. Anthropic notes that complex computer-use tasks sometimes need a second try.</p>
           </div>
           <div class="step-card">
             <h3>The 6 AM Pattern</h3>
-            <p>Morning work belongs in a scheduled task now. It runs in the cloud with no device online, and the results are on your phone before you sit down. Setup is in <a href="workflows.html#the-6-am-dispatch">Claude in Action</a>, Workflow 1.</p>
+            <p>Morning work belongs in a scheduled task now. A task that only uses connectors runs with no device online. A task tied to a folder on your computer runs only while that computer is awake with the desktop app open. Setup is in <a href="workflows.html#the-essential-three-scheduled-tasks-starter">Claude in Action</a>, Workflow 2.</p>
           </div>
         </div>
 
         <h3>If You Used Dispatch</h3>
-        <p>Save your history once the notice appears. On the computer you used with Dispatch, open the desktop app, go to <strong>Settings &rarr; Desktop app</strong> and find the <strong>Dispatch is going away</strong> card. "Copy to project" (Pro, Max and Ultra) puts your memory, your chat history and a list of your scheduled tasks into a private project. "Download files" saves the same three as a zip. Anthropic keeps both buttons there for at least 30 days after your notice.</p>
-        <p>Then check your scheduled tasks. Any you created in Dispatch that still live on your computer stop when Dispatch does. The copy in the project is only a list, so set those up again as scheduled tasks.</p>
-
-        <h3>Mobile App Updates (March 2026)</h3>
-        <p>The Claude mobile app now supports <strong>fully interactive applications</strong>, live charts, sketch diagrams, and shareable visual assets rendered directly in mobile conversations. It also integrates with work tools like <strong>Figma</strong>, <strong>Canva</strong>, and <strong>Amplitude</strong> from your phone.</p>
+        <p>Save your history once the notice appears. On the computer you used with Dispatch, open the desktop app, go to <strong>Settings &rarr; Desktop app</strong> and find the <strong>Dispatch is going away</strong> card. "Copy to project" (Pro, Max and Ultra) puts your memory, your chat history and a list of your scheduled tasks into a private project called "Claude Dispatch". Work inside that project to pick up where you left off. "Download files" saves the same three as a zip, and it is the only choice on Team, Enterprise and Free accounts. Anthropic keeps both buttons there for at least 30 days after your notice.</p>
+        <p>Then open <strong>Scheduled</strong> in the sidebar. Tasks that already moved to the cloud are still there and still running. Any you created in Dispatch that still live on your computer stop when Dispatch does. Recreate only the ones that are missing.</p>
 
         <div class="info-box warning">
           <strong>Requirements &amp; Limitations</strong>
-          Tasks from the web and the mobile app run on Pro, Max, Ultra and Team plans (beta on Team), and on Enterprise once an owner enables it. Local files, the browser and computer use need the desktop app open on a computer that is awake and online. On Team and Enterprise, Computer access must also be turned on for the organization before a phone can reach a computer. Claude Code has its own Remote Control, and this change does not touch it.
+          Tasks from the web and the mobile app run on Pro, Max, Ultra and Team plans (beta on Team), and on Enterprise once an owner enables it. Anything on your computer needs the desktop app open there, with the computer awake and online. On Team and Enterprise, Computer access must also be turned on for the organization before a phone can reach a computer. Claude Code has its own Remote Control, and this change does not touch it.
         </div>
 
         <div class="info-box tip">
