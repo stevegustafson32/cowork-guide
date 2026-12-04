@@ -118,6 +118,15 @@ SECTION_CHECKS = {
     # Rebuilt 2026-12-04 on a Google Drive folder, from Anthropic's Google
     # Workspace connectors, file creation and surfaces help pages.
     ("workflows.html", "the-6-am-dispatch"): "2026-12-04",
+    # Freshness audit 2026-12-04. Section 1 against Anthropic's prompting best
+    # practices and Wispr Flow's site and help page; no edit.
+    ("prompting.html", "stop-googling-start-prompting"): "2026-12-04",
+    # Against arXiv:2512.05858 (full text), the ACL Anthology record for Zheng
+    # et al. and Anthropic's prompting best practices; three sentences fixed.
+    ("prompting.html", "enhance-the-role"): "2026-12-04",
+    # No product claims. Advice re-read against Anthropic's prompting best
+    # practices ("Be clear and direct"); no edit.
+    ("prompting.html", "enhance-the-task"): "2026-12-04",
 }
 
 # Keyed by guide file. Volume number is the guide's position in GUIDES.
