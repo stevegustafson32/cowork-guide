@@ -55,6 +55,10 @@ STALE_RULES = {
     "not Anthropic's name: Claude Code 2.0": re.compile(r"Claude Code 2\.0|Code 2\.0</i>"),
     "renamed: Routines are scheduled tasks": re.compile(r"\bRoutines?\b"),
     "retired model: DALL-E": re.compile(r"DALL-E"),
+    "retired feature taught as current: Dispatch": re.compile(
+        r"Click <strong>Dispatch|\(Dispatch\)|with Dispatch for|for Dispatch to work"
+        r"|Dispatch (?:maintains|includes|lets you)"
+    ),
     "old github.io address": re.compile(r"github\.io/cowork-guide"),
     "double-encoded characters": re.compile(r"[\u0080-\u009f]"),
 }

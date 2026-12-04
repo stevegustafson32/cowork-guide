@@ -107,6 +107,8 @@ SECTION_CHECKS = {
     ("claude-writing.html", "six-laws"): "2026-12-03",
     ("claude-writing.html", "sniff-tests"): "2026-12-03",
     ("claude-writing.html", "cheat-sheet"): "2026-12-03",
+    # Rewritten 2026-12-03 from Anthropic's Dispatch and surfaces help pages.
+    ("level-2.html", "dispatch-amp-mobile-control"): "2026-12-03",
 }
 
 # Keyed by guide file. Volume number is the guide's position in GUIDES.
@@ -462,6 +464,17 @@ CHANGES = [
         "stays off until an owner turns it on. Anthropic's help page lists it on "
         "Pro, Max and Ultra in the Claude desktop app for both macOS and Windows.",
         "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork",
+        ("level-2.html",),
+        "2026-12-03",
+    ),
+    Change(
+        "2026-11-30",
+        "Dispatch is being retired",
+        "Anthropic's help page, last updated November 30, says Dispatch turns off "
+        "account by account with seven days' notice and is closed to new users. "
+        "Start tasks from the Claude mobile app instead, and pick your computer "
+        "under Devices when a task needs local files or apps.",
+        "https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork",
         ("level-2.html",),
         "2026-12-03",
     ),

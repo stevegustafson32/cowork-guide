@@ -692,7 +692,7 @@
       <a class="toc-item toc-link" href="#file-power-moves"><span class="toc-num">11</span> File Power Moves</a>
       <a class="toc-item toc-link" href="#domain-playbooks"><span class="toc-num">12</span> Domain Playbooks</a>
       <a class="toc-item toc-link" href="#enterprise-team-features"><span class="toc-num">13</span> Enterprise & Teams</a>
-      <a class="toc-item toc-link" href="#dispatch-amp-mobile-control"><span class="toc-num">14</span> Dispatch & Mobile</a>
+      <a class="toc-item toc-link" href="#dispatch-amp-mobile-control"><span class="toc-num">14</span> Work From Your Phone</a>
       <a class="toc-item toc-link" href="#advanced-resources"><span class="toc-num">15</span> Advanced Resources</a>
     </div>
   </div>
@@ -1040,16 +1040,16 @@ When the user asks you to research a company:
         </table>
 
         <h3>The "Come Back to Review" Pattern</h3>
-        <p>Combine Computer Use with Dispatch for fire-and-forget workflows:</p>
-        <div class="code-block">1. Send a task from your phone (Dispatch)
-2. Add: "Text me when it's done."
-3. Claude works on your desktop while you're away.
-4. You review the result on your Mac when you're back.</div>
-        <p style="margin-top: 8px; font-size: 15px; color: var(--text-dim);">This works for any Computer Use task. Export a deck to PDF, attach it to a calendar invite, organize files, all while you're at lunch.</p>
+        <p>Combine Computer Use with a task started from your phone:</p>
+        <div class="code-block">1. Start the task in the Claude mobile app and choose your computer under Devices.
+2. Claude works on your desktop while you're away.
+3. Your phone gets a notification when it finishes or needs your go-ahead.
+4. You review the result when you're back at your desk.</div>
+        <p style="margin-top: 8px; font-size: 15px; color: var(--text-dim);">This works when the desktop app is open on a Mac or Windows computer that is awake. Export a deck to PDF and attach it to a calendar invite while you're at lunch.</p>
 
         <div class="info-box warning">
           <strong>Limitations & Safety</strong>
-          Runs in the Claude desktop app on macOS 14 or later and on Windows, on Pro, Max, and Ultra plans. Team and Enterprise have it in beta once an owner turns it on. Claude asks permission per app before interacting. Browsers are read-only via Computer Use (use Claude in Chrome or the built-in browser instead for clicking and typing in web apps). Terminals and IDEs allow clicking but not typing (use the built-in Bash tool instead). In Computer Use, Claude won't enter passwords, execute trades, or move money on your behalf.
+          Runs in the Claude desktop app on macOS 14 or later and on Windows, on Pro, Max, and Ultra plans. Team and Enterprise have it in beta, rolling out gradually and off until an owner turns it on (Anthropic's <a href="https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans" target="_blank" rel="noopener">setup page</a>). On those plans it works only in the new Claude experience, the one with no Chat / Cowork switch. Claude asks permission per app before interacting. Browsers are read-only via Computer Use (use Claude in Chrome or the built-in browser instead for clicking and typing in web apps). Terminals and IDEs allow clicking but not typing (use the built-in Bash tool instead). In Computer Use, Claude won't enter passwords, execute trades, or move money on your behalf.
         </div>
       </div>
     </div>
@@ -1617,14 +1617,14 @@ When the user asks you to research a company:
   <!-- /SAG-CHECKED:END -->
   </div>
 
-  <!-- ACCORDION 13: DISPATCH & MOBILE -->
+  <!-- ACCORDION 13: WORK FROM YOUR PHONE (anchor keeps the old Dispatch slug) -->
   <div class="accordion" id="dispatch-amp-mobile-control">
     <div class="accordion-header">
       <span class="accordion-badge">14</span>
       <div style="flex: 1;">
         <div class="accordion-label">Section 14</div>
-        <h2 class="accordion-title">Dispatch &amp; Mobile Control</h2>
-        <div class="accordion-subtitle">Control your desktop Claude from your phone. Your desktop does the work.</div>
+        <h2 class="accordion-title">Work From Your Phone</h2>
+        <div class="accordion-subtitle">Dispatch is going away. Here is what replaces it.</div>
       </div>
       <span class="accordion-chevron"></span>
     </div>
@@ -1632,46 +1632,52 @@ When the user asks you to research a company:
       <div class="accordion-body section">
         <div class="info-box warning">
           <strong>Dispatch Is Being Retired</strong>
-          Anthropic's <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">desktop docs</a> now say Dispatch is on its way out and closed to new users. If it is already in your sidebar, the steps below still describe it. If it is not, skip to <a href="claude-everywhere.html">Claude Everywhere</a>, which covers starting work from your phone.
+          Anthropic's <a href="https://support.claude.com/en/articles/13947068-assign-tasks-from-anywhere-in-claude-cowork" target="_blank" rel="noopener">help page</a> says Dispatch turns off account by account, with a notice seven days before yours goes. New users cannot get it. The steps below are what Anthropic points people to instead.
         </div>
 
-        <p><strong>Dispatch</strong> is a persistent thread between your phone and your desktop Claude. Send a task from anywhere, the airport, a meeting, your kid's soccer game, and Claude executes it on your Mac using your files, connectors, and plugins. The task runs on your Mac, not in a cloud session.</p>
+        <p>Start a task in the Claude mobile app and it runs on Anthropic's servers, so it keeps going with your laptop closed. Each task is its own session, and you can open it later from the web or the desktop app.</p>
 
-        <h3>How to Set It Up</h3>
+        <h3>How to Start a Task From Your Phone</h3>
         <div class="step-card highlighted">
-          <h3>4 Steps</h3>
-          <p>1. Open Claude Desktop app on your Mac<br>
-          2. Click <strong>Dispatch</strong> in the left sidebar<br>
-          3. Connect your phone (iOS or Android) via the Claude mobile app<br>
-          4. Send a task from anywhere. Come back to finished work.</p>
+          <h3>3 Steps</h3>
+          <p>1. Update the Claude app on your phone (iOS or Android) to the latest version<br>
+          2. Describe the task in a new conversation. If your app still shows the Chat / Cowork switch, pick the Cowork side first<br>
+          3. Put the phone away. Claude sends a notification when it finishes or needs your go-ahead</p>
         </div>
 
-        <h3>What Makes Dispatch Powerful</h3>
+        <h3>When the Task Needs Your Computer</h3>
+        <p>The connectors on your account work from the phone. Files in a local folder, your browser and your desktop apps are different. Those need the Claude desktop app open on a computer that is awake. In the mobile app, choose that computer under <strong>Devices</strong> when you start the task. Claude asks before it uses a folder. If the desktop app is closed, the session keeps running but cannot reach your files.</p>
+
+        <h3>What Changes From Dispatch</h3>
         <div class="two-col">
           <div class="step-card">
-            <h3>Persistent Context</h3>
-            <p>Unlike starting a new session, Dispatch maintains a single continuous thread. Claude retains context from your previous tasks, no re-explaining.</p>
+            <h3>Laptop Closed</h3>
+            <p>Dispatch needed your computer awake for every task. Now that applies only to tasks that touch local files, local connectors, the browser or desktop apps. Everything else runs in the cloud.</p>
           </div>
           <div class="step-card">
-            <h3>Full Desktop Access</h3>
-            <p>Since March 2026, Dispatch includes Computer Use. Claude can open apps, move files, fill forms, and navigate your desktop while you're away.</p>
+            <h3>No Single Thread</h3>
+            <p>Dispatch kept one running conversation. Now each task is its own session, and Anthropic says the replacements "don't match Dispatch feature for feature." One option it lists is the new Projects, in beta and still rolling out: message a project from your phone and connect a folder on your computer.</p>
           </div>
           <div class="step-card">
             <h3>Fire &amp; Forget</h3>
-            <p>"Export the pitch deck as PDF and attach it to my 2pm meeting invite." Send it, pocket your phone. Claude opens the app, exports, attaches. Done.</p>
+            <p>"Export the pitch deck as PDF and attach it to my 2pm meeting invite." Pick your computer under Devices and send it. Claude opens the app and does both while your phone is in your pocket.</p>
           </div>
           <div class="step-card">
             <h3>The 6 AM Pattern</h3>
-            <p>Queue up 5 tasks before breakfast. Review the results over coffee. Entire morning routines, email summaries, calendar prep, report generation, handled before you sit down.</p>
+            <p>Morning work belongs in a scheduled task now. It runs in the cloud with no device online, and the results are on your phone before you sit down. Setup is in <a href="workflows.html#the-6-am-dispatch">Claude in Action</a>, Workflow 1.</p>
           </div>
         </div>
 
+        <h3>If You Used Dispatch</h3>
+        <p>Save your history once the notice appears. On the computer you used with Dispatch, open the desktop app, go to <strong>Settings &rarr; Desktop app</strong> and find the <strong>Dispatch is going away</strong> card. "Copy to project" (Pro, Max and Ultra) puts your memory, your chat history and a list of your scheduled tasks into a private project. "Download files" saves the same three as a zip. Anthropic keeps both buttons there for at least 30 days after your notice.</p>
+        <p>Then check your scheduled tasks. Any you created in Dispatch that still live on your computer stop when Dispatch does. The copy in the project is only a list, so set those up again as scheduled tasks.</p>
+
         <h3>Mobile App Updates (March 2026)</h3>
-        <p>The Claude mobile app now supports <strong>fully interactive applications</strong>, live charts, sketch diagrams, and shareable visual assets rendered directly in mobile conversations. It also integrates with work tools like <strong>Figma</strong>, <strong>Canva</strong>, and <strong>Amplitude</strong> from your phone. Combined with Dispatch, this means you can review designs, build interactive dashboards, approve assets, and trigger desktop work from anywhere.</p>
+        <p>The Claude mobile app now supports <strong>fully interactive applications</strong>, live charts, sketch diagrams, and shareable visual assets rendered directly in mobile conversations. It also integrates with work tools like <strong>Figma</strong>, <strong>Canva</strong>, and <strong>Amplitude</strong> from your phone.</p>
 
         <div class="info-box warning">
           <strong>Requirements &amp; Limitations</strong>
-          Available on Pro and Max plans. Your Mac must be awake and Claude Desktop must be open for Dispatch to work. Single thread only, one task at a time. If your Mac is asleep, the task runs when you open the lid. Desktop must be connected to the internet.
+          Tasks from the web and the mobile app run on Pro, Max, Ultra and Team plans (beta on Team), and on Enterprise once an owner enables it. Local files, the browser and computer use need the desktop app open on a computer that is awake and online. On Team and Enterprise, Computer access must also be turned on for the organization before a phone can reach a computer. Claude Code has its own Remote Control, and this change does not touch it.
         </div>
 
         <div class="info-box tip">
@@ -1682,7 +1688,7 @@ When the user asks you to research a company:
     </div>
 
   <!-- SAG-CHECKED:START — generated by build-stamps.py, do not hand-edit -->
-  <p class="sag-checked"><span>Updated <time datetime="2026-12-03">December 2026</time></span><a href="whats-changed.html">What changed &rarr;</a></p>
+  <p class="sag-checked"><span>Checked <time datetime="2026-12-03">December 2026</time></span><a href="whats-changed.html">What changed &rarr;</a></p>
   <!-- /SAG-CHECKED:END -->
   </div>
 
