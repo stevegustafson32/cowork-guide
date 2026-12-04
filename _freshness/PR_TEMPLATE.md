@@ -11,13 +11,17 @@ Merging this publishes it to stevesaiguide.com. Nothing here is live yet.
 For each edit:
 
 - **page.html, section title**
-  - Was: "the sentence as it reads on the live site"
+  - Was: "the sentence as it reads on `main`"
   - Now: "the sentence in this request"
   - Source: link, with the fact in your own words (quote at most 15 words)
 
 ## Logged, guides not yet changed
 
 Changes added to the change log whose guide edits are not in this request, and why.
+
+## Read and skipped
+
+Count by reason (`api`, `admin`, `developer`, `specialty`, `minor`). Name every `specialty` and `minor` item with its link, so Steve can overrule a skip. The full list is the diff of `_freshness/skipped.json`.
 
 ## Sections audited
 

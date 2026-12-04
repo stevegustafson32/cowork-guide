@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Watch the official pages this site depends on and report what changed.
 
-Two kinds of source:
-  feeds  - Anthropic's change log, release notes, blog and news index.
-  cited  - every Anthropic or Claude page a guide links to. When one of
-           these changes, the sections that cite it may now be wrong.
+Three things are watched:
+  feeds     - Anthropic's change log, articles, news and Claude Code log.
+  cited     - every Anthropic or Claude page a guide links to. When one of
+              these changes, the sections that cite it may now be wrong.
+  unlogged  - entries on Anthropic's change log that are neither in
+              site_data.CHANGES nor in _freshness/skipped.json. Each one
+              has to be logged or skipped, with a reason, by the run.
 
 Each run fetches every source, reduces it to its visible text, and compares
 that text with the last accepted copy. Copies live OUTSIDE the repo (the
@@ -25,6 +28,7 @@ import os
 import re
 import shutil
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -33,15 +37,22 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from site_data import CHANGES  # noqa: E402
+
 STATE_ENV = "SAG_FRESHNESS_STATE"
 DEFAULT_STATE = "~/.stevesaiguide-freshness"
+CHANGELOG_URL = "https://claude.com/changelog"
 FEEDS = (
-    "https://claude.com/changelog",
-    "https://support.claude.com/en/articles/12138966-release-notes",
-    "https://claude.com/blog",
+    CHANGELOG_URL,
+    "https://claude.com/resources/articles",
     "https://www.anthropic.com/news",
     "https://code.claude.com/docs/en/changelog",
 )
+CHANGELOG_SLUG_RE = re.compile(r'href="(?:https://claude\.com)?/changelog/([a-z0-9-]+)"')
+CHANGELOG_MAX_PAGES = 6
+SKIPPED_FILE = Path(__file__).resolve().parent / "skipped.json"
 SOURCE_HOSTS = (
     "support.claude.com", "code.claude.com", "docs.claude.com",
     "platform.claude.com", "claude.com", "www.anthropic.com", "anthropic.com",
@@ -54,7 +65,9 @@ SKIPPED_TAGS = ("script", "style", "noscript", "svg", "template")
 VOLATILE_RE = re.compile(r"^(Updated (today|yesterday|over .* ago|this week|.* ago)|\d+ min read)$", re.I)
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 TIMEOUT_SECONDS = 30
-WORKERS = 8
+FETCH_ATTEMPTS = 3
+RETRY_PAUSE_SECONDS = 2
+WORKERS = 4
 DIFF_LINE_LIMIT = 80
 STATUS_NEW, STATUS_CHANGED, STATUS_SAME, STATUS_UNREACHABLE = "new", "changed", "same", "unreachable"
 
@@ -140,18 +153,72 @@ def all_sources(root=ROOT):
     return sources
 
 
-def fetch(url):
-    """(text, error). One of them is empty."""
+def fetch_once(url):
+    """(html, error) from one attempt."""
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    text, error = "", ""
+    html, error = "", ""
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
-            text = page_text(response.read().decode("utf-8", errors="replace"))
+            html = response.read().decode("utf-8", errors="replace")
     except (urllib.error.URLError, TimeoutError, OSError) as exc:
         error = f"{type(exc).__name__}: {exc}"
+    return html, error
+
+
+def fetch_html(url):
+    """(html, error), retrying a dropped connection."""
+    html, error = "", ""
+    for attempt in range(FETCH_ATTEMPTS):
+        html, error = fetch_once(url)
+        if html:
+            break
+        time.sleep(RETRY_PAUSE_SECONDS * (attempt + 1))
+    return html, error
+
+
+def fetch(url):
+    """(text, error). One of them is empty."""
+    html, error = fetch_html(url)
+    text = page_text(html) if html else ""
     if not text and not error:
         error = "empty page"
     return text, error
+
+
+def changelog_slugs(html):
+    """Entry slugs on one change-log page, in page order, once each."""
+    slugs = list(dict.fromkeys(CHANGELOG_SLUG_RE.findall(html)))
+    return slugs
+
+
+def logged_slugs(changes=CHANGES):
+    """Slugs of change-log entries the site has already logged."""
+    marker = "/changelog/"
+    slugs = {c.source.rstrip("/").split(marker)[-1] for c in changes if marker in c.source}
+    return slugs
+
+
+def skipped_slugs(path=SKIPPED_FILE):
+    """Slugs a past run read and chose not to log."""
+    slugs = set(json.loads(path.read_text(encoding="utf-8"))) if path.exists() else set()
+    return slugs
+
+
+def unlogged_entries(known, fetch_page=fetch_html):
+    """Change-log entry URLs nobody has ruled on, newest first.
+
+    Walks back a page at a time and stops at the first page that holds
+    nothing new, so a quiet week costs one fetch.
+    """
+    found = []
+    for page in range(1, CHANGELOG_MAX_PAGES + 1):
+        html, _error = fetch_page(f"{CHANGELOG_URL}?page={page}")
+        fresh = [slug for slug in changelog_slugs(html) if slug not in known and slug not in found]
+        if not fresh:
+            break
+        found += fresh
+    urls = [f"{CHANGELOG_URL}/{slug}" for slug in found]
+    return urls
 
 
 def slug(url):
@@ -207,10 +274,13 @@ def render_entry(entry):
     return block
 
 
-def render_report(entries):
-    """Markdown report: counts, then every source that needs a look."""
+def render_report(entries, unlogged):
+    """Markdown report: counts, then everything that needs a look."""
     counts = {s: sum(e["status"] == s for e in entries) for s in (STATUS_CHANGED, STATUS_NEW, STATUS_UNREACHABLE, STATUS_SAME)}
-    parts = [f"# Freshness watch, {date.today().isoformat()}", "", ", ".join(f"{n} {s}" for s, n in counts.items())]
+    summary = ", ".join(f"{n} {s}" for s, n in counts.items()) + f", {len(unlogged)} unlogged change-log entries"
+    parts = [f"# Freshness watch, {date.today().isoformat()}", "", summary]
+    if unlogged:
+        parts += ["", f"## Unlogged change-log entries ({len(unlogged)})", "", "Log each in site_data.CHANGES or add it to _freshness/skipped.json with a reason.", "", *unlogged]
     for status in (STATUS_CHANGED, STATUS_UNREACHABLE, STATUS_NEW):
         chosen = [e for e in entries if e["status"] == status]
         if chosen:
@@ -221,7 +291,7 @@ def render_report(entries):
 
 
 def run_watch(state, root=ROOT):
-    """Fetch and compare every source; write the report; return entries."""
+    """Fetch and compare every source; write the report."""
     pending = state / "pending"
     if pending.exists():
         shutil.rmtree(pending)
@@ -230,9 +300,10 @@ def run_watch(state, root=ROOT):
     items = list(all_sources(root).items())
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         entries = list(pool.map(lambda item: check_one(item, state), items))
-    (state / "report.json").write_text(json.dumps(entries, indent=1), encoding="utf-8")
-    (state / "report.md").write_text(render_report(entries), encoding="utf-8")
-    return entries
+    unlogged = unlogged_entries(logged_slugs() | skipped_slugs())
+    (state / "report.json").write_text(json.dumps({"sources": entries, "unlogged": unlogged}, indent=1), encoding="utf-8")
+    (state / "report.md").write_text(render_report(entries, unlogged), encoding="utf-8")
+    return entries, unlogged
 
 
 def accept(state):
@@ -253,8 +324,8 @@ def main():
         print(f"accepted {accept(state)} pages as the baseline in {state}/snapshots")
         code = 0
     else:
-        entries = run_watch(state)
-        print(render_report(entries).split("\n")[2])
+        entries, unlogged = run_watch(state)
+        print(render_report(entries, unlogged).split("\n")[2])
         print(f"report: {state}/report.md")
         code = 0
     return code

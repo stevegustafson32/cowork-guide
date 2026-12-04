@@ -22,6 +22,9 @@ SITE_URL = "https://stevesaiguide.com/"
 HOME_PAGE = "index.html"
 UPPER = "upper"
 PENDING_NOTE = "Guide updates in progress."
+# A change that is true of the product and needs no guide edit: `applied`
+# is set and `pages` is empty.
+NO_GUIDE_NOTE = "No guide change needed."
 
 # Sitemap priority: home, the two entry guides, other guides, the rest.
 HOME_PRIORITY = "1.0"
@@ -76,7 +79,12 @@ def render_rollout(variant):
 def guide_links(change):
     links = [f'<a href="{page}">{GUIDE_TITLES[page]}</a>'
              for page in change.pages if page in GUIDE_TITLES]
-    return "Updated in: " + ", ".join(links) + "." if change.applied and links else PENDING_NOTE
+    note = PENDING_NOTE
+    if change.applied and links:
+        note = "Updated in: " + ", ".join(links) + "."
+    elif change.applied:
+        note = NO_GUIDE_NOTE
+    return note
 
 
 def render_change(change):

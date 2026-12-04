@@ -85,6 +85,40 @@ class CompareTest(unittest.TestCase):
         self.assertEqual(len(diff), watch.DIFF_LINE_LIMIT + 1)
 
 
+class UnloggedTest(unittest.TestCase):
+    PAGES = {
+        1: '<a href="/changelog/new-one">a</a><a href="/changelog/new-one">again</a><a href="/changelog/logged">b</a>',
+        2: '<a href="https://claude.com/changelog/skipped">c</a><a href="/changelog/older-new">d</a>',
+        3: '<a href="/changelog/logged">b</a>',
+        4: '<a href="/changelog/never-reached">e</a>',
+    }
+
+    def fetch_page(self, url):
+        page = int(url.split("page=")[1])
+        self.fetched.append(page)
+        return self.PAGES.get(page, ""), ""
+
+    def test_lists_entries_nobody_ruled_on_and_stops_at_a_page_with_nothing_new(self):
+        self.fetched = []
+        urls = watch.unlogged_entries({"logged", "skipped"}, self.fetch_page)
+        self.assertEqual(
+            urls,
+            ["https://claude.com/changelog/new-one", "https://claude.com/changelog/older-new"],
+        )
+        self.assertEqual(self.fetched, [1, 2, 3])
+
+    def test_logged_slugs_come_from_change_sources(self):
+        class Change:
+            def __init__(self, source):
+                self.source = source
+
+        changes = [Change("https://claude.com/changelog/ultra-plan/"), Change("https://support.claude.com/en/articles/1-a")]
+        self.assertEqual(watch.logged_slugs(changes), {"ultra-plan"})
+
+    def test_a_missing_skip_file_means_nothing_skipped(self):
+        self.assertEqual(watch.skipped_slugs(Path("/nonexistent/skipped.json")), set())
+
+
 class AcceptTest(unittest.TestCase):
     def test_accept_promotes_pending_pages_to_the_baseline(self):
         with tempfile.TemporaryDirectory() as folder:
