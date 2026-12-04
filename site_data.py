@@ -113,6 +113,9 @@ SECTION_CHECKS = {
     ("claude-everywhere.html", "one-way-mirror"): "2026-12-03",
     ("claude-everywhere.html", "cloud-vs-local"): "2026-12-03",
     ("claude-everywhere.html", "limits"): "2026-12-03",
+    # Rebuilt 2026-12-04 on a Google Drive folder, from Anthropic's Google
+    # Workspace connectors, file creation and surfaces help pages.
+    ("workflows.html", "the-6-am-dispatch"): "2026-12-04",
 }
 
 # Keyed by guide file. Volume number is the guide's position in GUIDES.

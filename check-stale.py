@@ -63,6 +63,7 @@ STALE_RULES = {
         r"Click <strong>Dispatch|\(Dispatch\)|with Dispatch for|for Dispatch to work"
         r"|Dispatch (?:maintains|includes|lets you)"
     ),
+    "renamed 2026-12-04: Workflow 1 is The Morning Review": re.compile(r"6 AM</i> Dispatch|6 AM Dispatch"),
     "old github.io address": re.compile(r"github\.io/cowork-guide"),
     "double-encoded characters": re.compile(r"[\u0080-\u009f]"),
 }
