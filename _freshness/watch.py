@@ -50,7 +50,8 @@ FEEDS = (
     "https://www.anthropic.com/news",
     "https://code.claude.com/docs/en/changelog",
 )
-CHANGELOG_SLUG_RE = re.compile(r'href="(?:https://claude\.com)?/changelog/([a-z0-9-]+)"')
+CHANGELOG_LINK_RE = re.compile(r'<a\b[^>]*href="(?:https://claude\.com)?/changelog/([a-z0-9-]+)"[^>]*>(.*?)</a>', re.S)
+TAG_RE = re.compile(r"<[^>]+>")
 CHANGELOG_MAX_PAGES = 6
 SKIPPED_FILE = Path(__file__).resolve().parent / "skipped.json"
 SOURCE_HOSTS = (
@@ -60,7 +61,8 @@ SOURCE_HOSTS = (
 CITING_FILES = ("*.html", "site_data.py")
 URL_RE = re.compile(r"https?://[^\s\"'<>)\\]+")
 SECTION_RE = re.compile(r'<div class="accordion" id="([^"]+)">')
-SKIPPED_TAGS = ("script", "style", "noscript", "svg", "template")
+# Menus and footers change for reasons that have nothing to do with the page.
+SKIPPED_TAGS = ("script", "style", "noscript", "svg", "template", "nav", "header", "footer")
 # Lines that change on every fetch and say nothing about the product.
 VOLATILE_RE = re.compile(r"^(Updated (today|yesterday|over .* ago|this week|.* ago)|\d+ min read)$", re.I)
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -185,10 +187,14 @@ def fetch(url):
     return text, error
 
 
-def changelog_slugs(html):
-    """Entry slugs on one change-log page, in page order, once each."""
-    slugs = list(dict.fromkeys(CHANGELOG_SLUG_RE.findall(html)))
-    return slugs
+def changelog_entries(html):
+    """{slug: title} for one change-log page, in page order."""
+    entries = {}
+    for slug, inner in CHANGELOG_LINK_RE.findall(html):
+        title = " ".join(TAG_RE.sub(" ", inner).split())
+        if title and slug not in entries:
+            entries[slug] = title
+    return entries
 
 
 def logged_slugs(changes=CHANGES):
@@ -205,20 +211,20 @@ def skipped_slugs(path=SKIPPED_FILE):
 
 
 def unlogged_entries(known, fetch_page=fetch_html):
-    """Change-log entry URLs nobody has ruled on, newest first.
+    """Change-log entries nobody has ruled on, newest first, as "title | url".
 
     Walks back a page at a time and stops at the first page that holds
     nothing new, so a quiet week costs one fetch.
     """
-    found = []
+    found = {}
     for page in range(1, CHANGELOG_MAX_PAGES + 1):
         html, _error = fetch_page(f"{CHANGELOG_URL}?page={page}")
-        fresh = [slug for slug in changelog_slugs(html) if slug not in known and slug not in found]
+        fresh = {slug: title for slug, title in changelog_entries(html).items() if slug not in known and slug not in found}
         if not fresh:
             break
-        found += fresh
-    urls = [f"{CHANGELOG_URL}/{slug}" for slug in found]
-    return urls
+        found.update(fresh)
+    lines = [f"{title} | {CHANGELOG_URL}/{slug}" for slug, title in found.items()]
+    return lines
 
 
 def slug(url):

@@ -21,7 +21,7 @@ Changes added to the change log whose guide edits are not in this request, and w
 
 ## Read and skipped
 
-Count by reason (`api`, `admin`, `developer`, `specialty`, `minor`). Name every `specialty` and `minor` item with its link, so Steve can overrule a skip. The full list is the diff of `_freshness/skipped.json`.
+Count by reason (`api`, `admin`, `developer`, `specialty`, `minor`, `duplicate`). Name every `specialty` item with its link, and any `minor` item a reader might expect to see, so Steve can overrule a skip. The full list is the diff of `_freshness/skipped.json`.
 
 ## Sections audited
 

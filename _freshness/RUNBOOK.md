@@ -65,6 +65,7 @@ modes, plan mode, scheduled tasks, computer use).
   Claude for Manufacturing and the like). Name it in the pull request so
   Steve can decide to cover it.
 - `minor`: true and in scope, too small to log. Say what it is.
+- `duplicate`: already logged from another source page. Name the entry.
 
 Claude Code releases run to hundreds of lines. Read only the lines that
 name the desktop app, permission modes, plan mode, scheduled tasks,
@@ -107,8 +108,13 @@ the study found is wrong and gets fixed.
    - This request carries the guide edit: `applied` is today.
    - The guides are already true and need no edit: `pages=()` and
      `applied` is today. The page shows "No guide change needed."
+   - The guides were revised for it before it was logged: list those
+     pages and set `applied` to the day of that revision.
    - The guides need work this run did not do: leave `applied` empty and
      say why in the pull request. The page shows "Guide updates in progress."
+   When a source adds facts to a change already logged (a new date, a
+   plan added), update that entry's body, keep its `date`, and say so in
+   the pull request.
 3. Guide edits: change the fewest sentences that make the page true.
    - Keep every section id and anchor. Old links must still land.
    - Never edit between `SAG-` marker comments. Those blocks are generated.

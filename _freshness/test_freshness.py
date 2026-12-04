@@ -14,7 +14,7 @@ import watch  # noqa: E402
 
 PAGE = (
     "<html><head><style>p{color:red}</style><script>var nonce='abc123'</script></head>"
-    "<body><h1>Use  connectors</h1><p>Updated over a week ago</p>"
+    "<body><nav><a>Pricing</a></nav><h1>Use  connectors</h1><p>Updated over a week ago</p>"
     "<p>Claude asks before each action.</p><svg><text>icon</text></svg></body></html>"
 )
 GUIDE = (
@@ -87,8 +87,8 @@ class CompareTest(unittest.TestCase):
 
 class UnloggedTest(unittest.TestCase):
     PAGES = {
-        1: '<a href="/changelog/new-one">a</a><a href="/changelog/new-one">again</a><a href="/changelog/logged">b</a>',
-        2: '<a href="https://claude.com/changelog/skipped">c</a><a href="/changelog/older-new">d</a>',
+        1: '<a href="/changelog/new-one"><h3>A  new one</h3></a><a href="/changelog/new-one">again</a><a href="/changelog/logged">b</a>',
+        2: '<a href="https://claude.com/changelog/skipped">c</a><a class="x" href="/changelog/older-new">Older</a>',
         3: '<a href="/changelog/logged">b</a>',
         4: '<a href="/changelog/never-reached">e</a>',
     }
@@ -103,7 +103,7 @@ class UnloggedTest(unittest.TestCase):
         urls = watch.unlogged_entries({"logged", "skipped"}, self.fetch_page)
         self.assertEqual(
             urls,
-            ["https://claude.com/changelog/new-one", "https://claude.com/changelog/older-new"],
+            ["A new one | https://claude.com/changelog/new-one", "Older | https://claude.com/changelog/older-new"],
         )
         self.assertEqual(self.fetched, [1, 2, 3])
 
