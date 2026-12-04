@@ -25,6 +25,17 @@ After adding a guide or changing its cover line in `site_data.COVERS`, also run 
 - `site_data.py` holds the guide order, the app list, and the dated log of product changes. Add or reorder a guide there, then run the three commands.
 - Homepage guide cards in `index.html` are written by hand. The lint checks their order and section counts.
 
+## Weekly freshness check
+
+`_freshness/` holds a pipeline that watches Anthropic's official pages, drafts the updates they call for, and opens one pull request for Steve to approve. Merging is the only way a draft reaches the site. The steps are in `_freshness/RUNBOOK.md`.
+
+- `watch.py` fetches the change log, the blog, and every Anthropic page a guide cites, and reports which ones changed since the last accepted run. Page copies stay outside the repo, in `~/.stevesaiguide-freshness`.
+- `audit_queue.py` names the sections that have gone longest without a recorded check.
+- `sitecheck.py` fails on unbalanced divs, repeated ids and dead anchors that `main` does not already have.
+- `test_freshness.py` tests all three.
+
+GitHub Pages does not serve folders that start with an underscore.
+
 ## Preview
 
 ```bash
