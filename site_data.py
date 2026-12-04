@@ -97,8 +97,16 @@ class Cover(NamedTuple):
 # not a logged product change.
 SECTION_CHECKS = {
     ("prompting.html", "enhance-the-output"): "2026-11-12",
-    ("prompting.html", "what-not-to-do"): "2026-11-12",
-    ("prompting.html", "recursive-iterative-prompting"): "2026-11-12",
+    # December 2026 source check: each section below was re-read against
+    # Anthropic's prompting guidance or the papers it cites, then revised.
+    ("prompting.html", "the-minimum-viable-prompt"): "2026-12-03",
+    ("prompting.html", "frameworks-that-actually-work"): "2026-12-03",
+    ("prompting.html", "what-not-to-do"): "2026-12-03",
+    ("prompting.html", "psychological-forcing-functions"): "2026-12-03",
+    ("prompting.html", "recursive-iterative-prompting"): "2026-12-03",
+    ("claude-writing.html", "six-laws"): "2026-12-03",
+    ("claude-writing.html", "sniff-tests"): "2026-12-03",
+    ("claude-writing.html", "cheat-sheet"): "2026-12-03",
 }
 
 # Keyed by guide file. Volume number is the guide's position in GUIDES.
