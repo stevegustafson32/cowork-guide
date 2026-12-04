@@ -49,6 +49,9 @@ STALE_RULES = {
     "superseded model: Fable 5.1": re.compile(r"\bFable 5\.1\b"),
     "superseded model: Haiku 4.5": re.compile(r"\bHaiku 4\.5\b"),
     "computer use is no longer Mac only": re.compile(r"Mac only"),
+    "menu path moved to the Plugins page": re.compile(
+        r"Customize(?:</strong>)?(?: &rarr;|,| in the sidebar)"
+    ),
     "old github.io address": re.compile(r"github\.io/cowork-guide"),
     "double-encoded characters": re.compile(r"[\u0080-\u009f]"),
 }

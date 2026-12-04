@@ -445,6 +445,7 @@ CHANGES = [
         "Team plans on November 30, with Enterprise to follow.",
         "https://claude.com/changelog/plugins-page",
         ("beginner.html", "level-2.html", "claude-plugins.html"),
+        "2026-12-03",
     ),
     Change(
         "2026-11-20",
