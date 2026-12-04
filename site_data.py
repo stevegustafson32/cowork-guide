@@ -197,6 +197,9 @@ ANALYTICS_TOKEN = ""
 # listing text) and on the help or blog page each one links to. An entry
 # with no `applied` date is logged but the guides have not been revised
 # for it yet; the page shows "Guide updates in progress."
+# Entries added 2026-12-04 by the freshness run were read that day on each
+# entry's own change-log page. Empty `pages` with an `applied` date means
+# the guides needed no edit; the page shows "No guide change needed."
 CHANGES = [
     Change(
         "2026-08-25",
@@ -362,6 +365,18 @@ CHANGES = [
         "2026-12-03",
     ),
     Change(
+        "2026-10-06",
+        "Claude inside Google Docs, Sheets and Slides",
+        "The Claude for Google Workspace add-on is in public beta on all paid "
+        "plans. It opens Claude in a sidebar next to your doc, sheet or deck, where "
+        "Claude reads the open file and makes changes in it. In the default Ask "
+        "before edits mode, each change waits for your approval. New Google Docs, "
+        "Sheets and Slides connectors, also in beta, work the other way: start in "
+        "Claude, and it creates and edits your Google files from the chat.",
+        "https://claude.com/changelog/claude-for-google-workspace-beta",
+        ("claude-office.html",),
+    ),
+    Change(
         "2026-10-07",
         "Claude Haiku 5.5",
         "Anthropic's cheapest and fastest model. It costs around 75% less to run "
@@ -388,6 +403,17 @@ CHANGES = [
         "2026-10-14",
     ),
     Change(
+        "2026-10-08",
+        "Claude Docs, Slides and Design are out of beta",
+        "Claude Docs, Claude Slides and Claude Design are out of beta and available "
+        "on every plan, including Free. You can share with people outside your "
+        "organization if your admin allows it. On Enterprise, Anthropic set the "
+        "three to turn on by default on October 15.",
+        "https://claude.com/changelog/docs-slides-design-out-of-beta",
+        (),
+        "2026-12-04",
+    ),
+    Change(
         "2026-10-30",
         "The Max 20x plan is now called Ultra",
         "Max 20x moved to Ultra automatically with no price change. The Max plan "
@@ -395,6 +421,19 @@ CHANGES = [
         "https://claude.com/changelog/ultra-plan",
         ("beginner.html", "claude-code-2.html"),
         "2026-12-03",
+    ),
+    Change(
+        "2026-11-02",
+        "Connect a personal Microsoft account",
+        "You can connect your own Outlook.com, Hotmail, Live or MSN account to "
+        "Claude on Free, Pro, Max and Ultra plans, with no admin. Claude can then "
+        "search your mail and files, draft and send email, manage your calendar, "
+        "and create or update files in OneDrive. On the web, add the Microsoft 365 "
+        "connector and choose Personal account. A personal account does not include "
+        "SharePoint, Teams, shared mailboxes or inbox rules.",
+        "https://claude.com/changelog/microsoft-365-personal-accounts",
+        (),
+        "2026-12-04",
     ),
     Change(
         "2026-11-06",
@@ -442,6 +481,20 @@ CHANGES = [
         ("claude-office.html",),
     ),
     Change(
+        "2026-11-10",
+        "Connectors can open the whole tool in Claude",
+        "Where a connector supports it, you can open the whole tool in Claude, "
+        "beside your conversation or in full screen, instead of a small live view. "
+        "Ask Claude to change a page, row or file you have open, and the change "
+        "appears in the tool; you approve those actions the same way you approve a "
+        "connector's. You can pin the tools you use most to your sidebar and the + "
+        "menu. It is rolling out on the web and in the desktop app on all plans, "
+        "once your account has the new Claude that brings chat and Cowork together.",
+        "https://claude.com/changelog/interactive-connectors-full-tool",
+        (),
+        "2026-12-04",
+    ),
+    Change(
         "2026-11-12",
         "Claude Meetings",
         "In beta. Add Claude to a Google Meet call and it writes notes, answers "
@@ -468,6 +521,17 @@ CHANGES = [
         "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
         ("workflows.html",),
         "2026-12-03",
+    ),
+    Change(
+        "2026-11-13",
+        "Share a project thread by link",
+        "In beta on Pro and Max plans, you can share a thread from a personal "
+        "project by link. A thread stays private until you share it. Anyone who "
+        "opens the link must be signed in and can only read the thread, and viewers "
+        "cannot see attachments.",
+        "https://claude.com/changelog/share-threads-by-link",
+        (),
+        "2026-12-04",
     ),
     Change(
         "2026-11-17",
@@ -498,6 +562,43 @@ CHANGES = [
         "2026-12-03",
     ),
     Change(
+        "2026-11-24",
+        "Claude Sonnet 4.6 leaves the model selector on December 8",
+        "On December 8, 2026, Claude Sonnet 4.6 leaves the model selector in chat "
+        "and Cowork on Free, Pro, Max and Ultra plans. Nothing is deleted, and your "
+        "Sonnet 4.6 chats start moving to Claude Sonnet 5.5 or your default model "
+        "as you continue them. Some chats, tasks and scheduled tasks will not "
+        "switch on their own, so pick Sonnet 5.5 in each one before December 8. "
+        "Claude Code and Team and Enterprise plans are not part of this change.",
+        "https://claude.com/changelog/claude-sonnet-4-6-leaves-the-model-selector",
+        (),
+        "2026-12-04",
+    ),
+    Change(
+        "2026-11-24",
+        "Install an artifact as a desktop app",
+        "In beta, you can install a Claude artifact as a desktop app on Mac or "
+        "Windows, with its own icon and window. Select Install as app in the "
+        "artifact's menu in Claude Desktop. It is available on all plans. On Team "
+        "plans it is on by default, though some organizations start with it off; on "
+        "Enterprise plans it is off until an Owner turns it on.",
+        "https://claude.com/changelog/install-claude-artifacts-as-apps",
+        (),
+        "2026-12-04",
+    ),
+    Change(
+        "2026-11-24",
+        "MCP servers can deliver skills",
+        "In beta, an MCP server can bring its own skills alongside its tools. It is "
+        "on by default on Pro, Max and Ultra plans, in Claude and in Claude Code "
+        "2.1.331 or later; for Team and Enterprise members it stays off until an "
+        "Owner turns it on. The desktop app does not support skills from "
+        "connectors. A server can change its skills at any time, and a skill can "
+        "direct Claude to run code, so use servers you trust.",
+        "https://claude.com/changelog/mcp-servers-now-deliver-skills",
+        ("claude-plugins.html",),
+    ),
+    Change(
         "2026-11-30",
         "Dispatch is being retired",
         "Anthropic's help page, last updated November 30, says Dispatch turns off "
@@ -525,5 +626,17 @@ CHANGES = [
         "https://claude.com/changelog/claude-design-has-moved-into-claude",
         ("claude-design.html",),
         "2026-12-03",
+    ),
+    Change(
+        "2026-12-01",
+        "Claude on Apple Watch",
+        "You can talk with Claude from your wrist: start a new voice conversation "
+        "or approve actions. Claude for Apple Watch is available on Free, Pro, Max, "
+        "Ultra, Team and Enterprise plans; on Enterprise it is off by default and "
+        "an owner can turn it on. To start, update Claude on your iPhone, then open "
+        "Claude on your watch with your iPhone nearby.",
+        "https://claude.com/changelog/claude-comes-to-apple-watch",
+        (),
+        "2026-12-04",
     ),
 ]
