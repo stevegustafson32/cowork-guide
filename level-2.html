@@ -568,7 +568,7 @@
             <a class="sag-g" role="menuitem" href="beginner.html"><em>02</em><span>Claude Beginner</span><i>35 min</i></a>
             <a class="sag-g active" role="menuitem" href="level-2.html"><em>03</em><span>Claude Advanced</span><i>50 min</i></a>
             <a class="sag-g" role="menuitem" href="workflows.html"><em>04</em><span>Claude in Action</span><i>30 min</i></a>
-            <a class="sag-g" role="menuitem" href="claude-code-2.html"><em>05</em><span>Claude Code 2.0</span><i>40 min</i></a>
+            <a class="sag-g" role="menuitem" href="claude-code-2.html"><em>05</em><span>Claude Code for Non-Coders</span><i>40 min</i></a>
             <a class="sag-g" role="menuitem" href="claude-design.html"><em>06</em><span>Claude Design</span><i>35 min</i></a>
             <a class="sag-g" role="menuitem" href="claude-office.html"><em>07</em><span>Claude in Office</span><i>30 min</i></a>
             <a class="sag-g" role="menuitem" href="claude-writing.html"><em>08</em><span>Claude Writing</span><i>25 min</i></a>
@@ -613,7 +613,7 @@
         <a href="beginner.html"><em>02</em>Claude Beginner<small>35 min</small></a>
         <a href="level-2.html" class="active"><em>03</em>Claude Advanced<small>50 min</small></a>
         <a href="workflows.html"><em>04</em>Claude in Action<small>30 min</small></a>
-        <a href="claude-code-2.html"><em>05</em>Claude Code 2.0<small>40 min</small></a>
+        <a href="claude-code-2.html"><em>05</em>Claude Code for Non-Coders<small>40 min</small></a>
         <a href="claude-design.html"><em>06</em>Claude Design<small>35 min</small></a>
         <a href="claude-office.html"><em>07</em>Claude in Office<small>30 min</small></a>
         <a href="claude-writing.html"><em>08</em>Claude Writing<small>25 min</small></a>
@@ -933,8 +933,8 @@ When the user asks you to research a company:
             <p>Claude fills forms using context it already has. "Fill out this vendor registration form using our company details." Works with any web form.</p>
           </div>
           <div class="step-card">
-            <h3>Web Scraping & Data Extraction</h3>
-            <p>"Go to LinkedIn and pull the last 20 posts from these 5 people into a spreadsheet." Claude navigates, reads, extracts, and organizes.</p>
+            <h3>Data Extraction From Pages</h3>
+            <p>"Open the county's public filings page and pull the last 20 entries into a spreadsheet." Claude navigates, reads, extracts, and organizes. Check a site's terms first. LinkedIn and many others bar automated collection, and the account at risk is yours.</p>
           </div>
           <div class="step-card">
             <h3>GIF Recording</h3>
@@ -1193,8 +1193,8 @@ When the user asks you to research a company:
         </div>
 
         <div class="info-box warning">
-          <strong>The 15-20 Message Rule</strong>
-          Long conversations are token furnaces. After 15-20 messages, you're spending more tokens re-reading history than generating new output. When a session gets long: ask Claude to summarize everything important, copy that summary, open a new session, paste it as your first message. Clean slate, full context, fraction of the cost. Pro tip: at the end of a session, prompt "Write a session-notes.md with the key decisions and next steps." Next session, start with "Read session-notes.md first."
+          <strong>Start Fresh When a Chat Gets Long</strong>
+          Long conversations are token furnaces. Claude rereads the whole history on every turn, so each message costs more than the one before. My rule of thumb is 15 to 20 messages. When a session gets long: ask Claude to summarize everything important, copy that summary, open a new session, paste it as your first message. Clean slate, full context, fraction of the cost. Pro tip: at the end of a session, prompt "Write a session-notes.md with the key decisions and next steps." Next session, start with "Read session-notes.md first."
         </div>
 
         <h3>Multi-Project Isolation</h3>
@@ -1415,12 +1415,12 @@ When the user asks you to research a company:
         <p>When Claude encounters a task that can be broken into independent pieces, it automatically spawns <strong>sub-agents</strong>, parallel workers that execute simultaneously. This is one of the most powerful features most people never discover.</p>
 
         <h3>How It Works</h3>
-        <p>Say you ask: "Research these 8 companies and create a competitive matrix." Instead of researching them one by one (slow), Claude spawns 8 parallel agents that each research one company simultaneously. Results come back in minutes instead of an hour.</p>
+        <p>Say you ask: "Research these 8 companies and create a competitive matrix." Instead of researching them one by one (slow), Claude spawns 8 parallel agents that each research one company simultaneously. The matrix comes back sooner, and it costs more tokens.</p>
 
         <h3>When to Trigger Parallel Agents</h3>
         <div class="step-card highlighted">
-          <h3>The Magic Phrase: "Use parallel agents wherever possible"</h3>
-          <p>Include this in your request when the task involves multiple independent workstreams. Claude will automatically identify what can run in parallel and split the work. You can also include this in your Personal Preferences or CLAUDE.md so Claude always looks for parallelization opportunities.</p>
+          <h3>Ask for It When the Pieces Are Independent</h3>
+          <p>Five companies to research. Twelve files to summarize. Say so in the request: "Research these in parallel, one agent per company." Keep that line out of your Personal Preferences and CLAUDE.md. Anthropic's <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">prompting guidance</a> warns that Claude can overuse subagents, and every agent spends its own tokens.</p>
         </div>
 
         <h3>Great Tasks for Parallel Agents</h3>
@@ -1630,6 +1630,11 @@ When the user asks you to research a company:
     </div>
     <div class="accordion-content">
       <div class="accordion-body section">
+        <div class="info-box warning">
+          <strong>Dispatch Is Being Retired</strong>
+          Anthropic's <a href="https://code.claude.com/docs/en/desktop" target="_blank" rel="noopener">desktop docs</a> now say Dispatch is on its way out and closed to new users. If it is already in your sidebar, the steps below still describe it. If it is not, skip to <a href="claude-everywhere.html">Claude Everywhere</a>, which covers starting work from your phone.
+        </div>
+
         <p><strong>Dispatch</strong> is a persistent thread between your phone and your desktop Claude. Send a task from anywhere, the airport, a meeting, your kid's soccer game, and Claude executes it on your Mac using your files, connectors, and plugins. The task runs on your Mac, not in a cloud session.</p>
 
         <h3>How to Set It Up</h3>

@@ -52,6 +52,9 @@ STALE_RULES = {
     "menu path moved to the Plugins page": re.compile(
         r"Customize(?:</strong>)?(?: &rarr;|,| in the sidebar)"
     ),
+    "not Anthropic's name: Claude Code 2.0": re.compile(r"Claude Code 2\.0|Code 2\.0</i>"),
+    "renamed: Routines are scheduled tasks": re.compile(r"\bRoutines?\b"),
+    "retired model: DALL-E": re.compile(r"DALL-E"),
     "old github.io address": re.compile(r"github\.io/cowork-guide"),
     "double-encoded characters": re.compile(r"[\u0080-\u009f]"),
 }
@@ -71,6 +74,9 @@ STALE_ALLOWED = [
     re.compile(r"earned one badge"),         # Nov 6, 2026 memory study: models as tested
     re.compile(r"Told to record only failures"),  # same study
     re.compile(r"level of Fable 5\.1, then the top model"),  # Opus 5.5 launch claim, as dated
+    re.compile(r"A note on the name"),       # says why the guide dropped "2.0"
+    re.compile(r"called these Routines"),    # dated history: the old name
+    re.compile(r"Older guides name DALL-E 3"),  # says the model is gone
 ]
 
 GUIDE_COUNT_RE = re.compile(

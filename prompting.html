@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Prompting Guide - From Search Bar to Strategic Partner</title>
-<meta name="description" content="Stop Googling prompts. Eleven prompting frameworks, research citations, and the prompt audit most people skip. Practical, and cited.">
+<meta name="description" content="Stop Googling prompts. One framework, the research on what works, and the prompt audit most people skip. Practical, and cited.">
 <link rel="canonical" href="https://stevesaiguide.com/prompting.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -13,14 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Steve's AI Guide">
 <meta property="og:title" content="The Prompting Guide - From Search Bar to Strategic Partner">
-<meta property="og:description" content="Stop Googling prompts. Eleven prompting frameworks, research citations, and the prompt audit most people skip. Practical, and cited.">
+<meta property="og:description" content="Stop Googling prompts. One framework, the research on what works, and the prompt audit most people skip. Practical, and cited.">
 <meta property="og:url" content="https://stevesaiguide.com/prompting.html">
 <meta property="og:image" content="https://stevesaiguide.com/assets/og-prompting.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Prompting Guide - From Search Bar to Strategic Partner">
-<meta name="twitter:description" content="Stop Googling prompts. Eleven prompting frameworks, research citations, and the prompt audit most people skip. Practical, and cited.">
+<meta name="twitter:description" content="Stop Googling prompts. One framework, the research on what works, and the prompt audit most people skip. Practical, and cited.">
 <meta name="twitter:image" content="https://stevesaiguide.com/assets/og-prompting.png">
 <link rel="stylesheet" href="design-system.css?v=ac98dedb">
 <style>
@@ -784,7 +784,7 @@
             <a class="sag-g" role="menuitem" href="beginner.html"><em>02</em><span>Claude Beginner</span><i>35 min</i></a>
             <a class="sag-g" role="menuitem" href="level-2.html"><em>03</em><span>Claude Advanced</span><i>50 min</i></a>
             <a class="sag-g" role="menuitem" href="workflows.html"><em>04</em><span>Claude in Action</span><i>30 min</i></a>
-            <a class="sag-g" role="menuitem" href="claude-code-2.html"><em>05</em><span>Claude Code 2.0</span><i>40 min</i></a>
+            <a class="sag-g" role="menuitem" href="claude-code-2.html"><em>05</em><span>Claude Code for Non-Coders</span><i>40 min</i></a>
             <a class="sag-g" role="menuitem" href="claude-design.html"><em>06</em><span>Claude Design</span><i>35 min</i></a>
             <a class="sag-g" role="menuitem" href="claude-office.html"><em>07</em><span>Claude in Office</span><i>30 min</i></a>
             <a class="sag-g" role="menuitem" href="claude-writing.html"><em>08</em><span>Claude Writing</span><i>25 min</i></a>
@@ -829,7 +829,7 @@
         <a href="beginner.html"><em>02</em>Claude Beginner<small>35 min</small></a>
         <a href="level-2.html"><em>03</em>Claude Advanced<small>50 min</small></a>
         <a href="workflows.html"><em>04</em>Claude in Action<small>30 min</small></a>
-        <a href="claude-code-2.html"><em>05</em>Claude Code 2.0<small>40 min</small></a>
+        <a href="claude-code-2.html"><em>05</em>Claude Code for Non-Coders<small>40 min</small></a>
         <a href="claude-design.html"><em>06</em>Claude Design<small>35 min</small></a>
         <a href="claude-office.html"><em>07</em>Claude in Office<small>30 min</small></a>
         <a href="claude-writing.html"><em>08</em>Claude Writing<small>25 min</small></a>
@@ -915,7 +915,7 @@
       </a>
       <a class="toc-item toc-link" href="#frameworks-that-actually-work">
         <div class="toc-num">3</div>
-        <span>Frameworks That Actually Work</span>
+        <span>What to Add to RTO</span>
       </a>
       <a class="toc-item toc-link" href="#enhance-the-role">
         <div class="toc-num">4</div>
@@ -1060,7 +1060,7 @@ TASK: [Specific action verb] + [clear scope] + [constraints].
 OUTPUT: Format as [structure]. Include [requirements]. Keep to [length].</div>
 
         <h3>Why It Works</h3>
-        <p>When you specify a role, you activate a whole pattern of knowledge in the AI model. The AI was trained on text from countless perspectives. By saying "You are a senior recruiter," you're lighting up that specific region of the model. Then you tell it exactly what to do. Then you tell it how to package the answer. Done.</p>
+        <p>A role does not make the model know more. <a href="#enhance-the-role">Section 4</a> walks through the 2025 studies that tested it. What a role does is set the voice and the angle. Anthropic's <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">guidance</a> says it "focuses Claude's behavior and tone." Then you tell it exactly what to do. Then you tell it how to package the answer. Task and output carry most of the weight.</p>
 
         <h3>Good vs Bad Examples</h3>
 
@@ -1081,7 +1081,7 @@ OUTPUT: Format as [structure]. Include [requirements]. Keep to [length].</div>
         <div class="step-card">
           <div class="step-num">2.1</div>
           <h3>Breaking Down the Good Example</h3>
-          <p><strong>ROLE:</strong> Senior recruiter at Fortune 500 tech, this activates expertise-specific patterns</p>
+          <p><strong>ROLE:</strong> Senior recruiter at Fortune 500 tech, this sets the voice and whose eyes the resume is read through</p>
           <p><strong>TASK:</strong> Review resume, identify 3 weakest points, rewrite using STAR, this is concrete and bounded</p>
           <p><strong>OUTPUT:</strong> Before/after table, this controls the format and makes comparison easy</p>
         </div>
@@ -1107,7 +1107,7 @@ OUTPUT: Format as [structure]. Include [requirements]. Keep to [length].</div>
           <strong>Take the Coach With You</strong>
           The <code>prompt-coach</code> skill does this review inside Claude: paste a prompt, ask it to coach it, and get a score and a rewrite. <a href="stevesaiguide-skills.zip" download>Download stevesaiguide-skills.zip</a>, then in Claude go to <b>Plugins</b>, <b>Add</b>, <b>Upload plugin</b>. It holds two short skills and nothing else. Run the <a href="claude-plugins.html#five-minute-check">five-minute check</a> on it like any other plugin.
         </div>
-        <p style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted);">Once you've mastered RTO, the frameworks in Section 3 will make much more sense.</p>
+        <p style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted);">Once RTO is a habit, Section 3 adds the three things worth bolting onto it.</p>
       </div>
     </div>
 
@@ -1121,107 +1121,74 @@ OUTPUT: Format as [structure]. Include [requirements]. Keep to [length].</div>
     <div class="accordion-header">
       <div class="accordion-badge">3</div>
       <div style="flex: 1;">
-        <div class="accordion-label">PROMPT FRAMEWORKS</div>
-        <h2 class="accordion-title">Frameworks That Actually Work</h2>
-        <div class="accordion-subtitle">RTO is the floor. These frameworks raise the ceiling.</div>
+        <div class="accordion-label">BEYOND RTO</div>
+        <h2 class="accordion-title">What to Add to RTO</h2>
+        <div class="accordion-subtitle">RTO is the floor. Three additions have evidence behind them.</div>
       </div>
     </div>
     <div class="accordion-content">
       <div class="accordion-body section">
-        <p>RTO is simple and effective for most tasks. But there are other frameworks designed for specific challenges. Here are the ones that actually move the needle:</p>
+        <p>RTO covers most prompts. Three additions have evidence behind them. Each one is a sentence or a paste, not a new acronym.</p>
 
         <table class="compare-table">
           <thead>
             <tr>
-              <th>Framework</th>
-              <th>Structure</th>
-              <th>Best For</th>
+              <th>Addition</th>
+              <th>What you add</th>
+              <th>Use it when</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>RTO</strong></td>
-              <td>Role → Task → Output</td>
-              <td>Quick tasks, daily use</td>
+              <td><strong>Examples</strong></td>
+              <td>3 to 5 samples of the output you want, each inside <code>&lt;example&gt;</code> tags</td>
+              <td>The format or voice has to match something that already exists</td>
             </tr>
             <tr>
-              <td><strong>RISEN</strong></td>
-              <td>Role → Instructions → Steps → End goal → Narrowing</td>
-              <td>Complex multi-step work</td>
+              <td><strong>Done looks like</strong></td>
+              <td>The test the answer has to pass</td>
+              <td>The task has a right answer or a clear finish line</td>
             </tr>
             <tr>
-              <td><strong>COSTAR</strong></td>
-              <td>Context → Objective → Style → Tone → Audience → Response</td>
-              <td>Marketing & content</td>
-            </tr>
-            <tr>
-              <td><strong>RISE</strong></td>
-              <td>Role → Input → Steps → Expectations</td>
-              <td>Executive briefings</td>
-            </tr>
-            <tr>
-              <td><strong>CRAFT</strong></td>
-              <td>Context → Role → Action → Format → Tone</td>
-              <td>Strategic communications</td>
-            </tr>
-            <tr>
-              <td><strong>Chain-of-Thought</strong></td>
-              <td>"Think step by step"</td>
-              <td>Analysis & reasoning</td>
-            </tr>
-            <tr>
-              <td><strong>Tree-of-Thoughts</strong></td>
-              <td>Explore 3 approaches, compare, pick best</td>
-              <td>Strategic decisions</td>
-            </tr>
-            <tr>
-              <td><strong>Few-Shot</strong></td>
-              <td>Show 3-5 examples of desired output</td>
-              <td>Consistent formatting</td>
+              <td><strong>Documents first</strong></td>
+              <td>Long material at the top, your question at the end</td>
+              <td>You are pasting a contract, a transcript or a report</td>
             </tr>
           </tbody>
         </table>
 
-        <h3>RISE & CRAFT for Executive Work</h3>
-        <p>If you're briefing AI for board-level or investor-facing work, RISE (Role → Input → Steps → Expectations) and CRAFT (Context → Role → Action → Format → Tone) add explicit expectation-setting. Both come from executive prompting playbooks and force you to define what "good" looks like before the AI starts working.</p>
+        <h3>Examples Beat Descriptions</h3>
+        <p>Describing a format takes a paragraph and still leaves room to guess. Showing it takes three samples. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic's prompting guidance</a> recommends 3 to 5 examples, wrapped in tags so Claude can tell them from your instructions. Make them differ from each other, or Claude copies the one pattern it saw.</p>
 
-        <h3>RISEN for Complex Multi-Step Work</h3>
-        <p>If your task has multiple stages, RISEN gives structure. Role, specific instructions, numbered steps, the end goal, and narrowing criteria to refine the output.</p>
+        <div class="code-block">TASK: Write the subject line for this week's client update.
 
-        <div class="code-block">ROLE: You are a product strategist with 8 years at Series A-C startups.
+&lt;example&gt;Q3 pipeline: two new deals, one slip&lt;/example&gt;
+&lt;example&gt;Hiring: offer out to the ops lead&lt;/example&gt;
+&lt;example&gt;Renewals: 11 of 12 signed&lt;/example&gt;
 
-INSTRUCTIONS:
-- Use only public information available before March 2026
-- Ask clarifying questions if data is missing
-- Prioritize actionable insights over theoretical frameworks
+OUTPUT: One line. Topic, colon, the one fact that matters.</div>
 
-STEPS:
-1. Analyze the competitive landscape
-2. Identify 5 key positioning opportunities
-3. Evaluate feasibility of each
-4. Recommend the top 2 with reasoning
+        <h3>Say What Done Looks Like</h3>
+        <p>"Summarize this contract" has no finish line. "List every date, dollar amount and renewal term, and flag any clause that lets them cancel" has one. <a href="#enhance-the-output">Section 6</a> covers this in full.</p>
 
-END GOAL: A one-page positioning brief that we can share with our board
+        <h3>Documents First, Question Last</h3>
+        <p>When you paste something long, put it above your instructions. Anthropic's tests showed response quality up to 30% better when the question came at the end.</p>
 
-NARROWING: Focus on markets where we have existing traction. Exclude enterprise-only plays.</div>
-
-        <h3>COSTAR for Marketing & Content</h3>
-        <p>When writing for an audience, COSTAR forces you to think through context (the situation), objective (what you want to happen), style (voice), tone (emotional temperature), and audience (who reads this). The output is tighter because you've removed ambiguity.</p>
+        <h3>What About "Think Step by Step"?</h3>
+        <p>It was the standard add-on for years. On current models it buys little. Wharton's Generative AI Labs <a href="https://arxiv.org/abs/2506.07142" target="_blank" rel="noopener">tested it in 2025</a> and found marginal gains at best on reasoning models, which already think before they answer. Add it only when extended thinking is switched off and the task is math or logic.</p>
 
         <div class="info-box tip">
-          <strong>Don't memorize all these.</strong> Master RTO first. Then add one framework at a time based on what you actually need. COSTAR is gold for content. RISEN is gold for strategy. Most of your work will use RTO.
+          <strong>Names You Will Hear in Workshops</strong>
+          RISEN, COSTAR, RISE and CRAFT are checklists. Each one reminds you to include context, audience, steps or tone. Use one if the letters help you remember. I have not found a published test that ranks one above another, or above a clear RTO brief.
         </div>
-
-        <h3>Chain-of-Thought for Analysis</h3>
-        <p>Sometimes the best thing to add to a prompt is: "Think step by step." This slows down the AI's reasoning and reduces errors. Try it on any task involving judgment, math, or logic.</p>
 
         <div class="step-card">
           <div class="step-num">3.1</div>
-          <h3>Exercise: Same Task, Different Frameworks</h3>
-          <p>Pick a task you need to do. Write it using RTO. Then rewrite it using COSTAR. Run both. Compare the outputs. You'll see why framework choice matters.</p>
+          <h3>Exercise: Same Task, With and Without Examples</h3>
+          <p>Pick a task whose output has to match something you already have. Run it with RTO alone. Run it again with three examples pasted in. Compare the two.</p>
         </div>
 
-        <p style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted);">Frameworks give you structure. Persona engineering fills in the details.</p>
+        <p style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted);">RTO gives you structure. The next three sections sharpen each letter.</p>
       </div>
     </div>
 
@@ -1518,7 +1485,7 @@ NARROWING: Focus on markets where we have existing traction. Exclude enterprise-
         <div class="step-card">
           <div class="step-num">7.6</div>
           <h3>Don't Copy-Paste AI Output Without Review</h3>
-          <p>AI is a tool, not a replacement for judgment. Read what it produces. Fact-check claims. Adjust tone. Make it yours. This takes 10% extra time and prevents 90% of problems.</p>
+          <p>AI is a tool, not a replacement for judgment. Read what it produces. Fact-check claims. Adjust tone. Make it yours. It takes a few minutes and catches most of the problems.</p>
         </div>
 
         <div class="step-card">
@@ -1548,10 +1515,10 @@ NARROWING: Focus on markets where we have existing traction. Exclude enterprise-
         <p>"If you're unsure about a fact, say so explicitly. Accuracy matters more than sounding confident."</p>
 
         <div class="info-box key">
-          <strong>The best prompts include both what to do AND what not to do.</strong> Negative instructions are just as important as positive ones.
+          <strong>Say what you want first. Then fence the edges.</strong> Anthropic's guidance is to "tell Claude what to do instead of what not to do." Most guardrails work better turned around: "write in plain paragraphs" beats "no bullet points."
         </div>
 
-        <p style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted);">You now know the fundamentals. Section 8 covers advanced psychology, ways to measurably improve output quality through language.</p>
+        <p style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted);">You now know the fundamentals. Section 8 covers the stakes, tips and threats that prompt guides still teach, and the research showing they do nothing.</p>
       </div>
     </div>
 
@@ -1589,7 +1556,7 @@ NARROWING: Focus on markets where we have existing traction. Exclude enterprise-
 
         <p>Wharton's Generative AI Labs ran roughly 67,000 model runs across five models in August 2025. They tested "I'll tip you $1,000" against "I'll tip you a trillion dollars."</p>
 
-        <p>The difference was never statistically significant. On any model.</p>
+        <p>The report's own word is "generally": tipping and threatening generally had no significant effect on benchmark scores. Single questions swung in both directions, with no way to predict which.</p>
 
         <p>Think about what that means. A billion-fold increase in the offered bribe changes nothing. If the model were processing the incentive as an incentive, the amount would matter. It doesn't, because it isn't.</p>
 
@@ -1781,7 +1748,7 @@ NARROWING: Focus on markets where we have existing traction. Exclude enterprise-
           Replying "no, that's wrong" adds a message and leaves the bad answer in place, and Claude rereads it on every turn after. When an answer went the wrong way, go back to your own message above it, click <b>Edit</b>, fix what was unclear, and send it again. The bad answer drops out of the chat. For drafts that are mostly right and need adjusting, reply with changes instead (9.3).
         </div>
 
-        <p>The model vendors now say the same thing. Anthropic's Opus 5 guidance tells you to remove explicit "double-check your work" instructions outright, on the grounds that they waste tokens with no gain in quality. Anthropic's Fable 5 page adds that separate, fresh-context verifier agents tend to beat self-critique. Both point the same direction: do not ask a model to grade its own turn. Hand the work to a fresh reviewer, ideally a different one.</p>
+        <p>The model vendors point the same way, with one qualification. Anthropic's Opus 5 guidance tells you to remove explicit "double-check your work" instructions for that model, on the grounds that they waste tokens with no gain in quality. Its general guidance still recommends a self-check, which it says catches errors reliably, most of all in coding and math. Anthropic's Fable 5 page adds that separate, fresh-context verifier agents tend to beat self-critique. So a self-check is a cheap first pass on work that has a right answer. For anything that takes judgment, hand the work to a fresh reviewer, ideally a different one.</p>
 
         <div class="info-box tip">
           <strong>Know when to stop</strong>
@@ -1798,13 +1765,9 @@ NARROWING: Focus on markets where we have existing traction. Exclude enterprise-
 
         <p>Often the AI will ask exactly the right questions. You'll give answers that make the output dramatically better. You've just done the recursive work upfront.</p>
 
-        <h3>The Science: Recursive Language Models</h3>
+        <h3>Break Big Tasks Into Steps</h3>
 
-        <div class="info-box key">
-          <strong>MIT CSAIL Research (Zhang, Kraska, & Khattab, 2025)</strong> developed Recursive Language Models (RLMs) that decompose complex problems into smaller subproblems, solve each one, and combine the results. Their findings: RLMs handled inputs 100x beyond normal context window limits while outperforming base models by 28-58% on reasoning tasks. The paper is at <a href="https://arxiv.org/abs/2512.24601" target="_blank" style="color: var(--accent);" rel="noopener">arxiv.org/abs/2512.24601</a>.
-        </div>
-
-        <p>You don't need to build an RLM. But the principle translates directly to how you prompt: instead of one massive prompt, decompose your task into sequential steps. Each step builds on the last. The AI processes a smaller, clearer problem each round, just like the research shows works best.</p>
+        <p>Instead of one massive prompt, split the task into steps and run them in order. Each step hands the model a smaller, clearer problem. It also hands you a place to check the work before the next step builds on it.</p>
 
         <div class="step-card">
           <div class="step-num">9.6</div>
@@ -2285,12 +2248,7 @@ OUTPUT: [SPECIFIC STRUCTURE]. Include [REQUIRED ELEMENTS].</div>
               <td>Stakes, tips and threats show no reliable gain (see Section 8)</td>
               <td><a href="https://arxiv.org/abs/2409.20303" target="_blank" rel="noopener">arxiv.org/abs/2409.20303</a></td>
             </tr>
-            <tr>
-              <td>Recursive Language Models (Zhang et al., MIT)</td>
-              <td>Handle 100x larger inputs, 28-58% better outputs</td>
-              <td><a href="https://arxiv.org/abs/2512.24601" target="_blank" rel="noopener">arxiv.org/abs/2512.24601</a></td>
-            </tr>
-            <tr>
+                        <tr>
               <td>Anthropic Context Engineering</td>
               <td>How to design full context stacks for AI agents</td>
               <td><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" rel="noopener">anthropic.com</a></td>
@@ -2309,12 +2267,7 @@ OUTPUT: [SPECIFIC STRUCTURE]. Include [REQUIRED ELEMENTS].</div>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>"I Accidentally Made Claude 45% Smarter"</td>
-              <td>Real-world application of psychological prompting</td>
-              <td><a href="https://medium.com/@ichigoSan/i-accidentally-made-claude-45-smarter-heres-how-23ad0bf91ccf" target="_blank" rel="noopener">medium.com</a></td>
-            </tr>
-            <tr>
+                        <tr>
               <td>Neil Sahota: Recursive Prompting</td>
               <td>Practical recursive workflow guide</td>
               <td><a href="https://www.neilsahota.com/recursive-prompting/" target="_blank" rel="noopener">neilsahota.com</a></td>
@@ -2335,11 +2288,11 @@ OUTPUT: [SPECIFIC STRUCTURE]. Include [REQUIRED ELEMENTS].</div>
           <p style="margin-bottom: 8px;"><strong>Minutes 5-10:</strong> The RTO Framework (Section 2, live demo: turn a bad prompt into good)</p>
           <p style="margin-bottom: 8px;"><strong>Minutes 10-15:</strong> Hands-on exercise (everyone rewrites 2 of their own prompts using RTO)</p>
           <p style="margin-bottom: 8px;"><strong>Minutes 15-20:</strong> Level up: Add persona depth + task precision (Sections 4-5 highlights)</p>
-          <p style="margin-bottom: 8px;"><strong>Minutes 20-25:</strong> Psychological power-ups (Section 8, show the research, demo psychological triggers)</p>
+          <p style="margin-bottom: 8px;"><strong>Minutes 20-25:</strong> What doesn't work (Section 8, show the tip and threat research, then strip that language from one real prompt)</p>
           <p style="margin-bottom: 8px;"><strong>Minutes 25-30:</strong> The future: context > prompts (Section 10, connect to workspace setup)</p>
         </div>
 
-        <p style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted);">You've reached the end of the guide. You now know more about prompting than 99% of users. Your next step: practice.</p>
+        <p style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-muted);">You've reached the end of the guide. Your next step: practice.</p>
       </div>
     </div>
 
@@ -2353,7 +2306,7 @@ OUTPUT: [SPECIFIC STRUCTURE]. Include [REQUIRED ELEMENTS].</div>
 <!-- FINAL CTA -->
 <div class="final-cta">
   <h2>Next Step: Practice</h2>
-  <p>Read this guide once. Then go back to Section 2, Section 4, and Section 11. Those are your working references. Practice one framework per week until it becomes muscle memory. Then teach someone else.</p>
+  <p>Read this guide once. Then go back to Section 2, Section 4, and Section 11. Those are your working references. Practice RTO on one real task a day until it is muscle memory. Then teach someone else.</p>
   <p style="margin-top: 16px; color: var(--text-dim);">Questions? <a href="https://www.linkedin.com/in/steve-j-gustafson/" target="_blank" rel="noopener">Reach out</a>.</p>
 </div>
 
