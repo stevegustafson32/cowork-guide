@@ -898,11 +898,12 @@
     <div class="toc-grid">
       <a class="toc-item toc-link" href="#what-is-claude-cowork"><span class="toc-num">1</span> What Claude Does</a>
       <a class="toc-item toc-link" href="#download-first-time-setup"><span class="toc-num">2</span> Get Set Up in 5 Minutes</a>
-      <a class="toc-item toc-link" href="#your-first-real-task"><span class="toc-num">3</span> Your First Real Task</a>
-      <a class="toc-item toc-link" href="#create-your-first-project"><span class="toc-num">4</span> Organize With Projects</a>
-      <a class="toc-item toc-link" href="#install-the-cowork-os-plugin"><span class="toc-num">5</span> Power Up (Optional)</a>
-      <a class="toc-item toc-link" href="#connectors-plugins"><span class="toc-num">6</span> Connect Tools &amp; Models</a>
-      <a class="toc-item toc-link" href="#quick-reference-resources"><span class="toc-num">7</span> Keep Going</a>
+      <a class="toc-item toc-link" href="#set-your-privacy"><span class="toc-num">3</span> Set Your Privacy</a>
+      <a class="toc-item toc-link" href="#your-first-real-task"><span class="toc-num">4</span> Your First Real Task</a>
+      <a class="toc-item toc-link" href="#create-your-first-project"><span class="toc-num">5</span> Organize With Projects</a>
+      <a class="toc-item toc-link" href="#install-the-cowork-os-plugin"><span class="toc-num">6</span> Power Up (Optional)</a>
+      <a class="toc-item toc-link" href="#connectors-plugins"><span class="toc-num">7</span> Connect Tools &amp; Models</a>
+      <a class="toc-item toc-link" href="#quick-reference-resources"><span class="toc-num">8</span> Keep Going</a>
     </div>
   </div>
 
@@ -1037,12 +1038,92 @@
   <!-- /SAG-CHECKED:END -->
   </div>
 
-  <!-- SECTION 3: FIRST REAL TASK (moved up) -->
-  <div class="accordion" id="your-first-real-task">
+  <!-- SECTION 3: PRIVACY (added 2026-12-04) -->
+  <div class="accordion" id="set-your-privacy">
     <div class="accordion-header">
       <div class="accordion-badge">3</div>
       <div>
         <div class="accordion-label">Step 3</div>
+        <h2 class="accordion-title">Set Your Privacy Before You Type</h2>
+        <div class="accordion-subtitle">Two minutes. One switch, and four details the switch does not settle.</div>
+      </div>
+    </div>
+    <div class="accordion-content">
+      <div class="accordion-body">
+        <p>Claude runs on Anthropic's servers. Everything you type, upload or let Claude read is sent there to be processed. That is true on every plan, and no setting changes it. What you control is what Anthropic may do with it afterward.</p>
+
+        <h3>Turn Off Training</h3>
+        <p>On a personal plan, Anthropic can use your chats and coding sessions to train its models only if you allow it. Its privacy page names the Free, Pro and Max plans. Check the switch now. It belongs to your account, so one change covers every device.</p>
+
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Open Privacy settings</h3>
+          <p>On your computer, click your name at the bottom left, then <strong>Settings &rarr; Privacy</strong>. Or go straight to <a href="https://claude.ai/settings/data-privacy-controls" target="_blank" rel="noopener">claude.ai/settings/data-privacy-controls</a>. On your phone, tap your name, then <strong>Settings &rarr; Privacy</strong>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Switch off "Help improve our AI models"</h3>
+          <p>That is the whole job. You can switch it back on at any time from the same screen.</p>
+        </div>
+
+        <h3>What the Switch Does</h3>
+        <table class="compare-table">
+          <thead>
+            <tr><th></th><th>Switch off</th><th>Switch on</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>New chats and coding sessions</strong></td><td>Not used to train models</td><td>Can be used</td></tr>
+            <tr><td><strong>Chats you already had</strong></td><td>Dropped from future training runs. Training that already started is not undone</td><td>Can be used once you open them again</td></tr>
+            <tr><td><strong>How long the training copy is kept</strong></td><td>Does not apply</td><td>Up to 5 years, with your identity removed</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Four Details the Switch Does Not Settle</h3>
+        <table class="compare-table">
+          <thead>
+            <tr><th>Detail</th><th>What Anthropic says</th><th>What to do</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Thumbs up or down</strong></td><td>Rating a reply sends that whole conversation to Anthropic. It is kept up to 5 years and can be used for training</td><td>Never rate a chat that holds something sensitive</td></tr>
+            <tr><td><strong>Safety flags</strong></td><td>A chat flagged by Anthropic's automated safety systems can be used to improve those systems whatever your setting. Its inputs and outputs are kept up to 2 years</td><td>Nothing to set. Know that it exists</td></tr>
+            <tr><td><strong>Deleted chats</strong></td><td>Gone from your history at once, and from Anthropic's storage within 30 days</td><td>Delete the chats you would not want kept</td></tr>
+            <tr><td><strong>Connectors</strong></td><td>Raw content Claude reads through a connector, such as Google Drive, is left out of training data. Text you copy into the chat is treated as chat</td><td>Let Claude read the file through the connector. Don't paste it in</td></tr>
+          </tbody>
+        </table>
+
+        <p>For a one-off sensitive question there is a third option. Anthropic says <a href="https://support.anthropic.com/en/articles/12260368-using-incognito-chats" target="_blank" rel="noopener">Incognito chats</a> are never used to improve Claude, even with the switch on.</p>
+
+        <h3>On a Work Plan</h3>
+        <p>Team, Enterprise and API accounts are not trained on by default. The rating buttons are the exception, and an owner can turn them off under <strong>Organization settings &rarr; Data and Privacy</strong> with the "Rate chats" setting. On a work account the larger rule is your employer's. Its policy decides what you may upload. This page does not.</p>
+
+        <div class="info-box warning">
+          <strong>What Never to Paste or Upload</strong>
+          The switch controls training. It does not make a file safe to hand over. This list is my rule, not Anthropic's.
+          <ul style="margin: 10px 0 0 18px;">
+            <li>Passwords, API keys and recovery codes. Claude never needs them.</li>
+            <li>Full card, bank account, Social Security or passport numbers. The last four digits do the job.</li>
+            <li>Other people's medical, legal or HR records, unless your employer's plan and policy cover it.</li>
+            <li>Client files under a contract or NDA that bars sharing with outside vendors. Read the contract first.</li>
+          </ul>
+        </div>
+
+        <p>When a task does not need the real name, swap it. "Client A" works as well. And privacy from Anthropic is one question. Privacy from a stranger's email is another, covered in <a href="prompting.html#prompt-injection">the Prompting Guide, Section 11</a>.</p>
+
+        <p style="font-size: 13px; color: var(--text-dim);">Sources, all from Anthropic's Privacy Center and read on December 4, 2026: <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings" target="_blank" rel="noopener">changing the setting</a>, <a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" target="_blank" rel="noopener">training on personal plans</a>, <a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" target="_blank" rel="noopener">how long data is stored</a> and <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" target="_blank" rel="noopener">training on work plans</a>.</p>
+      </div>
+    </div>
+
+  <!-- SAG-CHECKED:START — generated by build-stamps.py, do not hand-edit -->
+  <p class="sag-checked"><span>Checked <time datetime="2026-12-04">December 2026</time></span><a href="whats-changed.html">What changed &rarr;</a></p>
+  <!-- /SAG-CHECKED:END -->
+  </div>
+
+  <!-- SECTION 4: FIRST REAL TASK (moved up) -->
+  <div class="accordion" id="your-first-real-task">
+    <div class="accordion-header">
+      <div class="accordion-badge">4</div>
+      <div>
+        <div class="accordion-label">Step 4</div>
         <h2 class="accordion-title">Do Your First Real Task Right Now</h2>
         <div class="accordion-subtitle">You have enough to get a real result. Everything after this is optional polish.</div>
       </div>
@@ -1092,9 +1173,9 @@
   <!-- SECTION 4: ORGANIZE WITH PROJECTS -->
   <div class="accordion" id="create-your-first-project">
     <div class="accordion-header">
-      <div class="accordion-badge">4</div>
+      <div class="accordion-badge">5</div>
       <div>
-        <div class="accordion-label">Step 4</div>
+        <div class="accordion-label">Step 5</div>
         <h2 class="accordion-title">Organize With Projects</h2>
         <div class="accordion-subtitle">The built-in way to keep work separated, with memory that persists.</div>
       </div>
@@ -1150,9 +1231,9 @@
   <!-- SECTION 5: POWER UP (the plugin) -->
   <div class="accordion" id="install-the-cowork-os-plugin">
     <div class="accordion-header">
-      <div class="accordion-badge">5</div>
+      <div class="accordion-badge">6</div>
       <div>
-        <div class="accordion-label">Step 5 &middot; Optional</div>
+        <div class="accordion-label">Step 6 &middot; Optional</div>
         <h2 class="accordion-title">Power Up With One Prompt</h2>
         <div class="accordion-subtitle">One pasted prompt has Claude build a full workspace for you, so you never set one up by hand.</div>
       </div>
@@ -1219,9 +1300,9 @@
   <!-- SECTION 6: CONNECT YOUR TOOLS + MODEL -->
   <div class="accordion" id="connectors-plugins">
     <div class="accordion-header">
-      <div class="accordion-badge">6</div>
+      <div class="accordion-badge">7</div>
       <div>
-        <div class="accordion-label">Step 6</div>
+        <div class="accordion-label">Step 7</div>
         <h2 class="accordion-title">Connect Your Tools &amp; Pick a Model</h2>
         <div class="accordion-subtitle">Give Claude access to your apps, and know which model to reach for.</div>
       </div>
@@ -1279,9 +1360,9 @@
   <!-- SECTION 7: KEEP GOING -->
   <div class="accordion" id="quick-reference-resources">
     <div class="accordion-header">
-      <div class="accordion-badge">7</div>
+      <div class="accordion-badge">8</div>
       <div>
-        <div class="accordion-label">Step 7</div>
+        <div class="accordion-label">Step 8</div>
         <h2 class="accordion-title">Keep Going</h2>
         <div class="accordion-subtitle">A few habits that matter, and where to go next.</div>
       </div>
@@ -1359,6 +1440,7 @@
   <p style="margin-top: 8px;">Built with Claude (naturally). Have questions? <a href="mailto:stevegustafson@gmail.com">Reach out</a>.</p>
   <p style="margin-top: 16px; color: var(--text-dim);">Claude is a product of <a href="https://anthropic.com" target="_blank" rel="noopener">Anthropic</a>. This is an independent guide, not official Anthropic documentation.</p>
 </div>
+</div><!-- /.container: this div was never closed; closing it here changes no layout -->
 
 <script src="sections.js?v=fda14cfe" defer></script>
 
