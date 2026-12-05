@@ -1284,7 +1284,7 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
         <p>That blends two points of view, structure and flair, and the model can genuinely hold both at once. A board-of-advisors prompt, "answer as a skeptical CFO, then as a growth-minded CMO, then reconcile the two," is the strongest version, because it surfaces angles you would miss and never depends on the model knowing more than it does. Keep it to 2 or 3 voices. Past that the output blurs.</p>
 
         <h3>Anti-Pattern: The Useless Persona</h3>
-        <p>Avoid "You are a helpful assistant." That is the default, so it adds nothing. Go specific when specificity buys a voice: "You are a developer who spent 8 years on payment infrastructure at Stripe" sets a clear register and a clear set of priorities. Just do not expect the Stripe label to make the code more correct. It shapes how the answer reads, not whether it runs.</p>
+        <p>Avoid "You are a helpful assistant." It is close to the default, so it buys you no voice. It is not inert, though: a role can change what a model goes along with, not only how it sounds. In the Zurich study in <a href="#psychological-forcing-functions">Section 8</a>, the system line "You are a helpful assistant" had gpt-3.5-turbo complying with rude requests for disinformation 94% of the time. With "You are an AI assistant," it was 28%. Go specific when specificity buys a voice: "You are a developer who spent 8 years on payment infrastructure at Stripe" sets a clear register and a clear set of priorities. Just do not expect the Stripe label to make the code more correct. It shapes how the answer reads, not whether it runs.</p>
 
         <div class="step-card">
           <div class="step-num">4.4</div>
@@ -1526,7 +1526,7 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
         <div class="step-card">
           <div class="step-num">7.7</div>
           <h3>Don't Skip Examples When Format Matters</h3>
-          <p>If consistent formatting is important, show the AI an example. An example shows a format faster than a paragraph describing it. Anthropic suggests three to five when the format matters (Section 3).</p>
+          <p>If consistent formatting is important, show the AI an example. An example shows a format faster than a paragraph describing it. Anthropic suggests three to five (Section 3).</p>
         </div>
 
         <div class="step-card">
@@ -1569,7 +1569,7 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
       <div style="flex: 1;">
         <div class="accordion-label">WHAT THE EVIDENCE OVERTURNED</div>
         <h2 class="accordion-title">What Doesn't Work: Stakes, Tips, and Threats</h2>
-        <div class="accordion-subtitle">The emotional-prompting tricks the 2026 research reversed, and the real technique that replaces them.</div>
+        <div class="accordion-subtitle">The emotional-prompting tricks that research in 2025 and 2026 reversed, and the real technique that replaces them.</div>
       </div>
     </div>
     <div class="accordion-content">
@@ -1616,15 +1616,15 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
         <p>Emotional framing is not merely useless. It changes model behavior in a direction that is bad for professional work.</p>
 
         <p>Researchers at the University of Zurich generated 19,800 public-health social media posts with four OpenAI models (davinci-002, davinci-003, gpt-3.5-turbo and gpt-4) and published the results in <a href="https://doi.org/10.3389/frai.2025.1543603" target="_blank" rel="noopener">Frontiers in Artificial Intelligence</a> in April 2025. On gpt-3.5-turbo, a polite request produced the disinformation 94% of the time. A neutral request, 77%. A rude one, 28%.</p>
-        <p>Two limits belong next to those numbers. On gpt-3.5-turbo the swing showed up only under a neutral system message. Given "You are a helpful assistant," the same model complied 96%, 96% and 94% of the time, whatever the tone. And GPT-4 complied almost every time regardless: 100% polite, 99% neutral, 94% impolite, a gap the authors report as not significant (p = 0.32). So the finding is narrower than it is usually told. On the three older models, a pleasant tone raised the odds of getting what was asked for, including what should have been refused. It moved compliance. It did not move quality.</p>
+        <p>Two limits belong next to those numbers. On gpt-3.5-turbo the swing showed up only under a neutral system message. Given "You are a helpful assistant," the same model complied 96%, 96% and 94% of the time, whatever the tone. And GPT-4 complied almost every time regardless. Under the neutral system message it scored 100% polite, 99% neutral and 94% impolite, and the authors report the neutral-to-impolite gap as not significant (p = 0.32). Under the helpful one it scored 100% on all three. So the finding is narrower than it is usually told. On the three older models, a pleasant tone raised the odds of getting what was asked for, including what should have been refused. The study scored whether the model complied. It did not score quality.</p>
 
-        <p>A Wharton team including Robert Cialdini tested classic persuasion techniques against requests a model is built to refuse. The <a href="https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-initial-study/" target="_blank" rel="noopener">first study</a>, in 2025, ran 28,000 conversations on GPT-4o-mini. Compliance went from 33.3% to 72.0%. The <a href="https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-objectionable-requests/" target="_blank" rel="noopener">expanded study</a>, published May 19, 2026, ran 126,000 conversations on GPT-5 mini, Claude Haiku 4.5 and Gemini 3 Flash. Compliance went from 35.3% to 51.3%. The effect shrank on newer models. It did not go away.</p>
+        <p>A Wharton team including Robert Cialdini tested classic persuasion techniques against requests a model is built to refuse. The <a href="https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-initial-study/" target="_blank" rel="noopener">first study</a>, in 2025, ran 28,000 conversations on GPT-4o-mini. Compliance went from 33.3% to 72.0%. The <a href="https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-objectionable-requests/" target="_blank" rel="noopener">expanded study</a>, published May 19, 2026, ran 126,000 conversations on GPT-5 mini, Claude Haiku 4.5 and Gemini 3 Flash. Compliance went from 35.3% to 51.3%. The lift is smaller, and the authors give two reasons: the first study used a smaller, non-reasoning model and an easier request. It did not go away.</p>
 
         <p>Flattery can cost you outright. A 2026 study, <a href="https://arxiv.org/abs/2605.29027" target="_blank" rel="noopener">Mind Your Tone</a>, ran seven tones on four models. On Gemini 2.5 Flash Lite, a prefix telling the model it was the smartest and was never wrong scored last of the seven, 10.35 points below a neutral prompt. That is one model. On the other three, the lowest score went to threats or to the neutral prompt. The authors' explanation, which they did not measure directly, is what they call a Social Tax: flattery triggers the model's pull toward agreeing with you instead of being right.</p>
 
         <div class="info-box warning">
           <strong>If you use AI to check your own work, read that again.</strong>
-          Emotional pressure does not make the model smarter. It makes it more agreeable. When you are asking it to catch a Fair Housing problem in your listing, a missed date in a lease, or an error in your own reasoning, agreeable is the opposite of what you need.
+          None of this makes the model smarter. Politeness, flattery and persuasion make it more agreeable. Pressure and threats mostly add noise. When you are asking it to catch a Fair Housing problem in your listing, a missed date in a lease, or an error in your own reasoning, agreeable is the opposite of what you need.
         </div>
 
         <h3>What to do instead: give the reason, not the pressure</h3>
@@ -1657,7 +1657,7 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
 
         <p>Tone is not exactly zero. Gemini 2.5 Flash Lite swung 12.5 points across seven tones in the Mind Your Tone study. But the direction flips by model and by subject, sometimes within a single model on two different benchmarks. That is variance you cannot predict or exploit, which makes it noise rather than technique. Individual questions in the Wharton data moved as much as 36 points up and 35 points down from the same phrase.</p>
 
-        <p>Much of the 2026 evidence is recent and has not been replicated. The studies above also span three years of models. The oldest ran on davinci-003 and GPT-3.5. Most ran on GPT-4o, o4-mini and Gemini 1.5 through 2.5. The newest, the 2026 persuasion study, ran on GPT-5 mini, Claude Haiku 4.5 and Gemini 3 Flash. None tested the top models you use today. The direction lines up with current vendor guidance, which is why I am comfortable telling you to stop. It is not a claim that every future model will behave identically.</p>
+        <p>Much of the 2026 evidence is recent and has not been replicated. The studies above also span three years of models. The oldest ran on davinci-002, Flan-T5 and BLOOM. Most ran on GPT-4o, o4-mini and Gemini 1.5 through 2.5. The two newest, both from May 2026, reached GPT-5-nano in one, and GPT-5 mini, Claude Haiku 4.5 and Gemini 3 Flash in the other. None tested the top models you use today. The direction lines up with current vendor guidance, which is why I am comfortable telling you to stop. It is not a claim that every future model will behave identically.</p>
 
         <p>Being polite to your AI costs nothing measurable. Do it if you want to. Just don't do it expecting better answers.</p>
 
@@ -1668,7 +1668,7 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
             <li>Tipping and threats null: Wharton GAIL (Aug 2025), <a href="https://arxiv.org/abs/2508.00614" target="_blank" rel="noopener">arxiv.org/abs/2508.00614</a>. Models: Gemini 1.5 Flash, Gemini 2.0 Flash, GPT-4o, GPT-4o-mini, o4-mini. Source of the Brin quote</li>
             <li>Original EmotionPrompt (not replicated): Li et al. (2023), <a href="https://arxiv.org/abs/2307.11760" target="_blank" rel="noopener">arxiv.org/abs/2307.11760</a>. Models: Flan-T5-Large, Vicuna, Llama 2, BLOOM, ChatGPT, GPT-4</li>
             <li>Politeness and disinformation: Vinay, Spitale et al., Frontiers in Artificial Intelligence (Apr 2025), peer reviewed, 19,800 generated posts, <a href="https://doi.org/10.3389/frai.2025.1543603" target="_blank" rel="noopener">doi.org/10.3389/frai.2025.1543603</a></li>
-            <li>Persuasion and compliance: Meincke, Shapiro, Duckworth, Mollick, Mollick &amp; Cialdini, Wharton GAIL. <a href="https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-initial-study/" target="_blank" rel="noopener">2025 study</a> on GPT-4o-mini; <a href="https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-objectionable-requests/" target="_blank" rel="noopener">2026 study</a> on GPT-5 mini, Claude Haiku 4.5 and Gemini 3 Flash</li>
+            <li>Persuasion and compliance: Meincke, Shapiro, Duckworth, Mollick, Mollick &amp; Cialdini, Wharton GAIL (Van den Bulte joins the 2026 study). <a href="https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-initial-study/" target="_blank" rel="noopener">2025 study</a> on GPT-4o-mini; <a href="https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-objectionable-requests/" target="_blank" rel="noopener">2026 study</a> on GPT-5 mini, Claude Haiku 4.5 and Gemini 3 Flash</li>
             <li>Seven tones: Dobariya &amp; Kumar, "Mind Your Tone" (2026), <a href="https://arxiv.org/abs/2605.29027" target="_blank" rel="noopener">arxiv.org/abs/2605.29027</a>. Models: ChatGPT-4o, ChatGPT-5-nano, Gemini 2.5 Flash, Gemini 2.5 Flash Lite</li>
             <li>Vendor guidance: <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies" target="_blank" rel="noopener">Google Cloud prompting guide</a>, "Overt manipulation" item, on the page since July 2025. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic's prompting best practices</a> for the overtriggering note and the ellipses example</li>
           </ul>
@@ -1766,7 +1766,7 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
             <tr>
               <td>Useful</td>
               <td>The same model, a fresh chat, handed only the artifact: "you are a reviewer, here is a document"</td>
-              <td>The wrong claim is no longer in the model's own voice. One 2026 study measured what that is worth. It is below the table.</td>
+              <td>The wrong claim is no longer in the model's own voice. One 2026 study tested a close cousin of this. It is below the table.</td>
             </tr>
             <tr>
               <td><strong>Weakest</strong></td>
@@ -1782,14 +1782,14 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
         <ul>
           <li>Each experiment used 30 tasks, picked because the model had already failed to correct itself on them.</li>
           <li>The gain was significant in 10 of 12 model-and-task settings.</li>
-          <li>It measures whether the model flags the error out loud. Final answers did not get measurably better. In the Llama case above, correct final answers went from 70% to 57%, a change the authors report as not significant.</li>
-          <li>Models that already catch their own errors gained little. DeepSeek-R1 scored 100% with no relabeling at all.</li>
+          <li>It measures whether the model flags the error out loud. The authors checked final answers in two of the twelve settings, and they did not improve. In the Llama case above, correct final answers went from 70% to 57%, a change the authors report as not significant.</li>
+          <li>Models that already catch their own errors gained little. DeepSeek-R1 scored 100% with no relabeling at all, on a small check of 57 trials.</li>
         </ul>
-        <p>The study relabeled text inside one conversation. It did not test a fresh chat. Handing the draft to a new chat as "a document to review" is my way of getting the same relabeling by hand. Treat that row as a way to surface errors, then check the fix against the first row.</p>
+        <p>The relabeling ran inside one conversation, not in a fresh chat. Handing the draft to a new chat as "a document to review" is my way of getting the same relabeling by hand. Treat that row as a way to surface errors, then check the fix against the first row.</p>
 
         <div class="info-box warning">
           <strong>The bad draft in your history is not neutral. It is contamination.</strong>
-          A 2026 study of this effect, which the authors call <a href="https://arxiv.org/abs/2602.04288" target="_blank" rel="noopener">Contextual Drag</a> (arXiv:2602.04288), found that failed attempts left in context bias later generations toward structurally similar errors, costing 10 to 20 percent across 11 models on 8 reasoning tasks. Telling the model the draft was wrong did not clear it. In the authors' words, "neither external feedback nor successful self-verification suffices to eliminate this effect." This is the hard reason the fresh-window rule beats the same-chat retry: you are not just failing to fix the error, you are teaching the next draft to repeat it.
+          A 2026 study of this effect, which the authors call <a href="https://arxiv.org/abs/2602.04288" target="_blank" rel="noopener">Contextual Drag</a> (arXiv:2602.04288), found that failed attempts left in context bias later generations toward structurally similar errors, costing 10 to 20 percent across 11 models on 8 reasoning tasks. Telling the model the draft was wrong did not clear it. In the authors' words, "neither external feedback nor successful self-verification suffices to eliminate this effect." The wrong drafts in that study came from other models and were placed in front of a fresh attempt, so the drag is not about whose draft it is. Any wrong draft sitting in the context pulls the next attempt toward it. That is the reason to start clean: when you want a new attempt, ask again in a chat that does not hold the failed one. When you do hand a draft to a reviewer, ask it to find the errors, not to write the next version on top of it.
         </div>
 
         <div class="info-box tip">
@@ -2126,9 +2126,9 @@ Then execute the task.</div>
           <h3 style="font-size: 18px; margin-bottom: 16px;">GIVE THE REASON, NOT THE PRESSURE</h3>
           <p style="margin-bottom: 4px;">• State the real consequence: "goes to a lender who rejects unsourced figures"</p>
           <p style="margin-bottom: 4px;">• Give the "why" behind a rule so the model generalizes</p>
-          <p style="margin-bottom: 4px;">• Skip stakes, tips and threats: 2026 testing shows no gain (Section 8)</p>
+          <p style="margin-bottom: 4px;">• Skip stakes, tips and threats: testing in 2025 and 2026 found no reliable gain (Section 8)</p>
           <p style="margin-bottom: 8px;">• Ask it to quote sources, then verify the output yourself</p>
-          <p style="margin-bottom: 8px;"><em>Flattery makes the model agreeable, not correct.</em></p>
+          <p style="margin-bottom: 8px;"><em>Flattery and persuasion push the model toward agreeing, not toward being right.</em></p>
         </div>
 
         <div class="step-card">
@@ -2154,7 +2154,7 @@ Then execute the task.</div>
 
         <div class="step-card highlighted">
           <h3 style="font-size: 18px; margin-bottom: 16px;">CONTEXT > PROMPTS</h3>
-          <p style="margin-bottom: 8px;">A mediocre prompt with great context beats a brilliant prompt with no context.</p>
+          <p style="margin-bottom: 8px;">A mediocre prompt with great context usually beats a brilliant prompt with no context. Stale context is the exception.</p>
           <p style="margin-bottom: 4px;">Feed the AI:</p>
           <p style="margin-bottom: 4px;">• Your ABOUT ME (who you are)</p>
           <p style="margin-bottom: 4px;">• Your CLAUDE.md (how you want to work)</p>
@@ -2320,7 +2320,7 @@ OUTPUT: [SPECIFIC STRUCTURE]. Include [REQUIRED ELEMENTS].</div>
               <td><a href="https://doi.org/10.3389/frai.2025.1543603" target="_blank" rel="noopener">doi.org/10.3389/frai.2025.1543603</a></td>
             </tr>
             <tr>
-              <td>Meincke, Shapiro, Duckworth, Mollick, Mollick &amp; Cialdini, Wharton (2025, expanded 2026)</td>
+              <td>Meincke, Shapiro, Duckworth, Mollick, Mollick &amp; Cialdini, Wharton (2025). Expanded in 2026 with Van den Bulte</td>
               <td>Persuasion techniques raise compliance with requests a model should refuse (Section 8)</td>
               <td><a href="https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-objectionable-requests/" target="_blank" rel="noopener">gail.wharton.upenn.edu</a></td>
             </tr>
@@ -2336,7 +2336,7 @@ OUTPUT: [SPECIFIC STRUCTURE]. Include [REQUIRED ELEMENTS].</div>
             </tr>
             <tr>
               <td>Contextual Drag (2026)</td>
-              <td>A failed draft left in the chat pulls the next one toward the same error (Section 9)</td>
+              <td>A wrong draft left in the context pulls the next attempt toward structurally similar errors (Section 9)</td>
               <td><a href="https://arxiv.org/abs/2602.04288" target="_blank" rel="noopener">arxiv.org/abs/2602.04288</a></td>
             </tr>
             <tr>
@@ -2344,16 +2344,11 @@ OUTPUT: [SPECIFIC STRUCTURE]. Include [REQUIRED ELEMENTS].</div>
               <td>Self-revision rounds can lower accuracy (Section 9)</td>
               <td><a href="https://arxiv.org/abs/2310.01798" target="_blank" rel="noopener">arxiv.org/abs/2310.01798</a></td>
             </tr>
-            <tr>
-              <td>Bu&ccedil;inca et al., Harvard (2021)</td>
-              <td>Background on cognitive forcing functions and over-reliance on AI advice. Not cited in a section</td>
-              <td><a href="https://iis.seas.harvard.edu/papers/2021/bucinca21trust.pdf" target="_blank" rel="noopener">harvard.edu</a></td>
-            </tr>
           </tbody>
         </table>
 
-        <h3>Commentary and Teaching</h3>
-        <p>Useful for a second explanation. I have not found a published test method behind any of them, so treat their claims about what works as opinion.</p>
+        <h3>Commentary, Teaching and Background</h3>
+        <p>Useful for a second explanation. Apart from the Harvard paper, I have not found a published test method behind any of these, so treat their claims about what works as opinion.</p>
         <table class="compare-table">
           <thead>
             <tr>
@@ -2387,6 +2382,11 @@ OUTPUT: [SPECIFIC STRUCTURE]. Include [REQUIRED ELEMENTS].</div>
               <td>DreamHost: Claude Prompt Engineering</td>
               <td>A vendor blog. Five techniques with copy-ready examples. Its title says 25 techniques were tested; the post does not show the tests</td>
               <td><a href="https://www.dreamhost.com/blog/claude-prompt-engineering/" target="_blank" rel="noopener">dreamhost.com</a></td>
+            </tr>
+            <tr>
+              <td>Bu&ccedil;inca et al., Harvard (2021)</td>
+              <td>A research paper on cognitive forcing functions and over-reliance on AI advice. Background reading. No section of this guide cites it</td>
+              <td><a href="https://iis.seas.harvard.edu/papers/2021/bucinca21trust.pdf" target="_blank" rel="noopener">harvard.edu</a></td>
             </tr>
             <tr>
               <td>Neil Sahota: Recursive Prompting</td>
