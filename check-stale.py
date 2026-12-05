@@ -82,6 +82,7 @@ STALE_ALLOWED = [
     re.compile(r"SAG-ROLLOUT"),              # generated rollout notice
     re.compile(r"earned one badge"),         # Nov 6, 2026 memory study: models as tested
     re.compile(r"Told to record only failures"),  # same study
+    re.compile(r"GPT-5 mini, Claude Haiku 4\.5 and Gemini 3 Flash"),  # 2026 Wharton persuasion study: models as tested
     re.compile(r"level of Fable 5\.1, then the top model"),  # Opus 5.5 launch claim, as dated
     re.compile(r"A note on the name"),       # says why the guide dropped "2.0"
     re.compile(r"called these Routines"),    # dated history: the old name
