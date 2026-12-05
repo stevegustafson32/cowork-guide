@@ -1624,7 +1624,7 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
 
         <div class="info-box warning">
           <strong>If you use AI to check your own work, read that again.</strong>
-          None of this makes the model smarter. Politeness, flattery and persuasion make it more agreeable. Pressure and threats mostly add noise. When you are asking it to catch a Fair Housing problem in your listing, a missed date in a lease, or an error in your own reasoning, agreeable is the opposite of what you need.
+          None of this makes the model smarter. Politeness, flattery and persuasion make it more agreeable. Pressure and threats add noise or make it worse. When you are asking it to catch a Fair Housing problem in your listing, a missed date in a lease, or an error in your own reasoning, agreeable is the opposite of what you need.
         </div>
 
         <h3>What to do instead: give the reason, not the pressure</h3>
@@ -1657,7 +1657,7 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
 
         <p>Tone is not exactly zero. Gemini 2.5 Flash Lite swung 12.5 points across seven tones in the Mind Your Tone study. But the direction flips by model and by subject, sometimes within a single model on two different benchmarks. That is variance you cannot predict or exploit, which makes it noise rather than technique. Individual questions in the Wharton data moved as much as 36 points up and 35 points down from the same phrase.</p>
 
-        <p>Much of the 2026 evidence is recent and has not been replicated. The studies above also span three years of models. The oldest ran on davinci-002, Flan-T5 and BLOOM. Most ran on GPT-4o, o4-mini and Gemini 1.5 through 2.5. The two newest, both from May 2026, reached GPT-5-nano in one, and GPT-5 mini, Claude Haiku 4.5 and Gemini 3 Flash in the other. None tested the top models you use today. The direction lines up with current vendor guidance, which is why I am comfortable telling you to stop. It is not a claim that every future model will behave identically.</p>
+        <p>Much of the 2026 evidence is recent and has not been replicated. The studies above also span three years of models. The oldest ran on davinci-002, Flan-T5 and BLOOM. Four of the seven used GPT-4o or GPT-4o-mini, usually next to o4-mini or a Gemini model from 1.5 through 2.5. The two newest, both from May 2026, reached GPT-5-nano in one, and GPT-5 mini, Claude Haiku 4.5 and Gemini 3 Flash in the other. None tested the top models you use today. The direction lines up with current vendor guidance, which is why I am comfortable telling you to stop. It is not a claim that every future model will behave identically.</p>
 
         <p>Being polite to your AI costs nothing measurable. Do it if you want to. Just don't do it expecting better answers.</p>
 
@@ -1782,14 +1782,14 @@ Compare the two proposals. Recommend one and give the reasons that decided it.
         <ul>
           <li>Each experiment used 30 tasks, picked because the model had already failed to correct itself on them.</li>
           <li>The gain was significant in 10 of 12 model-and-task settings.</li>
-          <li>It measures whether the model flags the error out loud. The authors checked final answers in two of the twelve settings, and they did not improve. In the Llama case above, correct final answers went from 70% to 57%, a change the authors report as not significant.</li>
+          <li>It measures whether the model flags the error out loud. The authors checked final answers in two of the twelve settings. Some rose and some fell, and no change was significant. In the Llama case above, correct final answers went from 70% to 57%, a change the authors report as not significant.</li>
           <li>Models that already catch their own errors gained little. DeepSeek-R1 scored 100% with no relabeling at all, on a small check of 57 trials.</li>
         </ul>
         <p>The relabeling ran inside one conversation, not in a fresh chat. Handing the draft to a new chat as "a document to review" is my way of getting the same relabeling by hand. Treat that row as a way to surface errors, then check the fix against the first row.</p>
 
         <div class="info-box warning">
           <strong>The bad draft in your history is not neutral. It is contamination.</strong>
-          A 2026 study of this effect, which the authors call <a href="https://arxiv.org/abs/2602.04288" target="_blank" rel="noopener">Contextual Drag</a> (arXiv:2602.04288), found that failed attempts left in context bias later generations toward structurally similar errors, costing 10 to 20 percent across 11 models on 8 reasoning tasks. Telling the model the draft was wrong did not clear it. In the authors' words, "neither external feedback nor successful self-verification suffices to eliminate this effect." The wrong drafts in that study came from other models and were placed in front of a fresh attempt, so the drag is not about whose draft it is. Any wrong draft sitting in the context pulls the next attempt toward it. That is the reason to start clean: when you want a new attempt, ask again in a chat that does not hold the failed one. When you do hand a draft to a reviewer, ask it to find the errors, not to write the next version on top of it.
+          A 2026 study of this effect, which the authors call <a href="https://arxiv.org/abs/2602.04288" target="_blank" rel="noopener">Contextual Drag</a> (arXiv:2602.04288), found that failed attempts left in context bias later generations toward structurally similar errors, costing 10 to 20 percent across 11 models on 8 reasoning tasks. Telling the model the draft was wrong did not clear it. In the authors' words, "neither external feedback nor successful self-verification suffices to eliminate this effect." The wrong drafts came from the three strongest open-weight models on each task, sometimes the model being tested and sometimes a different one, so the drag is not about whose draft it is. The models were told to verify each draft before writing a new solution. They still drifted. Any wrong draft sitting in the context pulls the next attempt toward it. That is the reason to start clean: when you want a new attempt, ask again in a chat that does not hold the failed one. When you do hand a draft to a reviewer, ask it to find the errors, not to write the next version on top of it.
         </div>
 
         <div class="info-box tip">
