@@ -1032,6 +1032,10 @@ furthermore, moreover, additionally
 3. Make claims. Take sides. Name names.
 4. Cut connectors. Use a period instead.
 
+**Facts.** Use only numbers, names, and dates I gave you or that are in my
+files. Where one is missing, write [NEED: what is missing] and keep going.
+Never fill a gap with a guess.
+
 **Structure.** No "Key Takeaways" section. No heading every 80 words.
 No three-item lists by default. One em-dash per 125 words, maximum.
 
@@ -1046,7 +1050,8 @@ Never tell me a draft is done. Tell me what you'd cut next.</div>
   paramount, holistic, pivotal, crucial
 - Cut every "however," "furthermore," "moreover," "additionally" and use a period
 - Vary sentence length wildly: at least two under 8 words, at least one over 25
-- Every paragraph needs a specific number, name, or date
+- Every paragraph needs a specific number, name, or date. Use only ones I
+  gave you. Where one is missing, write [NEED: what is missing]
 - No three-item lists. No "it's not just X, it's Y." No rhetorical questions
   that you answer in the next sentence.
 - Sound like a tired senior operator texting, not a brand voice.</div>
@@ -1139,14 +1144,14 @@ sentences that caused each failure. Do not rewrite anything.
           <tr><td>3. Connector cull</td><td>Delete most of the "howevers" and "furthermores." Replace with a period.</td></tr>
           <tr><td>4. Opening variation</td><td>Read the first three words of every sentence. Three in a row starting the same way? Rewrite one.</td></tr>
           <tr><td>5. Length burst</td><td>Add at least two sentences under 8 words and one over 28.</td></tr>
-          <tr><td>6. Specificity injection</td><td>Every vague noun and metric-free claim gets a name, number, or date.</td></tr>
+          <tr><td>6. Specificity injection</td><td>Every vague noun and metric-free claim gets a name, number, or date that you supply. No fact to give it? Cut the claim. Claude marks the gap. It does not fill it.</td></tr>
           <tr><td>7. Claim density</td><td>Every paragraph needs one arguable claim. Pure-background paragraphs get folded in or killed.</td></tr>
           <tr><td>8. Read aloud</td><td>Rewrite everything that trips.</td></tr>
         </table>
 
         <h3>The four rules worth memorizing</h3>
         <ul>
-          <li>Put a number, name, or date in every paragraph.</li>
+          <li>Put a number, name, or date in every paragraph, from your own facts.</li>
           <li>Never write three same-length sentences in a row.</li>
           <li>Make a claim someone could argue with.</li>
           <li>Cut the connector. Use a period.</li>
@@ -1155,11 +1160,12 @@ sentences that caused each failure. Do not rewrite anything.
         <h3>The prompt that does the most in one line</h3>
         <div class="code-block">Rewrite this so the final version is 30% shorter and 100% more specific.
 Every sentence you cut was either hedging, repeating a claim, or adding no fact.
+Add no fact I did not give you. Mark each gap [NEED].
 Sound like a tired senior operator texting, not a brand voice.</div>
 
         <div class="info-box key">
           <strong>The Takeaway</strong>
-          None of this makes Claude write for you. It makes Claude stop writing like Claude, which is a different and more useful thing. The specifics still have to come from you &mdash; the number, the name, the thing that actually happened. Claude can't invent those, and every tell on this page is really just Claude covering for the fact that it doesn't have them.
+          None of this makes Claude write for you. It makes Claude stop writing like Claude, which is a different and more useful thing. The specifics still have to come from you &mdash; the number, the name, the thing that actually happened. Claude doesn't have those. Asked for specifics it lacks, it will make them up, which is why the rules above tell it to mark the gap. Every tell on this page is really just Claude covering for the fact that it doesn't have them.
         </div>
 
         <div class="info-box tip">
