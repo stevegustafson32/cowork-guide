@@ -100,7 +100,9 @@ SECTION_CHECKS = {
     # December 2026 source check: each section below was re-read against
     # Anthropic's prompting guidance or the papers it cites, then revised.
     ("prompting.html", "the-minimum-viable-prompt"): "2026-12-03",
-    ("prompting.html", "frameworks-that-actually-work"): "2026-12-03",
+    # Tags and quotes-first rows added 2026-12-04 from the "Structure prompts
+    # with XML tags" and "Long context prompting" parts of Anthropic's page.
+    ("prompting.html", "frameworks-that-actually-work"): "2026-12-04",
     ("prompting.html", "what-not-to-do"): "2026-12-03",
     ("prompting.html", "psychological-forcing-functions"): "2026-12-03",
     ("prompting.html", "recursive-iterative-prompting"): "2026-12-03",
@@ -127,6 +129,10 @@ SECTION_CHECKS = {
     # No product claims. Advice re-read against Anthropic's prompting best
     # practices ("Be clear and direct"); no edit.
     ("prompting.html", "enhance-the-task"): "2026-12-04",
+    # New section 2026-12-04, from four Anthropic Privacy Center pages read in
+    # full that day: changing the model-improvement setting, training on
+    # personal plans, how long data is stored, training on work plans.
+    ("beginner.html", "set-your-privacy"): "2026-12-04",
 }
 
 # Keyed by guide file. Volume number is the guide's position in GUIDES.

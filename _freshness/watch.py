@@ -55,7 +55,8 @@ TAG_RE = re.compile(r"<[^>]+>")
 CHANGELOG_MAX_PAGES = 6
 SKIPPED_FILE = Path(__file__).resolve().parent / "skipped.json"
 SOURCE_HOSTS = (
-    "support.claude.com", "code.claude.com", "docs.claude.com",
+    "support.claude.com",
+    "privacy.claude.com", "code.claude.com", "docs.claude.com",
     "platform.claude.com", "claude.com", "www.anthropic.com", "anthropic.com",
 )
 CITING_FILES = ("*.html", "site_data.py")
