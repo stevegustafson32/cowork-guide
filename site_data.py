@@ -99,13 +99,29 @@ SECTION_CHECKS = {
     ("prompting.html", "enhance-the-output"): "2026-11-12",
     # December 2026 source check: each section below was re-read against
     # Anthropic's prompting guidance or the papers it cites, then revised.
-    ("prompting.html", "the-minimum-viable-prompt"): "2026-12-03",
+    # Batch 2, 2026-12-04. The December 3 pass missed errors in 2, 7, 8 and 9.
+    # Section 2 against Anthropic's prompting best practices ("Give Claude a
+    # role") and Section 4's sources; subtitle no longer says a missing role
+    # costs quality.
+    ("prompting.html", "the-minimum-viable-prompt"): "2026-12-04",
     # Tags and quotes-first rows added 2026-12-04 from the "Structure prompts
     # with XML tags" and "Long context prompting" parts of Anthropic's page.
     ("prompting.html", "frameworks-that-actually-work"): "2026-12-04",
-    ("prompting.html", "what-not-to-do"): "2026-12-03",
-    ("prompting.html", "psychological-forcing-functions"): "2026-12-03",
-    ("prompting.html", "recursive-iterative-prompting"): "2026-12-03",
+    # Section 7 against Anthropic's prompting best practices; two unsourced
+    # lines relabeled as the author's own.
+    ("prompting.html", "what-not-to-do"): "2026-12-04",
+    # Section 8 against every study it cites, full text: arXiv 2307.11760,
+    # 2409.20303 (and the TMLR version), 2508.00614, 2605.29027, the Frontiers
+    # paper (doi 10.3389/frai.2025.1543603), both Wharton persuasion pages,
+    # Google Cloud's prompt design page (with archived copies from 2025) and
+    # Anthropic's best practices. Fourteen sentences fixed.
+    ("prompting.html", "psychological-forcing-functions"): "2026-12-04",
+    # Section 9 against arXiv 2606.05976, 2602.04288 and 2310.01798 (full
+    # text) and Anthropic's Opus 5 and Fable 5 prompting pages.
+    ("prompting.html", "recursive-iterative-prompting"): "2026-12-04",
+    # Section 13: every study row read against the section that cites it;
+    # DreamHost post read in full and relabeled.
+    ("prompting.html", "additional-resources-practice"): "2026-12-04",
     ("claude-writing.html", "six-laws"): "2026-12-03",
     ("claude-writing.html", "sniff-tests"): "2026-12-03",
     ("claude-writing.html", "cheat-sheet"): "2026-12-03",
