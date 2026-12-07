@@ -205,6 +205,12 @@ class AuditQueueTest(unittest.TestCase):
         self.assertIn("reported 2026-12-05", audit_queue.describe(("a.html", "one"), checks, flags))
         self.assertNotIn("reported", audit_queue.describe(("b.html", "three"), checks, flags))
 
+    def test_a_source_check_made_the_same_day_does_not_clear_a_report(self):
+        flags = {("a.html", "one"): "2026-12-07"}
+        checks = {("a.html", "one"): sourced("2026-12-07", "read before the outside check ran")}
+        chosen = audit_queue.queue(self.SECTIONS, checks, flags, 1)
+        self.assertEqual(chosen, [("a.html", "one")])
+
 
 class StampKindTest(unittest.TestCase):
     CHECKS = {

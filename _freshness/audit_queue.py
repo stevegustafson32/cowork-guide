@@ -7,7 +7,7 @@ sections against their sources and records the check in
 site_data.SECTION_CHECKS. The order:
 
   1. sections someone reported a problem in (site_data.AUDIT_FLAGS), until
-     a source check dated on or after the report clears the flag
+     a source check dated after the report clears the flag
   2. sections with no recorded check, in path order
   3. sections revised but never read against sources, oldest first
   4. sections with a source check, oldest first
@@ -43,11 +43,16 @@ def all_sections(root=ROOT):
 
 
 def flag_stands(section, checks, flags):
-    """A report stands until a source check dated on or after it."""
+    """A report stands until a source check dated after it.
+
+    A check made the same day does not clear it: the weekly check and the
+    outside check run on the same Monday, check first, so a same-day report
+    is about text that had already been checked.
+    """
     reported = flags.get(section, NEVER)
     check = checks.get(section)
     cleared = (check is not None and check.kind is CheckKind.SOURCE
-               and check.date >= reported)
+               and check.date > reported)
     stands = bool(reported) and not cleared
     return stands
 

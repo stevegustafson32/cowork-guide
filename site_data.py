@@ -225,7 +225,8 @@ SECTION_CHECKS = {
 # Sections a reader or an outside check reported a problem in:
 # (page, section id) -> the day it was reported. audit_queue.py puts these
 # first. A flag clears itself once the section has a sourced() check dated
-# on or after it, so delete nothing by hand.
+# after it, so delete nothing by hand. A check made the same day does not
+# clear it: a same-day report came after that check.
 AUDIT_FLAGS = {
     # A reader's review, 2026-12-04: four lines in Step 1 state findings with
     # no source, and Steps 2, 3, 5 and 6 have never had a source check.
@@ -237,6 +238,17 @@ AUDIT_FLAGS = {
     # Review of the 2026-12-07 freshness request. Section 11: "In January
     # 2026, Microsoft documented" an attack has no source that opens.
     ("prompting.html", "prompt-injection"): "2026-12-07",
+    # Outside check, 2026-12-07 (the dry run). A different vendor's model
+    # read Prompting and Writing; each finding was re-read against its source
+    # and the rulings are in the pull request that added these. Section 11
+    # above carries the four safety findings.
+    ("prompting.html", "stop-googling-start-prompting"): "2026-12-07",
+    ("prompting.html", "enhance-the-role"): "2026-12-07",
+    ("prompting.html", "enhance-the-output"): "2026-12-07",
+    ("prompting.html", "psychological-forcing-functions"): "2026-12-07",
+    ("prompting.html", "recursive-iterative-prompting"): "2026-12-07",
+    ("prompting.html", "one-page-cheat-sheet"): "2026-12-07",
+    ("claude-writing.html", "cheat-sheet"): "2026-12-07",
 }
 
 class Citation(NamedTuple):
