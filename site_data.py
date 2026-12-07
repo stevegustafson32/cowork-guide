@@ -278,7 +278,7 @@ CITATIONS = [
     Citation(
         "anthropic-long-context",
         "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
-        "2026-12-04",
+        "2026-12-07",
         {PROMPTING: ("up to 30%",)},
     ),
     Citation(
