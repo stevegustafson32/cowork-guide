@@ -8,7 +8,7 @@ after adding a guide, changing a cover's wording, or when build-covers.py
 reports that a guide's cover date moved:
 
     python3 build-og.py                  # every card
-    python3 build-og.py prompting.html   # only the cards for the pages named
+    python3 build-og.py prompting.html   # the pages named, plus the home card
 
 Uses system fonts only (Georgia, Helvetica), so it needs no network.
 """
@@ -21,7 +21,7 @@ from importlib import import_module
 from pathlib import Path
 from typing import NamedTuple
 
-from site_blocks import month_label, page_date
+from site_blocks import HOME_PAGE, month_label, page_date
 from site_data import COVERS, GUIDES
 
 ROOT = Path(__file__).parent
@@ -99,11 +99,12 @@ BODY = """
 """
 
 
-def cover_markup(number, page):
-    """One guide's paper cover, dated like the cover on the page itself."""
+def cover_markup(number, page, dated_as=None):
+    """One guide's paper cover, dated like the cover on the page itself.
+    `dated_as` names another page whose date to print instead."""
     cover = COVERS[page]
     markup = COVERS_MODULE.cover_html(number, cover.title_html, cover.subtitle,
-                                      month_label(page_date(page)))
+                                      month_label(page_date(dated_as or page)))
     return markup
 
 
@@ -134,7 +135,7 @@ def card_page(card):
 
 
 def home_page():
-    markup = cover_markup(1, HOME_COVER)
+    markup = cover_markup(1, HOME_COVER, dated_as=HOME_PAGE)
     card = Card(HOME_FILE, "Ten guides, in order", "Claude for <i>knowledge work</i>", HOME_TAGLINE, markup)
     return card_page(card)
 
@@ -160,9 +161,8 @@ def main():
     for card in guide_cards(only) + ([] if only else OTHER_CARDS):
         render(card_page(card), ASSETS / card.file)
         print(f"  {card.file}")
-    if not only or HOME_COVER in only:
-        render(home_page(), ASSETS / HOME_FILE)
-        print(f"  {HOME_FILE}")
+    render(home_page(), ASSETS / HOME_FILE)
+    print(f"  {HOME_FILE}")
     return 0
 
 
