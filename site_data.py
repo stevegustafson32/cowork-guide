@@ -243,6 +243,128 @@ AUDIT_FLAGS = {
     ("workflows.html", "the-6-am-dispatch"): "2026-12-07",
 }
 
+class Citation(NamedTuple):
+    """One study or source a guide quotes numbers from.
+
+    `quotes` maps each page to the figures it quotes, written as they
+    appear in the page's text. `read` is the day someone last read the
+    source itself against those figures; an abstract or a summary does not
+    count. check-stale.py fails when a quoted figure leaves its page, when
+    a page drops the link to `url`, and when a research figure sits on a
+    guide with no entry here.
+    """
+    key: str
+    url: str
+    read: str
+    quotes: dict
+
+
+PROMPTING = "prompting.html"
+ADVANCED = "level-2.html"
+
+# The citation ledger. Add the entry in the same change that adds the
+# figure to a page, after reading the source. To correct a figure, read the
+# source again, change the page and this list together, and move `read`.
+# A study's own date never moves; `read` is ours.
+CITATIONS = [
+    Citation(
+        "anthropic-long-context",
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+        "2026-12-04",
+        {PROMPTING: ("up to 30%",)},
+    ),
+    Citation(
+        "wharton-chain-of-thought-2025",
+        "https://arxiv.org/abs/2506.07142",
+        "2026-12-03",
+        {PROMPTING: ()},
+    ),
+    Citation(
+        "wharton-expert-personas-2025",
+        "https://arxiv.org/abs/2512.05858",
+        "2026-12-04",
+        {PROMPTING: ("six models", "198 GPQA Diamond questions", "300 MMLU-Pro questions",
+                     "25 times per prompt", "nine statistically significant drops")},
+    ),
+    Citation(
+        "zheng-personas-2024",
+        "https://arxiv.org/abs/2311.10054",
+        "2026-12-04",
+        {PROMPTING: ()},
+    ),
+    Citation(
+        "emotionprompt-2023",
+        "https://arxiv.org/abs/2307.11760",
+        "2026-12-04",
+        {PROMPTING: ("up to 115%", "eleven emotional phrases")},
+    ),
+    Citation(
+        "vaugrante-replication-2025",
+        "https://arxiv.org/abs/2409.20303",
+        "2026-12-04",
+        {PROMPTING: ("2.58%", "+1%", "p = .74", "Six models", "Seven hundred fifty hand-checked questions")},
+    ),
+    Citation(
+        "wharton-tips-and-threats-2025",
+        "https://arxiv.org/abs/2508.00614",
+        "2026-12-04",
+        {PROMPTING: ("6.0 points", "6.1 points", "27.5 points", "36 points up", "35 points down")},
+    ),
+    Citation(
+        "zurich-politeness-2025",
+        "https://doi.org/10.3389/frai.2025.1543603",
+        "2026-12-04",
+        {PROMPTING: ("19,800", "94% of the time", "A neutral request, 77%", "A rude one, 28%",
+                     "it was 28%", "96%, 96% and 94%",
+                     "100% polite, 99% neutral and 94% impolite", "p = 0.32",
+                     "100% on all three")},
+    ),
+    Citation(
+        "wharton-persuasion-2025",
+        "https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-initial-study/",
+        "2026-12-04",
+        {PROMPTING: ("28,000 conversations", "33.3% to 72.0%")},
+    ),
+    Citation(
+        "wharton-persuasion-2026",
+        "https://gail.wharton.upenn.edu/research-and-insights/persuading-llms-objectionable-requests/",
+        "2026-12-04",
+        {PROMPTING: ("126,000 conversations", "35.3% to 51.3%")},
+    ),
+    Citation(
+        "mind-your-tone-2026",
+        "https://arxiv.org/abs/2605.29027",
+        "2026-12-04",
+        {PROMPTING: ("seven tones on four models", "10.35 points", "12.5 points")},
+    ),
+    Citation(
+        "self-correction-illusion-2026",
+        "https://arxiv.org/abs/2606.05976",
+        "2026-12-04",
+        {PROMPTING: ("23 to 93 percentage points", "0% to 87%", "two of the twelve settings",
+                     "70% to 57%", "scored 100%", "57 trials")},
+    ),
+    Citation(
+        "contextual-drag-2026",
+        "https://arxiv.org/abs/2602.04288",
+        "2026-12-04",
+        {PROMPTING: ("10 to 20 percent", "11 models", "8 reasoning tasks")},
+    ),
+    Citation(
+        "huang-self-correction-2024",
+        "https://arxiv.org/abs/2310.01798",
+        "2026-12-04",
+        {PROMPTING: ("6.5 points", "95.5, then 91.5, then 89.0")},
+    ),
+    Citation(
+        "anthropic-agent-memory-2026",
+        "https://www.anthropic.com/research/components-of-agent-memory",
+        "2026-11-12",
+        {ADVANCED: ("0.655", "0.838", "0.644 to 0.833", "413 memory files", "225 folders",
+                    "one badge", "earned four")},
+    ),
+]
+
 # Keyed by guide file. Volume number is the guide's position in GUIDES.
 COVERS = {
     "prompting.html": Cover("The <i>Prompting</i> Guide", "From search bar to strategic partner. Stop Googling. Start engineering."),
