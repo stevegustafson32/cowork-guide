@@ -141,6 +141,15 @@ SECTION_CHECKS = {
     ("prompting.html", "stop-googling-start-prompting"): "2026-12-04",
     # Against arXiv:2512.05858 (full text), the ACL Anthology record for Zheng
     # et al. and Anthropic's prompting best practices; three sentences fixed.
+    # Freshness 2026-12-07. Section 10: the one checkable claim (CLAUDE.md
+    # loads before the prompt) against Claude Code's memory docs ("loaded at
+    # launch"); the rest is advice.
+    ("prompting.html", "context-engineering"): "2026-12-07",
+    # Section 12: the stakes line rests on Section 8's studies (checked
+    # 2026-12-04); the auto-approval line against Anthropic's Claude in Chrome
+    # GA post (2026-08-26) and the Claude Code permission-modes docs. The rest
+    # is advice.
+    ("prompting.html", "one-page-cheat-sheet"): "2026-12-07",
     ("prompting.html", "enhance-the-role"): "2026-12-04",
     # No product claims. Advice re-read against Anthropic's prompting best
     # practices ("Be clear and direct"); no edit.
@@ -660,5 +669,16 @@ CHANGES = [
         "https://claude.com/changelog/claude-comes-to-apple-watch",
         (),
         "2026-12-04",
+    ),
+    Change(
+        "2026-12-07",
+        "Google Drive connector changes only files Claude created",
+        "Anthropic's help page now says the Google Drive connector can share, "
+        "move or trash only files Claude created. Doing any of that to another "
+        "file fails, including files of your own, so make those changes in "
+        "Google Drive yourself.",
+        "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
+        ("workflows.html",),
+        "2026-12-07",
     ),
 ]
