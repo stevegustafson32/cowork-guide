@@ -237,10 +237,6 @@ AUDIT_FLAGS = {
     # Review of the 2026-12-07 freshness request. Section 11: "In January
     # 2026, Microsoft documented" an attack has no source that opens.
     ("prompting.html", "prompt-injection"): "2026-12-07",
-    # Workflow 1, "What Waits for You": says saving a draft or a PDF needs
-    # approval outside Auto mode. The help page's list was reported as naming
-    # send, reply, forward, share, move and trash only.
-    ("workflows.html", "the-6-am-dispatch"): "2026-12-07",
 }
 
 class Citation(NamedTuple):
