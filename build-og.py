@@ -4,9 +4,11 @@
 One 1200x630 PNG per page in assets/, captured with headless Chrome from a
 single template: the brand and title on the left, the guide's paper cover
 (the same markup and cover.css the site uses) standing on the right. Run it
-after adding a guide or changing a cover's wording:
+after adding a guide, changing a cover's wording, or when build-covers.py
+reports that a guide's cover date moved:
 
-    python3 build-og.py
+    python3 build-og.py                  # every card
+    python3 build-og.py prompting.html   # only the cards for the pages named
 
 Uses system fonts only (Georgia, Helvetica), so it needs no network.
 """
@@ -19,6 +21,7 @@ from importlib import import_module
 from pathlib import Path
 from typing import NamedTuple
 
+from site_blocks import month_label, page_date
 from site_data import COVERS, GUIDES
 
 ROOT = Path(__file__).parent
@@ -27,7 +30,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 WIDTH, HEIGHT = 1200, 630
 SITE = "stevesaiguide.com"
 ACCENT = "#d4956a"
-STAMP = "October 2026"
+HOME_COVER = "prompting.html"
 COVERS_MODULE = import_module("build-covers")
 
 
@@ -96,14 +99,24 @@ BODY = """
 """
 
 
-def guide_cards():
+def cover_markup(number, page):
+    """One guide's paper cover, dated like the cover on the page itself."""
+    cover = COVERS[page]
+    markup = COVERS_MODULE.cover_html(number, cover.title_html, cover.subtitle,
+                                      month_label(page_date(page)))
+    return markup
+
+
+def guide_cards(only=()):
+    """A card per guide; `only` limits them to the pages named."""
     cards = []
     for number, guide in enumerate(GUIDES, 1):
+        if only and guide.file not in only:
+            continue
         cover = COVERS[guide.file]
         stem = guide.file.replace(".html", "")
-        markup = COVERS_MODULE.cover_html(number, cover.title_html, cover.subtitle, STAMP)
         cards.append(Card(f"og-{stem}.png", f"Step {number} · {GUIDE_KICKERS[guide.file]}",
-                          cover.title_html, cover.subtitle, markup))
+                          cover.title_html, cover.subtitle, cover_markup(number, guide.file)))
     return cards
 
 
@@ -121,8 +134,7 @@ def card_page(card):
 
 
 def home_page():
-    cover = COVERS["prompting.html"]
-    markup = COVERS_MODULE.cover_html(1, cover.title_html, cover.subtitle, STAMP)
+    markup = cover_markup(1, HOME_COVER)
     card = Card(HOME_FILE, "Ten guides, in order", "Claude for <i>knowledge work</i>", HOME_TAGLINE, markup)
     return card_page(card)
 
@@ -141,11 +153,16 @@ def render(markup, target):
 def main():
     if not Path(CHROME).exists():
         raise SystemExit(f"Chrome not found at {CHROME}")
-    for card in guide_cards() + OTHER_CARDS:
+    only = tuple(sys.argv[1:])
+    unknown = [page for page in only if page not in COVERS]
+    if unknown:
+        raise SystemExit(f"not a guide: {', '.join(unknown)}")
+    for card in guide_cards(only) + ([] if only else OTHER_CARDS):
         render(card_page(card), ASSETS / card.file)
         print(f"  {card.file}")
-    render(home_page(), ASSETS / HOME_FILE)
-    print(f"  {HOME_FILE}")
+    if not only or HOME_COVER in only:
+        render(home_page(), ASSETS / HOME_FILE)
+        print(f"  {HOME_FILE}")
     return 0
 
 

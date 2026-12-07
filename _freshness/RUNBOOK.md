@@ -78,8 +78,11 @@ If two Anthropic pages disagree, record both and say so.
 
 ## 3. Audit three sections
 
-`python3 _freshness/audit_queue.py` names the three sections that have gone
-longest without a recorded check. For each one:
+`python3 _freshness/audit_queue.py` names the three sections most in need
+of a source check. Sections someone reported a problem in come first
+(`site_data.AUDIT_FLAGS`), then sections never checked, then sections
+revised but never read against sources, then the oldest source checks.
+For each one:
 
 1. Read the section. List each checkable claim: a product name, price,
    plan, limit, menu path or date; what a feature does; what a study
@@ -89,13 +92,68 @@ longest without a recorded check. For each one:
    number or a model name is at stake; an abstract is not enough.
 3. Source contradicts the guide: fix the sentence. Source agrees: no edit.
    No source found: leave the sentence, and list it under "Not confirmed".
-4. Add `("page.html", "section-id"): "YYYY-MM-DD"` to `SECTION_CHECKS` with
-   a one-line comment naming the sources. Add it when every claim was
-   checked, and also when the section holds advice with no checkable
-   claim (the comment says so). Skip the line if any claim went unchecked.
+4. Record the result in `SECTION_CHECKS`. There are two kinds, and the
+   stamp at the end of the section prints which one it got:
+   - Every claim checked:
+     `("page.html", "section-id"): sourced("YYYY-MM-DD", "what you opened")`.
+     The second value names each source you opened. It is required, and
+     the build fails without it. A section of advice with no checkable
+     claim also gets `sourced()`; say "no checkable claims" there. The
+     stamp reads "Checked against sources, <month>".
+   - You edited the section and any claim in it went unchecked:
+     `("page.html", "section-id"): revised("YYYY-MM-DD")`. The stamp reads
+     "Revised <month>".
+   - No edit and a claim unchecked: no line.
+   A `sourced()` check dated on or after a section's `AUDIT_FLAGS` date
+   clears the flag. Leave the flag's line in place.
+5. Found a problem you cannot fix in this run (no source, or a ruling Steve
+   has to make)? Add `("page.html", "section-id"): "YYYY-MM-DD"` to
+   `AUDIT_FLAGS` with a comment naming the claim, and list it under "Not
+   confirmed".
 
 A study's date and citation never move. A sentence that misstates what
 the study found is wrong and gets fixed.
+
+## First Monday of the month: the outside check
+
+Every check above is made by the model family that wrote the guides. Once
+a month a model from another vendor reads a third of the site. Steve chose
+Codex (2026-12-07). Do this after step 3 on the first Monday of the month,
+and whenever Steve asks for one.
+
+1. Build the bundle from the clean `main` checkout of step 1. It holds the
+   prompt in `_freshness/outside-check-prompt.md` and the text of this
+   month's guides. `python3 _freshness/outside_check.py --list` shows the
+   three groups; each comes up every third month.
+   ```
+   mkdir -p ~/.stevesaiguide-freshness/outside
+   python3 _freshness/outside_check.py > ~/.stevesaiguide-freshness/outside/bundle.txt
+   ```
+2. Run Codex on it, once, from the state folder. It reads the bundle and
+   the web. It gets no access to the repo and writes nothing.
+   ```
+   cd ~/.stevesaiguide-freshness/outside
+   codex --search exec --skip-git-repo-check -s read-only \
+     -c 'model_reasoning_effort="high"' - < bundle.txt > report.txt 2>&1
+   ```
+   Allow 20 minutes. The header of `report.txt` names the model; put it in
+   the pull request. If the report ends with a usage-limit message, say so
+   in the pull request, keep what it wrote, and do not retry in this run.
+   If `codex` is missing or signed out, report that and skip this section.
+3. The findings are leads, not facts. The December 2026 reader review had
+   25 findings and 9 were already fixed when it arrived. For each finding,
+   open the guide text in the repo and the primary source yourself, then
+   rule: **confirmed** (the source contradicts the guide), **not
+   reproduced** (say what the source says), or **not checked** (say why).
+4. Fix a confirmed finding in this request only when the edit is one or
+   two sentences and the source is open in front of you. Anything larger,
+   or anything about research numbers, retention, training or legal terms:
+   add the section to `AUDIT_FLAGS` and leave the text for a session with
+   Steve.
+5. An outside finding never earns a `sourced()` line by itself. Step 3.4
+   still decides that.
+6. List every finding and its ruling in the pull request under "Outside
+   check", including the ones that did not reproduce.
 
 ## 4. Draft
 
@@ -120,7 +178,8 @@ the study found is wrong and gets fixed.
    - Never edit between `SAG-` marker comments. Those blocks are generated.
    - Inside `.info-box`, use `<b>` for inline bold. `<strong>` breaks the line.
    - If the same wrong claim appears in another section, fix it there too
-     and say so. Do not record a check for that other section.
+     and say so. Record `revised("YYYY-MM-DD")` for that other section,
+     never `sourced()`.
    - If Anthropic says the Cowork merge has finished rolling out, say so in
      the pull request. Do not empty `ROLLOUT` yourself.
 4. Writing: plain second person, short sentences, specific dates and names.
@@ -142,6 +201,7 @@ Run in this order:
 python3 build-nav.py
 python3 build-search-index.py
 python3 build-stamps.py
+python3 build-covers.py
 python3 build-search-index.py
 python3 build-nav.py
 python3 check-stale.py
@@ -149,15 +209,19 @@ python3 _freshness/sitecheck.py
 ```
 
 `check-stale.py` must report "0 failing". `sitecheck.py` must report "0 new".
-If the lint names covers or share images, run `python3 build-covers.py`
-and `python3 build-og.py`, then the list again. Fix what fails. If you
-cannot, stop, leave the branch unpushed, and report.
+A guide's cover, badge and footer carry the month of its newest change or
+section check, so the first check of a new month moves them. When
+`build-covers.py` prints a guide's name, its share image is now behind:
+run `python3 build-og.py <that page> ...` for the pages it named (it needs
+Google Chrome) and commit the `assets/og-*.png` files it rewrites. Fix
+what fails. If you cannot, stop, leave the branch unpushed, and report.
 
 ## 6. Open the pull request
 
 1. `git add` by name: the files you edited, `_freshness/skipped.json`, and
    the files the build regenerated (`search-index.json`, `sitemap.xml`,
-   `whats-changed.html`, and any page whose stamps moved). Commit with a
+   `whats-changed.html`, any page whose stamps or cover moved, and any
+   share image `build-og.py` rewrote). Commit with a
    message that starts `Freshness YYYY-MM-DD:` and ends with the co-author
    line the session gives you.
 2. `git push -u origin freshness/YYYY-MM-DD`. This pushes the branch only.

@@ -16,7 +16,7 @@ from datetime import date
 from urllib.parse import urlparse
 
 from site_data import (AFTER_PATH, BASE_EDITION, CHANGELOG_PAGE, CHANGES,
-                       EXTRAS, GUIDES, ROLLOUT, change_id)
+                       EXTRAS, GUIDES, ROLLOUT, SECTION_CHECKS, change_id)
 
 SITE_URL = "https://stevesaiguide.com/"
 HOME_PAGE = "index.html"
@@ -34,6 +34,21 @@ GUIDE_PRIORITY = "0.8"
 PAGE_PRIORITY = {"About": "0.6", "Updates": "0.6", "Plugin": "0.5"}
 
 GUIDE_TITLES = {g.file: g.title for g in GUIDES}
+DIV_RE = re.compile(r"<div\b|</div>")
+
+
+def closing_div(source, open_start):
+    """Index of the `</div>` that closes the div opened at open_start."""
+    depth = 0
+    position = -1
+    for match in DIV_RE.finditer(source, open_start):
+        depth += 1 if match.group(0) == "<div" else -1
+        if depth == 0:
+            position = match.start()
+            break
+    if position < 0:
+        raise ValueError("unbalanced <div> after offset %d" % open_start)
+    return position
 
 
 def fill(src, name, render):
@@ -45,16 +60,30 @@ def fill(src, name, render):
 
 
 def site_date():
-    """The day the site was last revised for any change."""
+    """The day the site was last revised: any product change, any section check."""
     applied = [c.applied for c in CHANGES if c.applied]
-    return max(applied + [BASE_EDITION])
+    checked = [check.date for check in SECTION_CHECKS.values()]
+    latest = max(applied + checked + [BASE_EDITION])
+    return latest
+
+
+def change_date(page):
+    """The day one page was last revised for a product change."""
+    applied = [c.applied for c in CHANGES if c.applied and page in c.pages]
+    latest = max(applied + [BASE_EDITION])
+    return latest
 
 
 def page_date(page):
-    """The day one page was last revised; home and the log track the whole site."""
-    applied = [c.applied for c in CHANGES if c.applied and page in c.pages]
-    latest = max(applied + [BASE_EDITION])
-    return site_date() if page in (HOME_PAGE, CHANGELOG_PAGE) else latest
+    """The day one page was last worked on: its newest product change or
+    section check. Home and the log track the whole site. Covers, badges,
+    footers and the sitemap print this; section stamps use change_date()."""
+    checked = [check.date for (checked_page, _), check in SECTION_CHECKS.items()
+               if checked_page == page]
+    latest = max(checked + [change_date(page)])
+    if page in (HOME_PAGE, CHANGELOG_PAGE):
+        latest = site_date()
+    return latest
 
 
 def month_label(iso):

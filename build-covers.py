@@ -4,8 +4,10 @@
 Each guide's hero gets its cover as the last child of `<div class="hero">`,
 between SAG-COVER markers so a rerun replaces it. The title, subtitle and
 volume number come from site_data.COVERS and GUIDES; the date comes from the
-shared SAG-STAMP marker so check-stale.py keeps it current. cover.css is
-linked after nav.css on any guide that does not have it yet.
+page's SAG-STAMP marker, which build-nav.py fills from
+site_blocks.page_date(). Run this after build-nav.py: check-stale.py fails
+when a cover's date is behind its page. cover.css is linked after nav.css
+on any guide that does not have it yet.
 
     python3 build-covers.py
 
@@ -77,12 +79,18 @@ def link_stylesheet(source):
     return result
 
 
+def cover_page(volume, page, source):
+    """The page with its cover rebuilt from the page's own date stamp."""
+    cover = COVERS[page]
+    block = cover_html(volume, cover.title_html, cover.subtitle, month_stamp(source))
+    updated = link_stylesheet(inject(source, block))
+    return updated
+
+
 def build_one(volume, guide):
     path = ROOT / guide.file
     source = path.read_text(encoding="utf-8")
-    cover = COVERS[guide.file]
-    block = cover_html(volume, cover.title_html, cover.subtitle, month_stamp(source))
-    updated = link_stylesheet(inject(source, block))
+    updated = cover_page(volume, guide.file, source)
     changed = updated != source
     if changed:
         path.write_text(updated, encoding="utf-8")
