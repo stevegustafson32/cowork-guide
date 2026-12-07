@@ -104,8 +104,9 @@ For each one:
      `("page.html", "section-id"): revised("YYYY-MM-DD")`. The stamp reads
      "Revised <month>".
    - No edit and a claim unchecked: no line.
-   A `sourced()` check dated on or after a section's `AUDIT_FLAGS` date
-   clears the flag. Leave the flag's line in place.
+   A `sourced()` check dated after a section's `AUDIT_FLAGS` date clears
+   the flag. A check made the same day does not, because a same-day report
+   came after it. Leave the flag's line in place.
 5. Found a problem you cannot fix in this run (no source, or a ruling Steve
    has to make)? Add `("page.html", "section-id"): "YYYY-MM-DD"` to
    `AUDIT_FLAGS` with a comment naming the claim, and list it under "Not
