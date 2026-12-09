@@ -8,12 +8,15 @@ The stamp says what was done, from site_data.SECTION_CHECKS:
     Revised <month>                    a revised() entry: edited, claims
                                        not re-read
     Updated <month>                    no entry, or one older than the
-                                       page's last product change
+                                       last product change that touched
+                                       the section
 
-"Updated" carries the day the page was last revised for a product change
-(site_blocks.change_date). A page revision does not prove each section on
-it was verified, and a check on one section says nothing about the next,
-so neither earns the word "Checked". The line links to the change log.
+"Updated" carries the day the section was last revised for a product
+change (site_blocks.section_change_date). A change that names its sections
+moves only those; a change that names none moves every section on its
+pages. A page revision does not prove each section on it was verified,
+and a check on one section says nothing about the next, so neither earns
+the word "Checked". The line links to the change log.
 Markup sits between SAG-CHECKED markers as the last child of each
 `.accordion[id]`, so a rerun replaces it.
 
@@ -27,7 +30,7 @@ import sys
 from pathlib import Path
 from typing import assert_never
 
-from site_blocks import change_date, closing_div, month_label
+from site_blocks import closing_div, month_label, section_change_date
 from site_data import CHANGELOG_PAGE, GUIDES, SECTION_CHECKS, CheckKind
 
 ROOT = Path(__file__).parent
@@ -52,19 +55,20 @@ def stamp_html(iso, label, verb):
 
 
 def current_check(page, section_id, checks=None):
-    """The section's recorded check, if it is at least as new as the page's
-    last product change. An older check predates text that has since moved."""
+    """The section's recorded check, if it is at least as new as the last
+    product change that touched the section. An older check predates text
+    that has since moved."""
     table = SECTION_CHECKS if checks is None else checks
     check = table.get((page, section_id))
-    if check is not None and check.date < change_date(page):
+    if check is not None and check.date < section_change_date(page, section_id):
         check = None
     return check
 
 
 def section_date(page, section_id, checks=None):
-    """The check date when the check is current, else the page's change date."""
+    """The check date when the check is current, else the section's change date."""
     check = current_check(page, section_id, checks)
-    iso = check.date if check else change_date(page)
+    iso = check.date if check else section_change_date(page, section_id)
     return iso
 
 

@@ -33,6 +33,9 @@ class Change(NamedTuple):
 
     `date` is the event date and never moves. `applied` is the day the
     guides were revised for it; empty means they have not been yet.
+    `sections` names what the revision touched, as (page, section id)
+    pairs. On a page with sections named, only those section stamps move.
+    On a page with none named, every section stamp on it moves.
     """
     date: str
     title: str
@@ -40,6 +43,7 @@ class Change(NamedTuple):
     source: str
     pages: tuple
     applied: str = ""
+    sections: tuple = ()
 
 
 # The path, in reading order. Read times come from the homepage ramp cards.
@@ -545,6 +549,25 @@ CHANGES = [
         "https://claude.com/changelog/docs-slides-design-out-of-beta",
         (),
         "2026-12-04",
+    ),
+    Change(
+        "2026-10-22",
+        "Auto becomes the starting approval mode in the Claude app",
+        "Anthropic said on October 22 that auto mode would roll out the next "
+        "week as the default for new sessions in most Claude apps on Pro, Max "
+        "and Team plans. Its help page now lists Auto as rolling out as the "
+        "default on Pro, Max, Ultra and Team; Manual is the default on "
+        "Enterprise, except in the Chrome side panel. If you last chose Manual "
+        "in a browser or app, new "
+        "conversations there keep starting in Manual. In Auto an automated "
+        "check reviews actions instead of you. A connector tool set to "
+        "Always allow runs without that check unless its connector marks it "
+        "destructive, and it runs without asking in Manual too.",
+        "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
+        ("prompting.html",),
+        "2026-12-09",
+        (("prompting.html", "prompt-injection"),
+         ("prompting.html", "one-page-cheat-sheet")),
     ),
     Change(
         "2026-10-30",

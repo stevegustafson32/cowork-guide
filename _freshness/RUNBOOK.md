@@ -164,7 +164,11 @@ and whenever Steve asks for one.
    in the style of its neighbours: event date, short title, two to four
    sentences close to the source wording, source URL, the guide files it
    touches. Then set `applied`:
-   - This request carries the guide edit: `applied` is today.
+   - This request carries the guide edit: `applied` is today. Add
+     `sections`, one `(page, section id)` pair for each section you
+     edited. Only those stamps move. Leave `sections` out only when the
+     change rewrote the whole page, because then every section stamp on
+     the page reads "Updated" and loses its source check.
    - The guides are already true and need no edit: `pages=()` and
      `applied` is today. The page shows "No guide change needed."
    - The guides were revised for it before it was logged: list those

@@ -74,10 +74,37 @@ def change_date(page):
     return latest
 
 
+def change_touches(change, page, section_id):
+    """Whether a change moved one section: the change names it, or names
+    no section on that page and so covers the whole page."""
+    named = [named_id for named_page, named_id in change.sections
+             if named_page == page]
+    touched = page in change.pages and (not named or section_id in named)
+    return touched
+
+
+def stray_sections(change, ids_by_page):
+    """The (page, section id) pairs a change names that cannot move a
+    stamp: the page is not in its `pages`, or holds no such id."""
+    stray = [(page, section_id) for page, section_id in change.sections
+             if page not in change.pages
+             or section_id not in ids_by_page.get(page, ())]
+    return stray
+
+
+def section_change_date(page, section_id):
+    """The day one section was last revised for a product change."""
+    applied = [c.applied for c in CHANGES
+               if c.applied and change_touches(c, page, section_id)]
+    latest = max(applied + [BASE_EDITION])
+    return latest
+
+
 def page_date(page):
     """The day one page was last worked on: its newest product change or
     section check. Home and the log track the whole site. Covers, badges,
-    footers and the sitemap print this; section stamps use change_date()."""
+    footers and the sitemap print this; section stamps use
+    section_change_date()."""
     checked = [check.date for (checked_page, _), check in SECTION_CHECKS.items()
                if checked_page == page]
     latest = max(checked + [change_date(page)])

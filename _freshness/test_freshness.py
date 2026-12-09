@@ -229,7 +229,8 @@ class StampKindTest(unittest.TestCase):
 
     def test_a_check_older_than_the_page_revision_reads_updated(self):
         self.assertEqual(self.verb("stale"), "Updated")
-        self.assertEqual(stamps.section_date("x.html", "stale", self.CHECKS), site_blocks.change_date("x.html"))
+        self.assertEqual(stamps.section_date("x.html", "stale", self.CHECKS),
+                         site_blocks.section_change_date("x.html", "stale"))
 
     def test_a_source_check_must_name_its_sources(self):
         with self.assertRaises(ValueError):
@@ -258,6 +259,48 @@ class PageDateTest(unittest.TestCase):
 
     def test_home_tracks_the_newest_date_on_the_site(self):
         self.assertEqual(site_blocks.page_date(site_blocks.HOME_PAGE), "2026-12-03")
+
+
+class ChangeScopeTest(unittest.TestCase):
+    SOURCE = "https://claude.com/changelog/x"
+    SCOPED = Change("2026-10-22", "t", "b", SOURCE, ("x.html", "y.html"), "2026-12-09",
+                    (("x.html", "named"),))
+    CHECKS = {
+        ("x.html", "named"): sourced("2026-12-04", "the paper"),
+        ("x.html", "other"): sourced("2026-12-04", "the paper"),
+        ("y.html", "any"): sourced("2026-12-04", "the paper"),
+    }
+
+    def setUp(self):
+        for name, value in (("CHANGES", [self.SCOPED]), ("SECTION_CHECKS", self.CHECKS)):
+            patcher = mock.patch.object(site_blocks, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def test_a_change_that_names_sections_moves_only_those(self):
+        self.assertEqual(stamps.section_verb("x.html", "named", self.CHECKS), "Updated")
+        self.assertEqual(stamps.section_date("x.html", "named", self.CHECKS), "2026-12-09")
+        self.assertEqual(stamps.section_verb("x.html", "other", self.CHECKS), "Checked against sources,")
+        self.assertEqual(stamps.section_date("x.html", "other", self.CHECKS), "2026-12-04")
+
+    def test_a_page_with_no_section_named_moves_whole(self):
+        self.assertEqual(stamps.section_verb("y.html", "any", self.CHECKS), "Updated")
+        self.assertEqual(stamps.section_date("y.html", "any", self.CHECKS), "2026-12-09")
+
+    def test_a_named_section_checked_that_day_keeps_its_check(self):
+        checks = {("x.html", "named"): sourced("2026-12-09", "the help page")}
+        self.assertEqual(stamps.section_verb("x.html", "named", checks), "Checked against sources,")
+
+    def test_the_page_date_still_follows_a_scoped_change(self):
+        self.assertEqual(site_blocks.page_date("x.html"), "2026-12-09")
+
+    def test_a_section_that_is_not_on_a_listed_page_is_stray(self):
+        ids_by_page = {"x.html": {"named"}, "z.html": {"named"}}
+        wrong_id = self.SCOPED._replace(sections=(("x.html", "missing"),))
+        wrong_page = self.SCOPED._replace(sections=(("z.html", "named"),))
+        self.assertEqual(site_blocks.stray_sections(self.SCOPED, ids_by_page), [])
+        self.assertEqual(site_blocks.stray_sections(wrong_id, ids_by_page), [("x.html", "missing")])
+        self.assertEqual(site_blocks.stray_sections(wrong_page, ids_by_page), [("z.html", "named")])
 
 
 class OutsideCheckTest(unittest.TestCase):
