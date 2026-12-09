@@ -17,8 +17,7 @@ import sys
 from pathlib import Path
 from typing import NamedTuple
 
-from site_blocks import stray_sections
-from site_data import CHANGES, EXTRA_PAGES, GUIDES, NUMBER_WORDS
+from site_data import EXTRA_PAGES, GUIDES, NUMBER_WORDS
 
 ROOT = Path(__file__).parent
 GUIDE_ORDER = [guide.file for guide in GUIDES]
@@ -244,13 +243,12 @@ def check_section_stamps(page, src, stamper):
     return findings
 
 
-def check_change_sections(ids_by_page):
+def check_change_sections(ids_by_page, stamper):
     """Every section a product change names is on a page that change lists."""
     findings = [
-        Finding(FAIL, page, f'change "{change.title}" names section #{section_id}, '
+        Finding(FAIL, page, f'change "{title}" names section #{section_id}, '
                             "which is not on a page that change lists")
-        for change in CHANGES
-        for page, section_id in stray_sections(change, ids_by_page)]
+        for title, page, section_id in stamper.stray_change_sections(ids_by_page)]
     return findings
 
 
@@ -347,11 +345,11 @@ def collect():
         findings += check_copy_words(page, src)
     for name in (SEARCH_SCRIPT, INDEX_FILE):
         findings += check_guide_counts(name, read(name))
-    findings += check_change_sections(ids_by_page)
     findings += check_ramp_cards(sources[HOME_PAGE])
     findings += check_sitemap()
     findings += check_search_index()
     findings += check_inbound_links(sources)
+    findings += check_change_sections(ids_by_page, stamper)
     return findings
 
 

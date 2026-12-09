@@ -240,27 +240,6 @@ class StampKindTest(unittest.TestCase):
         self.assertEqual(unnamed, [])
 
 
-class PageDateTest(unittest.TestCase):
-    CHANGES = [Change("2026-10-01", "t", "b", "https://claude.com/changelog/x", ("x.html", "y.html"), "2026-10-05")]
-    CHECKS = {("x.html", "one"): revised("2026-12-03"), ("x.html", "two"): sourced("2026-11-02", "the paper")}
-
-    def setUp(self):
-        for name, value in (("CHANGES", self.CHANGES), ("SECTION_CHECKS", self.CHECKS)):
-            patcher = mock.patch.object(site_blocks, name, value)
-            patcher.start()
-            self.addCleanup(patcher.stop)
-
-    def test_a_page_date_follows_its_newest_section_check(self):
-        self.assertEqual(site_blocks.page_date("x.html"), "2026-12-03")
-        self.assertEqual(site_blocks.change_date("x.html"), "2026-10-05")
-
-    def test_a_page_with_no_checks_keeps_its_change_date(self):
-        self.assertEqual(site_blocks.page_date("y.html"), "2026-10-05")
-
-    def test_home_tracks_the_newest_date_on_the_site(self):
-        self.assertEqual(site_blocks.page_date(site_blocks.HOME_PAGE), "2026-12-03")
-
-
 class ChangeScopeTest(unittest.TestCase):
     SOURCE = "https://claude.com/changelog/x"
     SCOPED = Change("2026-10-22", "t", "b", SOURCE, ("x.html", "y.html"), "2026-12-09",
@@ -301,6 +280,27 @@ class ChangeScopeTest(unittest.TestCase):
         self.assertEqual(site_blocks.stray_sections(self.SCOPED, ids_by_page), [])
         self.assertEqual(site_blocks.stray_sections(wrong_id, ids_by_page), [("x.html", "missing")])
         self.assertEqual(site_blocks.stray_sections(wrong_page, ids_by_page), [("z.html", "named")])
+
+
+class PageDateTest(unittest.TestCase):
+    CHANGES = [Change("2026-10-01", "t", "b", "https://claude.com/changelog/x", ("x.html", "y.html"), "2026-10-05")]
+    CHECKS = {("x.html", "one"): revised("2026-12-03"), ("x.html", "two"): sourced("2026-11-02", "the paper")}
+
+    def setUp(self):
+        for name, value in (("CHANGES", self.CHANGES), ("SECTION_CHECKS", self.CHECKS)):
+            patcher = mock.patch.object(site_blocks, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def test_a_page_date_follows_its_newest_section_check(self):
+        self.assertEqual(site_blocks.page_date("x.html"), "2026-12-03")
+        self.assertEqual(site_blocks.change_date("x.html"), "2026-10-05")
+
+    def test_a_page_with_no_checks_keeps_its_change_date(self):
+        self.assertEqual(site_blocks.page_date("y.html"), "2026-10-05")
+
+    def test_home_tracks_the_newest_date_on_the_site(self):
+        self.assertEqual(site_blocks.page_date(site_blocks.HOME_PAGE), "2026-12-03")
 
 
 class OutsideCheckTest(unittest.TestCase):
