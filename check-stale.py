@@ -20,7 +20,8 @@ from typing import NamedTuple
 from site_data import EXTRA_PAGES, GUIDES, NUMBER_WORDS
 
 ROOT = Path(__file__).parent
-GUIDE_FILES = {guide.file for guide in GUIDES}
+GUIDE_ORDER = [guide.file for guide in GUIDES]
+GUIDE_FILES = set(GUIDE_ORDER)
 SITE_URL = "https://stevesaiguide.com/"
 HOME_PAGE = "index.html"
 INDEX_FILE = "search-index.json"
@@ -242,6 +243,17 @@ def check_section_stamps(page, src, stamper):
     return findings
 
 
+def check_cover(page, src, coverer):
+    """Every guide's cover carries the page's current date."""
+    findings = []
+    if page in GUIDE_FILES:
+        volume = GUIDE_ORDER.index(page) + 1
+        if coverer.cover_page(volume, page, src) != src:
+            findings.append(Finding(FAIL, page, "cover is behind the page date; run python3 build-covers.py, "
+                                                f"then python3 build-og.py {page}"))
+    return findings
+
+
 def check_og_image(page, src):
     findings = []
     match = OG_IMAGE_RE.search(src)
@@ -312,9 +324,11 @@ def collect():
     findings = []
     nav_builder = load_builder("build-nav.py")
     stamper = load_builder("build-stamps.py")
+    coverer = load_builder("build-covers.py")
     for page, src in sources.items():
         findings += check_asset_versions(page, src, nav_builder)
         findings += check_section_stamps(page, src, stamper)
+        findings += check_cover(page, src, coverer)
         findings += check_stale_strings(page, src)
         findings += check_guide_counts(page, src)
         findings += check_links(page, src, ids_by_page)

@@ -25,7 +25,17 @@ Count by reason (`api`, `admin`, `developer`, `specialty`, `minor`, `duplicate`)
 
 ## Sections audited
 
-- page.html#section-id: N claims checked, N fixed. Sources: links.
+- page.html#section-id: N claims checked, N fixed. Recorded as `sourced` or `revised`. Sources: links.
+
+## Outside check
+
+First Monday of the month only; delete this heading otherwise. Model and reasoning effort from the report header, and the pages it read.
+
+| # | Section | Finding | Ruling | Why |
+|---|---|---|---|---|
+| 1 | page.html#section-id | One line | confirmed / not reproduced / not checked | What the source says, with a link |
+
+Say which confirmed findings this request fixes and which went to `AUDIT_FLAGS`.
 
 ## Checks
 

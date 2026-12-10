@@ -4,6 +4,7 @@ build-nav.py, build-search-index.py and check-stale.py all read from here,
 so the guide order and the product facts live in one place.
 """
 
+from enum import Enum
 from typing import NamedTuple
 
 
@@ -90,74 +91,164 @@ class Cover(NamedTuple):
     subtitle: str
 
 
-# A section re-verified after its page's last revision: (page, section id)
-# -> ISO date. build-stamps.py prints the later of this and the page date
-# as "Checked <month>" at the end of the section. Add a line here when you
-# re-read a section against the product, or revise it for a reason that is
-# not a logged product change.
+class CheckKind(Enum):
+    """What a recorded section check covered."""
+    SOURCE = "source"    # every checkable claim was read against its source
+    REVISED = "revised"  # the section was edited; its claims were not re-sourced
+
+
+class Check(NamedTuple):
+    """One recorded check of one guide section."""
+    date: str
+    kind: CheckKind
+    sources: str
+
+
+def sourced(date, sources):
+    """A check where every claim was read against the sources named."""
+    if not sources.strip():
+        raise ValueError(f"a source check dated {date} must name what was opened")
+    check = Check(date, CheckKind.SOURCE, sources)
+    return check
+
+
+def revised(date):
+    """An edit that did not re-read the section's claims against sources."""
+    check = Check(date, CheckKind.REVISED, "")
+    return check
+
+
+# One recorded check per section: (page, section id) -> Check.
+# build-stamps.py prints "Checked against sources, <month>" for sourced()
+# and "Revised <month>" for revised(), when the check is at least as new as
+# the page's last product change. site_blocks.page_date() also reads these
+# dates, so a guide's cover and badge move when its sections are worked on.
+#
+# sourced(date, sources): every checkable claim in the section was read
+# against its source that day. `sources` names what was opened; a section
+# of advice with no checkable claim says so there. If any claim went
+# unchecked, the section is not sourced().
+# revised(date): the section was edited for a reason that is not a logged
+# product change, and its claims were not all re-read.
 SECTION_CHECKS = {
-    ("prompting.html", "enhance-the-output"): "2026-11-12",
-    # December 2026 source check: each section below was re-read against
-    # Anthropic's prompting guidance or the papers it cites, then revised.
-    # Batch 2, 2026-12-04. The December 3 pass missed errors in 2, 7, 8 and 9.
-    # Section 2 against Anthropic's prompting best practices ("Give Claude a
-    # role") and Section 4's sources; subtitle no longer says a missing role
-    # costs quality.
-    ("prompting.html", "the-minimum-viable-prompt"): "2026-12-04",
-    # Tags and quotes-first rows added 2026-12-04 from the "Structure prompts
-    # with XML tags" and "Long context prompting" parts of Anthropic's page.
-    ("prompting.html", "frameworks-that-actually-work"): "2026-12-04",
-    # Section 7 against Anthropic's prompting best practices; two unsourced
-    # lines relabeled as the author's own.
-    ("prompting.html", "what-not-to-do"): "2026-12-04",
-    # Section 8 against every study it cites, full text: arXiv 2307.11760,
-    # 2409.20303 (and the TMLR version), 2508.00614, 2605.29027, the Frontiers
-    # paper (doi 10.3389/frai.2025.1543603), both Wharton persuasion pages,
-    # Google Cloud's prompt design page (with archived copies from 2025) and
-    # Anthropic's best practices. Fourteen sentences fixed.
-    ("prompting.html", "psychological-forcing-functions"): "2026-12-04",
-    # Section 9 against arXiv 2606.05976, 2602.04288 and 2310.01798 (full
-    # text) and Anthropic's Opus 5 and Fable 5 prompting pages.
-    ("prompting.html", "recursive-iterative-prompting"): "2026-12-04",
-    # Section 13: every study row read against the section that cites it;
-    # DreamHost post read in full and relabeled.
-    ("prompting.html", "additional-resources-practice"): "2026-12-04",
-    ("claude-writing.html", "six-laws"): "2026-12-03",
-    ("claude-writing.html", "sniff-tests"): "2026-12-03",
-    ("claude-writing.html", "cheat-sheet"): "2026-12-03",
-    # Rewritten 2026-12-03 from Anthropic's Dispatch and surfaces help pages.
-    ("level-2.html", "dispatch-amp-mobile-control"): "2026-12-03",
-    # Rewritten 2026-12-03 for the October 6 cloud change, from the same help pages.
-    ("claude-everywhere.html", "one-way-mirror"): "2026-12-03",
-    ("claude-everywhere.html", "cloud-vs-local"): "2026-12-03",
-    ("claude-everywhere.html", "limits"): "2026-12-03",
-    # File-format box re-checked 2026-12-04 against Google's and Dropbox's preview lists.
-    ("claude-everywhere.html", "connectors-bridge"): "2026-12-04",
-    # Rebuilt 2026-12-04 on a Google Drive folder, from Anthropic's Google
-    # Workspace connectors, file creation and surfaces help pages.
-    ("workflows.html", "the-6-am-dispatch"): "2026-12-04",
-    # Freshness audit 2026-12-04. Section 1 against Anthropic's prompting best
-    # practices and Wispr Flow's site and help page; no edit.
-    ("prompting.html", "stop-googling-start-prompting"): "2026-12-04",
-    # Against arXiv:2512.05858 (full text), the ACL Anthology record for Zheng
-    # et al. and Anthropic's prompting best practices; three sentences fixed.
-    # Freshness 2026-12-07. Section 10: the one checkable claim (CLAUDE.md
-    # loads before the prompt) against Claude Code's memory docs ("loaded at
-    # launch"); the rest is advice.
-    ("prompting.html", "context-engineering"): "2026-12-07",
-    # Section 12: the stakes line rests on Section 8's studies (checked
-    # 2026-12-04); the auto-approval line against Anthropic's Claude in Chrome
-    # GA post (2026-08-26) and the Claude Code permission-modes docs. The rest
-    # is advice.
+    # November 2026 habits edit ("Say What Done Looks Like"); no source pass.
+    ("prompting.html", "enhance-the-output"): revised("2026-11-12"),
+    # Batch 2, 2026-12-04. The December 3 pass had stamped Sections 2, 7, 8
+    # and 9 as checked and missed errors in all four. Each was re-read with
+    # the sources open.
+    ("prompting.html", "the-minimum-viable-prompt"): sourced(
+        "2026-12-04",
+        "Anthropic's prompting best practices (\"Give Claude a role\") and "
+        "Section 4's sources. Subtitle no longer says a missing role costs quality."),
+    # Two rows added 2026-12-04 from the "Structure prompts with XML tags" and
+    # "Long context prompting" parts of Anthropic's page. The rest of the
+    # section was last read in the December 3 pass, which named no sources.
+    ("prompting.html", "frameworks-that-actually-work"): revised("2026-12-04"),
+    ("prompting.html", "what-not-to-do"): sourced(
+        "2026-12-04",
+        "Anthropic's prompting best practices. Two unsourced lines relabeled "
+        "as the author's own."),
+    ("prompting.html", "psychological-forcing-functions"): sourced(
+        "2026-12-04",
+        "Full text of every study the section cites: arXiv 2307.11760, "
+        "2409.20303 (and the TMLR version), 2508.00614, 2605.29027, the "
+        "Frontiers paper (doi 10.3389/frai.2025.1543603), both Wharton "
+        "persuasion pages, Google Cloud's prompt design page (with archived "
+        "copies from 2025) and Anthropic's best practices. Fourteen sentences fixed."),
+    ("prompting.html", "recursive-iterative-prompting"): sourced(
+        "2026-12-04",
+        "arXiv 2606.05976, 2602.04288 and 2310.01798 (full text) and "
+        "Anthropic's Opus 5 and Fable 5 prompting pages."),
+    ("prompting.html", "additional-resources-practice"): sourced(
+        "2026-12-04",
+        "Every study row read against the section that cites it. DreamHost "
+        "post read in full and relabeled."),
+    # December 3 rewrite to Steve's ruling (sentence length, cadence, avoided
+    # words). The rules are the author's own; no source pass was recorded.
+    ("claude-writing.html", "six-laws"): revised("2026-12-03"),
+    ("claude-writing.html", "sniff-tests"): revised("2026-12-03"),
+    ("claude-writing.html", "cheat-sheet"): revised("2026-12-03"),
+    ("level-2.html", "dispatch-amp-mobile-control"): sourced(
+        "2026-12-03",
+        "Rewritten from Anthropic's Dispatch and surfaces help pages."),
+    ("claude-everywhere.html", "one-way-mirror"): sourced(
+        "2026-12-03",
+        "Rewritten for the October 6 cloud change from Anthropic's Dispatch "
+        "and surfaces help pages."),
+    ("claude-everywhere.html", "cloud-vs-local"): sourced(
+        "2026-12-03",
+        "Rewritten for the October 6 cloud change from Anthropic's Dispatch "
+        "and surfaces help pages."),
+    ("claude-everywhere.html", "limits"): sourced(
+        "2026-12-03",
+        "Rewritten for the October 6 cloud change from Anthropic's Dispatch "
+        "and surfaces help pages."),
+    ("claude-everywhere.html", "connectors-bridge"): sourced(
+        "2026-12-04",
+        "Anthropic's Google Workspace connectors help page; file-format box "
+        "against Google's and Dropbox's preview lists."),
+    ("workflows.html", "the-6-am-dispatch"): sourced(
+        "2026-12-04",
+        "Rebuilt on a Google Drive folder from Anthropic's Google Workspace "
+        "connectors, file creation and surfaces help pages."),
+    ("prompting.html", "stop-googling-start-prompting"): sourced(
+        "2026-12-04",
+        "Anthropic's prompting best practices and Wispr Flow's site and help "
+        "page. No edit."),
+    ("prompting.html", "enhance-the-role"): sourced(
+        "2026-12-04",
+        "arXiv:2512.05858 (full text), the ACL Anthology record for Zheng et "
+        "al. and Anthropic's prompting best practices. Three sentences fixed."),
+    # Freshness 2026-12-07 corrected the OWASP sentence only. The Microsoft
+    # line in the same section is flagged below.
+    ("prompting.html", "prompt-injection"): revised("2026-12-07"),
+    ("prompting.html", "enhance-the-task"): sourced(
+        "2026-12-04",
+        "No product claims. Advice re-read against Anthropic's prompting best "
+        "practices (\"Be clear and direct\"). No edit."),
+    ("prompting.html", "context-engineering"): sourced(
+        "2026-12-07",
+        "The one checkable claim (CLAUDE.md loads before the prompt) against "
+        "Claude Code's memory docs (\"loaded at launch\"). The rest is advice."),
+    ("prompting.html", "one-page-cheat-sheet"): sourced(
+        "2026-12-07",
+        "The stakes line rests on Section 8's studies (checked 2026-12-04); "
+        "the auto-approval line against Anthropic's Claude in Chrome GA post "
+        "(2026-08-26) and the Claude Code permission-modes docs. The rest is advice."),
+    ("beginner.html", "set-your-privacy"): sourced(
+        "2026-12-04",
+        "Four Anthropic Privacy Center pages read in full: changing the "
+        "model-improvement setting, training on personal plans, how long data "
+        "is stored, training on work plans."),
+}
+
+# Sections a reader or an outside check reported a problem in:
+# (page, section id) -> the day it was reported. audit_queue.py puts these
+# first. A flag clears itself once the section has a sourced() check dated
+# after it, so delete nothing by hand. A check made the same day does not
+# clear it: a same-day report came after that check.
+AUDIT_FLAGS = {
+    # A reader's review, 2026-12-04: four lines in Step 1 state findings with
+    # no source, and Steps 2, 3, 5 and 6 have never had a source check.
+    ("claude-writing.html", "the-tells"): "2026-12-04",
+    ("claude-writing.html", "banned-list"): "2026-12-04",
+    ("claude-writing.html", "swap-list"): "2026-12-04",
+    ("claude-writing.html", "teach-your-voice"): "2026-12-04",
+    ("claude-writing.html", "writing-rules-file"): "2026-12-04",
+    # Review of the 2026-12-07 freshness request. Section 11: "In January
+    # 2026, Microsoft documented" an attack has no source that opens.
+    ("prompting.html", "prompt-injection"): "2026-12-07",
+    # Outside check, 2026-12-07 (the dry run). A different vendor's model
+    # read Prompting and Writing; each finding was re-read against its source
+    # and the rulings are in the pull request that added these. Section 11
+    # above carries the four safety findings.
+    ("prompting.html", "stop-googling-start-prompting"): "2026-12-07",
+    ("prompting.html", "enhance-the-role"): "2026-12-07",
+    ("prompting.html", "enhance-the-output"): "2026-12-07",
+    ("prompting.html", "psychological-forcing-functions"): "2026-12-07",
+    ("prompting.html", "recursive-iterative-prompting"): "2026-12-07",
     ("prompting.html", "one-page-cheat-sheet"): "2026-12-07",
-    ("prompting.html", "enhance-the-role"): "2026-12-04",
-    # No product claims. Advice re-read against Anthropic's prompting best
-    # practices ("Be clear and direct"); no edit.
-    ("prompting.html", "enhance-the-task"): "2026-12-04",
-    # New section 2026-12-04, from four Anthropic Privacy Center pages read in
-    # full that day: changing the model-improvement setting, training on
-    # personal plans, how long data is stored, training on work plans.
-    ("beginner.html", "set-your-privacy"): "2026-12-04",
+    ("claude-writing.html", "cheat-sheet"): "2026-12-07",
 }
 
 # Keyed by guide file. Volume number is the guide's position in GUIDES.

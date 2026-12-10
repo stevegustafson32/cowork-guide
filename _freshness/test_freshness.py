@@ -1,16 +1,36 @@
 #!/usr/bin/env python3
 """Tests for the freshness pipeline. Run: python3 _freshness/test_freshness.py"""
 
+import importlib.util
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT))
 
 import audit_queue  # noqa: E402
+import outside_check  # noqa: E402
+import site_blocks  # noqa: E402
 import sitecheck  # noqa: E402
 import watch  # noqa: E402
+from site_data import (GUIDES, SECTION_CHECKS, Change, CheckKind,  # noqa: E402
+                       revised, sourced)
+
+
+def load_script(name):
+    """Import a build script whose file name has a hyphen in it."""
+    spec = importlib.util.spec_from_file_location(name.replace("-", "_"), ROOT / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+stamps = load_script("build-stamps")
 
 PAGE = (
     "<html><head><style>p{color:red}</style><script>var nonce='abc123'</script></head>"
@@ -158,11 +178,115 @@ class SiteCheckTest(unittest.TestCase):
 
 
 class AuditQueueTest(unittest.TestCase):
-    def test_never_checked_sections_come_first_then_the_oldest_check(self):
-        sections = [("a.html", "one"), ("a.html", "two"), ("b.html", "three"), ("b.html", "four")]
-        checks = {("a.html", "one"): "2026-12-04", ("b.html", "three"): "2026-10-14"}
-        chosen = audit_queue.queue(sections, checks, 3)
-        self.assertEqual(chosen, [("a.html", "two"), ("b.html", "four"), ("b.html", "three")])
+    SECTIONS = [("a.html", "one"), ("a.html", "two"), ("b.html", "three"),
+                ("b.html", "four"), ("b.html", "five")]
+
+    def test_unchecked_first_then_revised_then_the_oldest_source_check(self):
+        checks = {
+            ("a.html", "one"): sourced("2026-12-04", "the paper"),
+            ("b.html", "three"): sourced("2026-10-14", "the help page"),
+            ("b.html", "four"): revised("2026-12-06"),
+        }
+        chosen = audit_queue.queue(self.SECTIONS, checks, {}, 5)
+        self.assertEqual(chosen, [("a.html", "two"), ("b.html", "five"), ("b.html", "four"),
+                                  ("b.html", "three"), ("a.html", "one")])
+
+    def test_a_reported_section_jumps_the_queue_until_a_later_source_check(self):
+        flags = {("a.html", "one"): "2026-12-05", ("b.html", "four"): "2026-12-05",
+                 ("b.html", "three"): "2026-12-05"}
+        checks = {
+            ("a.html", "one"): sourced("2026-12-04", "read before the report"),
+            ("b.html", "four"): revised("2026-12-06"),
+            ("b.html", "three"): sourced("2026-12-06", "read after the report"),
+        }
+        chosen = audit_queue.queue(self.SECTIONS, checks, flags, 3)
+        self.assertEqual(chosen, [("a.html", "one"), ("b.html", "four"), ("a.html", "two")])
+        self.assertIn("reported 2026-12-05", audit_queue.describe(("a.html", "one"), checks, flags))
+        self.assertNotIn("reported", audit_queue.describe(("b.html", "three"), checks, flags))
+
+    def test_a_source_check_made_the_same_day_does_not_clear_a_report(self):
+        flags = {("a.html", "one"): "2026-12-07"}
+        checks = {("a.html", "one"): sourced("2026-12-07", "read before the outside check ran")}
+        chosen = audit_queue.queue(self.SECTIONS, checks, flags, 1)
+        self.assertEqual(chosen, [("a.html", "one")])
+
+
+class StampKindTest(unittest.TestCase):
+    CHECKS = {
+        ("x.html", "sourced"): sourced("2026-12-04", "the paper, full text"),
+        ("x.html", "revised"): revised("2026-12-04"),
+        ("x.html", "stale"): sourced("2026-01-01", "read before the last edition"),
+    }
+
+    def verb(self, section_id):
+        text = stamps.section_verb("x.html", section_id, self.CHECKS)
+        return text
+
+    def test_each_kind_of_check_prints_its_own_words(self):
+        self.assertEqual(self.verb("sourced"), "Checked against sources,")
+        self.assertEqual(self.verb("revised"), "Revised")
+        self.assertEqual(self.verb("never"), "Updated")
+
+    def test_a_check_older_than_the_page_revision_reads_updated(self):
+        self.assertEqual(self.verb("stale"), "Updated")
+        self.assertEqual(stamps.section_date("x.html", "stale", self.CHECKS), site_blocks.change_date("x.html"))
+
+    def test_a_source_check_must_name_its_sources(self):
+        with self.assertRaises(ValueError):
+            sourced("2026-12-04", "  ")
+        unnamed = [key for key, check in SECTION_CHECKS.items()
+                   if check.kind is CheckKind.SOURCE and not check.sources.strip()]
+        self.assertEqual(unnamed, [])
+
+
+class PageDateTest(unittest.TestCase):
+    CHANGES = [Change("2026-10-01", "t", "b", "https://claude.com/changelog/x", ("x.html", "y.html"), "2026-10-05")]
+    CHECKS = {("x.html", "one"): revised("2026-12-03"), ("x.html", "two"): sourced("2026-11-02", "the paper")}
+
+    def setUp(self):
+        for name, value in (("CHANGES", self.CHANGES), ("SECTION_CHECKS", self.CHECKS)):
+            patcher = mock.patch.object(site_blocks, name, value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def test_a_page_date_follows_its_newest_section_check(self):
+        self.assertEqual(site_blocks.page_date("x.html"), "2026-12-03")
+        self.assertEqual(site_blocks.change_date("x.html"), "2026-10-05")
+
+    def test_a_page_with_no_checks_keeps_its_change_date(self):
+        self.assertEqual(site_blocks.page_date("y.html"), "2026-10-05")
+
+    def test_home_tracks_the_newest_date_on_the_site(self):
+        self.assertEqual(site_blocks.page_date(site_blocks.HOME_PAGE), "2026-12-03")
+
+
+class OutsideCheckTest(unittest.TestCase):
+    def test_the_monthly_groups_cover_every_guide_once(self):
+        grouped = [page for group in outside_check.GROUPS for page in group]
+        self.assertEqual(sorted(grouped), sorted(guide.file for guide in GUIDES))
+        months = {outside_check.group_for(month) for month in range(1, 13)}
+        self.assertEqual(months, set(outside_check.GROUPS))
+
+    def test_section_text_keeps_link_addresses_and_drops_the_stamp(self):
+        source = (
+            '<div class="accordion" id="first"><p>See <a href="https://arxiv.org/abs/1">the paper</a>'
+            ' and <a href="#second">below</a>.</p>'
+            "<!-- SAG-CHECKED:START x --><p>Checked December 2026</p><!-- /SAG-CHECKED:END --></div>"
+            '<div class="accordion" id="second"><p>Two</p></div>'
+            "<p>Written by the author</p>"
+        )
+        sections = outside_check.section_texts("g.html", source)
+        self.assertEqual(sections, [
+            ("## g.html#first", "See\nthe paper\n(https://arxiv.org/abs/1)\nand\nbelow\n."),
+            ("## g.html#second", "Two"),
+        ])
+
+    def test_the_bundle_is_the_prompt_then_the_date_then_the_text(self):
+        text = outside_check.bundle(("prompting.html",), today="2026-12-07")
+        self.assertTrue(text.startswith("You are reviewing pages from stevesaiguide.com"))
+        self.assertIn("Today's date: 2026-12-07.", text)
+        self.assertIn("## prompting.html#stop-googling-start-prompting", text)
+        self.assertNotIn("Steve chose Codex", text)
 
 
 if __name__ == "__main__":
