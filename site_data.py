@@ -412,8 +412,10 @@ CHANGES = [
         "You no longer choose between Chat and Cowork before starting; what "
         "Cowork could do is available from any conversation. Local folders, the "
         "built-in browser and computer use still need Claude Desktop. The "
-        "permission setting in the message box is Manual (the default, asks "
-        "before each action) or Auto. Cowork's Global instructions are now "
+        "permission setting in the message box is Manual (asks before each "
+        "action) or Auto. Manual was the starting mode at launch; Auto is the "
+        "standard now on Pro, Max, Ultra and Team plans (see October 22). "
+        "Cowork's Global instructions are now "
         "Instructions for Claude in Settings > General. Existing tasks, "
         "projects, connectors and skills carry over. Rolling out to Pro and "
         "Max first; Team and Free follow; Enterprise gets 30 days' notice. "
@@ -555,19 +557,22 @@ CHANGES = [
         "Auto becomes the starting approval mode in the Claude app",
         "Anthropic said on October 22 that auto mode would roll out the next "
         "week as the default for new sessions in most Claude apps on Pro, Max "
-        "and Team plans. Its help page now lists Auto as rolling out as the "
-        "default on Pro, Max, Ultra and Team; Manual is the default on "
-        "Enterprise, except in the Chrome side panel. If you last chose Manual "
-        "in a browser or app, new "
+        "and Team plans. Auto is now the standard starting mode in the message "
+        "box on Pro, Max, Ultra and Team plans. Anthropic's help page still "
+        "words it as rolling out, so look at the selector to see where yours "
+        "starts. Manual is the default on Enterprise, except in the Chrome "
+        "side panel. If you last chose Manual in a browser or app, new "
         "conversations there keep starting in Manual. In Auto an automated "
         "check reviews actions instead of you. A connector tool set to "
         "Always allow runs without that check unless its connector marks it "
         "destructive, and it runs without asking in Manual too.",
         "https://claude.com/resources/articles/auto-mode-default-in-claude-code",
-        ("prompting.html",),
+        ("prompting.html", "claude-plugins.html", "workflows.html"),
         "2026-12-09",
         (("prompting.html", "prompt-injection"),
-         ("prompting.html", "one-page-cheat-sheet")),
+         ("prompting.html", "one-page-cheat-sheet"),
+         ("claude-plugins.html", "five-minute-check"),
+         ("workflows.html", "meeting-follow-up-engine")),
     ),
     Change(
         "2026-10-30",
