@@ -14,12 +14,13 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 
 import audit_queue  # noqa: E402
+import citation_lint  # noqa: E402
 import outside_check  # noqa: E402
 import site_blocks  # noqa: E402
 import sitecheck  # noqa: E402
 import watch  # noqa: E402
-from site_data import (GUIDES, SECTION_CHECKS, Change, CheckKind,  # noqa: E402
-                       revised, sourced)
+from site_data import (CITATIONS, GUIDES, SECTION_CHECKS, Change,  # noqa: E402
+                       CheckKind, Citation, revised, sourced)
 
 
 def load_script(name):
@@ -324,6 +325,69 @@ class PageDateTest(unittest.TestCase):
 
     def test_home_tracks_the_newest_date_on_the_site(self):
         self.assertEqual(site_blocks.page_date(site_blocks.HOME_PAGE), "2026-12-03")
+
+
+class CitationLedgerTest(unittest.TestCase):
+    PAPER = "https://arxiv.org/abs/2601.00001"
+    PAGE = (
+        '<style>.bar { width: 40% }</style>\n'
+        '<div class="accordion" id="research">\n'
+        f'<p>A 2026 study (<a href="{PAPER}">arXiv:2601.00001</a>) found a drop of\n'
+        '12.5 points, from 94% to 81.5%, p = 0.03.</p>\n'
+        '</div>\n'
+        '<div class="accordion" id="advice">\n'
+        '<p>Make the summary 30% shorter.</p>\n'
+        '</div>\n'
+    )
+    LEDGER = [Citation("the-study-2026", PAPER, "2026-12-01",
+                       {"g.html": ("12.5 points", "94% to 81.5%", "p = 0.03")})]
+
+    def problems(self, page=None, ledger=None, today="2026-12-07"):
+        sources = {"g.html": self.PAGE if page is None else page}
+        found = citation_lint.check(sources, {"g.html"}, self.LEDGER if ledger is None else ledger, today)
+        return found
+
+    def test_a_page_whose_figures_are_all_in_the_ledger_passes(self):
+        self.assertEqual(self.problems(), [])
+
+    def test_removing_the_entry_fails_on_each_line_that_holds_its_figures(self):
+        found = self.problems(ledger=[])
+        self.assertEqual({p.level for p in found}, {citation_lint.FAIL})
+        self.assertEqual([p.where for p in found],
+                         ["g.html:3", "g.html:4", "g.html:4", "g.html:4", "g.html:4"])
+        self.assertIn("2601.00001", found[0].message)
+        self.assertIn('"12.5 points"', found[1].message)
+
+    def test_changing_a_figure_on_the_page_fails_both_ways(self):
+        found = self.problems(page=self.PAGE.replace("94% to 81.5%", "94% to 71.5%"))
+        self.assertEqual([p.where for p in found], ["g.html", "g.html:4"])
+        self.assertIn('ledger figure "94% to 81.5%"', found[0].message)
+        self.assertIn('research figure "71.5%"', found[1].message)
+
+    def test_part_of_a_listed_number_does_not_count_as_listed(self):
+        found = self.problems(page=self.PAGE.replace("from 94%", "from 4%"))
+        self.assertIn('research figure "4%"', [p.message[:20] for p in found if p.where == "g.html:4"])
+
+    def test_dropping_the_link_to_the_source_fails(self):
+        found = self.problems(page=self.PAGE.replace(f'href="{self.PAPER}"', 'href="#"'))
+        self.assertEqual([p.message for p in found],
+                         [f"quotes the-study-2026 and does not link {self.PAPER}"])
+
+    def test_a_section_with_no_study_in_it_is_left_alone(self):
+        advice_only = self.PAGE.split('<div class="accordion" id="advice">')[1]
+        found = self.problems(page='<div class="accordion" id="advice">' + advice_only, ledger=[])
+        self.assertEqual(found, [])
+
+    def test_a_source_not_read_for_180_days_is_a_warning(self):
+        self.assertEqual(self.problems(today="2026-05-30"), [])
+        found = self.problems(today="2027-06-01")
+        self.assertEqual([(p.level, p.where) for p in found], [(citation_lint.WARN, "site_data.py")])
+
+    def test_the_site_itself_passes_its_own_ledger(self):
+        guides = {guide.file for guide in GUIDES}
+        sources = {path.name: path.read_text(encoding="utf-8") for path in ROOT.glob("*.html")}
+        newest = max(citation.read for citation in CITATIONS)
+        self.assertEqual(citation_lint.check(sources, guides, CITATIONS, newest), [])
 
 
 class OutsideCheckTest(unittest.TestCase):

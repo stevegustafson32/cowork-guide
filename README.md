@@ -32,6 +32,15 @@ python3 check-stale.py
 
 A guide's cover, hero badge, footer and sitemap date follow `site_blocks.page_date()`: the newest of the product changes in `CHANGES` that name the page and the page's `SECTION_CHECKS` dates. A study's own date in the text never moves.
 
+### Citation ledger
+
+`site_data.CITATIONS` holds one entry per study or vendor test a guide quotes numbers from: a key, the source link, the day the source was last read (`read`), and the figures each page quotes, written as they appear in the text. `citation_lint.py`, run by `check-stale.py`, fails when:
+
+- a page no longer holds a figure its entry quotes, or no longer links the source;
+- a guide section that reports research (it names a study, a paper, researchers, arXiv, a journal) holds a percentage, a p-value, a "points" figure, an arXiv id or a DOI that no entry for that page lists.
+
+It warns when `read` is more than 180 days old. Add the entry in the same change that adds the figure, after reading the source itself.
+
 `build-og.py` draws the share images in `assets/` from the same cover and date (it needs Google Chrome). Run it after adding a guide, changing a cover line in `site_data.COVERS`, or when `build-covers.py` reports that a cover's date moved: `python3 build-og.py prompting.html` redraws one guide's card.
 
 ## Where things live

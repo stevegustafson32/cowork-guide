@@ -14,10 +14,12 @@ import importlib.util
 import json
 import re
 import sys
+from datetime import date
 from pathlib import Path
 from typing import NamedTuple
 
-from site_data import EXTRA_PAGES, GUIDES, NUMBER_WORDS
+import citation_lint
+from site_data import CITATIONS, EXTRA_PAGES, GUIDES, NUMBER_WORDS
 
 ROOT = Path(__file__).parent
 GUIDE_ORDER = [guide.file for guide in GUIDES]
@@ -348,6 +350,8 @@ def collect():
         findings += check_copy_words(page, src)
     for name in (SEARCH_SCRIPT, INDEX_FILE):
         findings += check_guide_counts(name, read(name))
+    findings += [Finding(problem.level, problem.where, problem.message) for problem in
+                 citation_lint.check(sources, GUIDE_FILES, CITATIONS, date.today().isoformat())]
     findings += check_ramp_cards(sources[HOME_PAGE])
     findings += check_sitemap()
     findings += check_search_index()

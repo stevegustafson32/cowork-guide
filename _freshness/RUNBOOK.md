@@ -115,6 +115,24 @@ For each one:
 A study's date and citation never move. A sentence that misstates what
 the study found is wrong and gets fixed.
 
+**The citation ledger.** Every number a guide quotes from a study or a
+vendor's test has an entry in `site_data.CITATIONS`: the source link, the
+figures as they appear on the page, and `read`, the day the source itself
+was last read against them. `check-stale.py` fails when a page and the
+ledger disagree, and when a section that reports research holds a figure
+with no entry.
+
+- You read a source in full and its figures hold: set that entry's `read`
+  to today.
+- You correct a figure: change the page and the entry in the same commit,
+  and set `read` to today.
+- You add a figure: add or extend the entry after reading the source. No
+  entry on the strength of an abstract, a summary or another page's
+  account of the study.
+- The lint flags a number that is not from a study (an example, a made-up
+  figure in a sample prompt): reword it or move it out of the research
+  section. Do not add a ledger entry for it.
+
 ## First Monday of the month: the outside check
 
 Every check above is made by the model family that wrote the guides. Once
