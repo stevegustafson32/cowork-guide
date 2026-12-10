@@ -199,9 +199,17 @@ SECTION_CHECKS = {
         "2026-12-04",
         "arXiv:2512.05858 (full text), the ACL Anthology record for Zheng et "
         "al. and Anthropic's prompting best practices. Three sentences fixed."),
-    # Freshness 2026-12-07 corrected the OWASP sentence only. The Microsoft
-    # line in the same section is flagged below.
-    ("prompting.html", "prompt-injection"): revised("2026-12-07"),
+    # Rewritten 2026-12-09 for the outside check's five findings. What was
+    # not opened in full is named as such.
+    ("prompting.html", "prompt-injection"): sourced(
+        "2026-12-09",
+        "OWASP LLM01:2026 in full; Microsoft's 2026-01-23 security post; "
+        "Anthropic's Claude in Chrome GA post, auto-mode article, Claude Code "
+        "permission-modes and permissions docs and Agent Skills overview; the "
+        "Claude Help Center pages on Cowork and on memory; Anthropic's "
+        "September 2026 threat report; the NCBE article on ABA Formal Opinion "
+        "512 (the opinion itself not opened). Search excerpt only for AICPA "
+        "rule 1.700.001."),
     ("prompting.html", "enhance-the-task"): sourced(
         "2026-12-04",
         "No product claims. Advice re-read against Anthropic's prompting best "
@@ -211,10 +219,13 @@ SECTION_CHECKS = {
         "The one checkable claim (CLAUDE.md loads before the prompt) against "
         "Claude Code's memory docs (\"loaded at launch\"). The rest is advice."),
     ("prompting.html", "one-page-cheat-sheet"): sourced(
-        "2026-12-07",
-        "The stakes line rests on Section 8's studies (checked 2026-12-04); "
-        "the auto-approval line against Anthropic's Claude in Chrome GA post "
-        "(2026-08-26) and the Claude Code permission-modes docs. The rest is advice."),
+        "2026-12-09",
+        "The Security box against Section 11's sources (checked the same day): "
+        "OWASP LLM01:2026, the Claude Help Center pages on Cowork and on memory, "
+        "Anthropic's Claude in Chrome GA post and auto-mode article. The stakes "
+        "line rests on Section 8's studies (checked 2026-12-04). The rest is advice."),
+    # One paragraph re-read against the permission-modes docs, not the section.
+    ("claude-code-2.html", "your-first-task-plan-mode-walkthrough"): revised("2026-12-09"),
     ("beginner.html", "set-your-privacy"): sourced(
         "2026-12-04",
         "Four Anthropic Privacy Center pages read in full: changing the "
