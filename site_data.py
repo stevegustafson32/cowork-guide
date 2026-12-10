@@ -233,7 +233,7 @@ SECTION_CHECKS = {
     # One paragraph re-read against the permission-modes docs, not the section.
     ("claude-code-2.html", "your-first-task-plan-mode-walkthrough"): revised("2026-12-09"),
     ("claude-code-2.html", "five-reasons-it-s-not-scary-anymore"): revised("2026-12-09"),
-    ("claude-writing.html", "the-tells"): revised("2026-12-09"),
+    ("claude-writing.html", "the-tells"): revised("2026-12-10"),
     ("workflows.html", "the-essential-three-scheduled-tasks-starter"): revised("2026-12-09"),
     ("beginner.html", "set-your-privacy"): sourced(
         "2026-12-04",
