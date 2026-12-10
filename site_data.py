@@ -173,6 +173,7 @@ SECTION_CHECKS = {
     ("claude-writing.html", "six-laws"): revised("2026-12-03"),
     ("claude-writing.html", "sniff-tests"): revised("2026-12-03"),
     ("claude-writing.html", "cheat-sheet"): revised("2026-12-03"),
+    ("level-2.html", "computer-use-desktop-control"): revised("2026-12-09"),
     ("level-2.html", "dispatch-amp-mobile-control"): sourced(
         "2026-12-03",
         "Rewritten from Anthropic's Dispatch and surfaces help pages."),
