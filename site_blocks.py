@@ -74,10 +74,59 @@ def change_date(page):
     return latest
 
 
+PAIR_LENGTH = 2
+PAGE_NOT_LISTED = "that page is not in the change's `pages`"
+NO_SUCH_SECTION = "that page has no stamped section with that id"
+
+
+def named_sections(change):
+    """The (page, section id) pairs a change names, each once. Raises,
+    naming the change, when `sections` is not a tuple of such pairs."""
+    for pair in change.sections:
+        if not (isinstance(pair, tuple) and len(pair) == PAIR_LENGTH
+                and all(isinstance(part, str) for part in pair)):
+            raise ValueError(
+                f'change "{change.title}": `sections` must be a tuple of '
+                f"(page, section id) pairs, found {pair!r}")
+    pairs = list(dict.fromkeys(change.sections))
+    return pairs
+
+
+def change_touches(change, page, section_id):
+    """Whether a change moved one section: the change names it, or names
+    no section on that page and so covers the whole page."""
+    named = [named_id for named_page, named_id in named_sections(change)
+             if named_page == page]
+    touched = page in change.pages and (not named or section_id in named)
+    return touched
+
+
+def stray_sections(change, section_ids):
+    """(page, section id, reason) for each pair a change names that
+    cannot move a stamp. `section_ids` maps a guide file to the ids of
+    its stamped sections, not to every id on the page."""
+    stray = []
+    for page, section_id in named_sections(change):
+        if page not in change.pages:
+            stray.append((page, section_id, PAGE_NOT_LISTED))
+        elif section_id not in section_ids.get(page, ()):
+            stray.append((page, section_id, NO_SUCH_SECTION))
+    return stray
+
+
+def section_change_date(page, section_id):
+    """The day one section was last revised for a product change."""
+    applied = [c.applied for c in CHANGES
+               if c.applied and change_touches(c, page, section_id)]
+    latest = max(applied + [BASE_EDITION])
+    return latest
+
+
 def page_date(page):
     """The day one page was last worked on: its newest product change or
     section check. Home and the log track the whole site. Covers, badges,
-    footers and the sitemap print this; section stamps use change_date()."""
+    footers and the sitemap print this; section stamps use
+    section_change_date()."""
     checked = [check.date for (checked_page, _), check in SECTION_CHECKS.items()
                if checked_page == page]
     latest = max(checked + [change_date(page)])

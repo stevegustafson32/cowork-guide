@@ -33,6 +33,9 @@ class Change(NamedTuple):
 
     `date` is the event date and never moves. `applied` is the day the
     guides were revised for it; empty means they have not been yet.
+    `sections` names what the revision touched, as (page, section id)
+    pairs. On a page with sections named, only those section stamps move.
+    On a page with none named, every section stamp on it moves.
     """
     date: str
     title: str
@@ -40,6 +43,7 @@ class Change(NamedTuple):
     source: str
     pages: tuple
     applied: str = ""
+    sections: tuple = ()
 
 
 # The path, in reading order. Read times come from the homepage ramp cards.
@@ -121,7 +125,8 @@ def revised(date):
 # One recorded check per section: (page, section id) -> Check.
 # build-stamps.py prints "Checked against sources, <month>" for sourced()
 # and "Revised <month>" for revised(), when the check is at least as new as
-# the page's last product change. site_blocks.page_date() also reads these
+# the last product change that touched the section (see Change.sections).
+# site_blocks.page_date() also reads these
 # dates, so a guide's cover and badge move when its sections are worked on.
 #
 # sourced(date, sources): every checkable claim in the section was read
@@ -408,11 +413,16 @@ CHANGES = [
         "You no longer choose between Chat and Cowork before starting; what "
         "Cowork could do is available from any conversation. Local folders, the "
         "built-in browser and computer use still need Claude Desktop. The "
-        "permission setting in the message box is Manual (the default, asks "
-        "before each action) or Auto. Cowork's Global instructions are now "
+        "permission setting in the message box is Manual (asks before actions, "
+        "except connector tools set to Always allow) or Auto. Manual was the "
+        "starting mode at launch; Auto is the "
+        "standard now on Pro, Max, Ultra and Team plans (see October 22). "
+        "Cowork's Global instructions are now "
         "Instructions for Claude in Settings > General. Existing tasks, "
         "projects, connectors and skills carry over. Rolling out to Pro and "
         "Max first; Team and Free follow; Enterprise gets 30 days' notice. "
+        "Anthropic made it generally available on Enterprise on October 23 "
+        "and on Team on November 12. "
         "Claude Docs and Claude Slides launched in beta on paid plans, and "
         "Claude Design works inside any conversation.",
         "https://claude.com/blog/cowork-is-now-claude",
@@ -545,6 +555,32 @@ CHANGES = [
         "https://claude.com/changelog/docs-slides-design-out-of-beta",
         (),
         "2026-12-04",
+    ),
+    Change(
+        "2026-10-22",
+        "Auto becomes the starting approval mode in the Claude app",
+        "Anthropic said on October 22, in an update to its article on auto "
+        "mode in Claude Code, that Auto would roll out the next week as the "
+        "default for new sessions in most Claude apps on Pro, Max and Team "
+        "plans. Auto is now the standard starting mode in the message box on "
+        "Pro, Max, Ultra and Team plans. Anthropic's help page lists it as "
+        "still rolling out, and on Team an admin decides whether Auto is "
+        "offered and whether new tasks start in it, so look at the selector "
+        "to see where yours starts. Manual is the default on Enterprise, "
+        "except in the Chrome "
+        "side panel. If you last chose Manual in a browser or app, new "
+        "conversations there keep starting in Manual. In Auto an automated "
+        "check reviews actions instead of you. A connector tool set to "
+        "Always allow runs without that check unless its connector marks it "
+        "destructive, and it runs without asking in Manual too.",
+        "https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork",
+        ("prompting.html", "claude-plugins.html", "workflows.html"),
+        "2026-12-09",
+        (("prompting.html", "prompt-injection"),
+         ("prompting.html", "one-page-cheat-sheet"),
+         ("claude-plugins.html", "five-minute-check"),
+         ("workflows.html", "meeting-follow-up-engine"),
+         ("workflows.html", "the-6-am-dispatch")),
     ),
     Change(
         "2026-10-30",
