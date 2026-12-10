@@ -74,21 +74,43 @@ def change_date(page):
     return latest
 
 
+PAIR_LENGTH = 2
+PAGE_NOT_LISTED = "that page is not in the change's `pages`"
+NO_SUCH_SECTION = "that page has no stamped section with that id"
+
+
+def named_sections(change):
+    """The (page, section id) pairs a change names, each once. Raises,
+    naming the change, when `sections` is not a tuple of such pairs."""
+    for pair in change.sections:
+        if not (isinstance(pair, tuple) and len(pair) == PAIR_LENGTH
+                and all(isinstance(part, str) for part in pair)):
+            raise ValueError(
+                f'change "{change.title}": `sections` must be a tuple of '
+                f"(page, section id) pairs, found {pair!r}")
+    pairs = list(dict.fromkeys(change.sections))
+    return pairs
+
+
 def change_touches(change, page, section_id):
     """Whether a change moved one section: the change names it, or names
     no section on that page and so covers the whole page."""
-    named = [named_id for named_page, named_id in change.sections
+    named = [named_id for named_page, named_id in named_sections(change)
              if named_page == page]
     touched = page in change.pages and (not named or section_id in named)
     return touched
 
 
-def stray_sections(change, ids_by_page):
-    """The (page, section id) pairs a change names that cannot move a
-    stamp: the page is not in its `pages`, or holds no such id."""
-    stray = [(page, section_id) for page, section_id in change.sections
-             if page not in change.pages
-             or section_id not in ids_by_page.get(page, ())]
+def stray_sections(change, section_ids):
+    """(page, section id, reason) for each pair a change names that
+    cannot move a stamp. `section_ids` maps a guide file to the ids of
+    its stamped sections, not to every id on the page."""
+    stray = []
+    for page, section_id in named_sections(change):
+        if page not in change.pages:
+            stray.append((page, section_id, PAGE_NOT_LISTED))
+        elif section_id not in section_ids.get(page, ()):
+            stray.append((page, section_id, NO_SUCH_SECTION))
     return stray
 
 

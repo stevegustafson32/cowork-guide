@@ -164,17 +164,23 @@ and whenever Steve asks for one.
    in the style of its neighbours: event date, short title, two to four
    sentences close to the source wording, source URL, the guide files it
    touches. Then set `applied`:
-   - This request carries the guide edit: `applied` is today. Add
-     `sections`, one `(page, section id)` pair for each section you
-     edited. Only those stamps move. Leave `sections` out only when the
-     change rewrote the whole page, because then every section stamp on
-     the page reads "Updated" and loses its source check.
+   - This request carries the guide edit: `applied` is today.
    - The guides are already true and need no edit: `pages=()` and
      `applied` is today. The page shows "No guide change needed."
    - The guides were revised for it before it was logged: list those
      pages and set `applied` to the day of that revision.
    - The guides need work this run did not do: leave `applied` empty and
      say why in the pull request. The page shows "Guide updates in progress."
+
+   Whenever `applied` is set and `pages` lists a page, add `sections`:
+   one `(page, section id)` pair for each section edited for the change.
+   The id is the one on the section's `<div class="accordion" id="...">`.
+   Only those stamps move. A listed page with no section named moves
+   whole: every stamp on it reads "Updated" and loses its source check.
+   Leave a page unnamed only when the change rewrote all of it.
+   `check-stale.py` fails on a pair whose page is not in `pages` or whose
+   id is not an accordion on that page.
+
    When a source adds facts to a change already logged (a new date, a
    plan added), update that entry's body, keep its `date`, and say so in
    the pull request.

@@ -28,7 +28,7 @@ python3 check-stale.py
 
 - `("page.html", "section-id"): sourced("YYYY-MM-DD", "what was opened")` prints "Checked against sources, <month>". Every checkable claim in the section was read against its source that day. The second value names the sources and cannot be empty.
 - `("page.html", "section-id"): revised("YYYY-MM-DD")` prints "Revised <month>". The section was edited and its claims were not all re-read.
-- No entry, or an entry older than the page's last product change, prints "Updated <month>" with the date of that change.
+- No entry, or an entry older than the last product change that touched the section, prints "Updated <month>" with the date of that change. A change touches the sections it names in `sections`; on a listed page where it names none, it touches every section.
 
 A guide's cover, hero badge, footer and sitemap date follow `site_blocks.page_date()`: the newest of the product changes in `CHANGES` that name the page and the page's `SECTION_CHECKS` dates. A study's own date in the text never moves.
 

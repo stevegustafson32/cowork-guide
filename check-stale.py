@@ -243,12 +243,15 @@ def check_section_stamps(page, src, stamper):
     return findings
 
 
-def check_change_sections(ids_by_page, stamper):
-    """Every section a product change names is on a page that change lists."""
+def check_change_sections(sources, stamper):
+    """Every section a product change names is a stamped section on a
+    guide that change lists. A wrong name would freeze the page's stamps."""
+    guide_sources = {page: src for page, src in sources.items()
+                     if page in GUIDE_FILES}
     findings = [
-        Finding(FAIL, page, f'change "{title}" names section #{section_id}, '
-                            "which is not on a page that change lists")
-        for title, page, section_id in stamper.stray_change_sections(ids_by_page)]
+        Finding(FAIL, page, f'change "{title}" names section #{section_id}: {reason}')
+        for title, page, section_id, reason
+        in stamper.stray_change_sections(guide_sources)]
     return findings
 
 
@@ -349,7 +352,7 @@ def collect():
     findings += check_sitemap()
     findings += check_search_index()
     findings += check_inbound_links(sources)
-    findings += check_change_sections(ids_by_page, stamper)
+    findings += check_change_sections(sources, stamper)
     return findings
 
 

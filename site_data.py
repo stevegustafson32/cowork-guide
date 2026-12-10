@@ -125,7 +125,8 @@ def revised(date):
 # One recorded check per section: (page, section id) -> Check.
 # build-stamps.py prints "Checked against sources, <month>" for sourced()
 # and "Revised <month>" for revised(), when the check is at least as new as
-# the page's last product change. site_blocks.page_date() also reads these
+# the last product change that touched the section (see Change.sections).
+# site_blocks.page_date() also reads these
 # dates, so a guide's cover and badge move when its sections are worked on.
 #
 # sourced(date, sources): every checkable claim in the section was read

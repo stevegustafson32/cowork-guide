@@ -31,6 +31,7 @@ def load_script(name):
 
 
 stamps = load_script("build-stamps")
+lint = load_script("check-stale")
 
 PAGE = (
     "<html><head><style>p{color:red}</style><script>var nonce='abc123'</script></head>"
@@ -230,7 +231,7 @@ class StampKindTest(unittest.TestCase):
     def test_a_check_older_than_the_page_revision_reads_updated(self):
         self.assertEqual(self.verb("stale"), "Updated")
         self.assertEqual(stamps.section_date("x.html", "stale", self.CHECKS),
-                         site_blocks.section_change_date("x.html", "stale"))
+                         site_blocks.BASE_EDITION)
 
     def test_a_source_check_must_name_its_sources(self):
         with self.assertRaises(ValueError):
@@ -273,13 +274,35 @@ class ChangeScopeTest(unittest.TestCase):
     def test_the_page_date_still_follows_a_scoped_change(self):
         self.assertEqual(site_blocks.page_date("x.html"), "2026-12-09")
 
-    def test_a_section_that_is_not_on_a_listed_page_is_stray(self):
+    def test_a_stray_section_says_which_half_is_wrong(self):
         ids_by_page = {"x.html": {"named"}, "z.html": {"named"}}
         wrong_id = self.SCOPED._replace(sections=(("x.html", "missing"),))
         wrong_page = self.SCOPED._replace(sections=(("z.html", "named"),))
         self.assertEqual(site_blocks.stray_sections(self.SCOPED, ids_by_page), [])
-        self.assertEqual(site_blocks.stray_sections(wrong_id, ids_by_page), [("x.html", "missing")])
-        self.assertEqual(site_blocks.stray_sections(wrong_page, ids_by_page), [("z.html", "named")])
+        self.assertEqual(site_blocks.stray_sections(wrong_id, ids_by_page),
+                         [("x.html", "missing", site_blocks.NO_SUCH_SECTION)])
+        self.assertEqual(site_blocks.stray_sections(wrong_page, ids_by_page),
+                         [("z.html", "named", site_blocks.PAGE_NOT_LISTED)])
+
+    def test_a_pair_named_twice_is_reported_once(self):
+        twice = self.SCOPED._replace(sections=(("x.html", "missing"),) * 2)
+        self.assertEqual(len(site_blocks.stray_sections(twice, {"x.html": {"named"}})), 1)
+
+    def test_sections_without_the_outer_tuple_names_the_change(self):
+        flat = self.SCOPED._replace(title="Flat entry", sections=("x.html", "named"))
+        with self.assertRaisesRegex(ValueError, "Flat entry"):
+            site_blocks.change_touches(flat, "x.html", "named")
+
+    def test_the_lint_counts_only_stamped_sections_on_guides(self):
+        page = ('<div id="named">not a section</div>'
+                '<div class="accordion" id="real"></div>')
+        change = self.SCOPED._replace(sections=(("x.html", "named"), ("x.html", "real")))
+        with mock.patch.object(stamps, "CHANGES", [change]), \
+                mock.patch.object(lint, "GUIDE_FILES", {"x.html"}):
+            findings = lint.check_change_sections({"x.html": page, "y.html": page}, stamps)
+        self.assertEqual([(f.level, f.where) for f in findings], [(lint.FAIL, "x.html")])
+        self.assertIn("#named", findings[0].message)
+        self.assertIn(site_blocks.NO_SUCH_SECTION, findings[0].message)
 
 
 class PageDateTest(unittest.TestCase):

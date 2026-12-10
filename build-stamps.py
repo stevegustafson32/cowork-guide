@@ -67,11 +67,20 @@ def current_check(page, section_id, checks=None):
     return check
 
 
-def stray_change_sections(ids_by_page):
-    """(change title, page, section id) for every section a product change
-    names that is not on a page it lists. check-stale.py fails on any."""
-    stray = [(change.title, page, section_id) for change in CHANGES
-             for page, section_id in stray_sections(change, ids_by_page)]
+def section_ids(source):
+    """The ids of the sections this script stamps on a page."""
+    ids = set(SECTION_RE.findall(source))
+    return ids
+
+
+def stray_change_sections(guide_sources):
+    """(change title, page, section id, reason) for every section a
+    product change names that cannot move a stamp. `guide_sources` maps
+    each guide file to its HTML. check-stale.py fails on any."""
+    ids_by_page = {page: section_ids(source)
+                   for page, source in guide_sources.items()}
+    stray = [(change.title, page, section_id, reason) for change in CHANGES
+             for page, section_id, reason in stray_sections(change, ids_by_page)]
     return stray
 
 
