@@ -77,6 +77,7 @@ EXTRAS = [
     Page("index.html", "Home", "Home"),
     Page("people.html", "People I Learn From", "About"),
     Page("whats-changed.html", "What Changed", "Updates"),
+    Page("using-chatgpt.html", "Using ChatGPT? Start Here", "ChatGPT"),
 ]
 # Retired 2026-11-03: the four plugin pages (follow-up-tracker and the three
 # linkedin-*) moved to _Archive-Review/retired-plugin-pages-2026-11-03/. Their
@@ -233,6 +234,11 @@ SECTION_CHECKS = {
     # One paragraph re-read against the permission-modes docs, not the section.
     ("claude-code-2.html", "your-first-task-plan-mode-walkthrough"): revised("2026-12-09"),
     ("claude-code-2.html", "five-reasons-it-s-not-scary-anymore"): revised("2026-12-09"),
+    # Not a guide, so no section stamp prints. Recorded so the page date
+    # and the audit trail say what was opened.
+    ("using-chatgpt.html", "dictionary"): sourced(
+        "2026-12-12",
+        "OpenAI Help Center pages read 2026-12-12: Data controls (7730893), ChatGPT Work and Codex (20001275), Plugins (20001256), Skills (20001066), Projects (10169521), Memory (8590148), Scheduled tasks (10291617), ChatGPT for Excel and Google Sheets (20001063). Written from the pages, not from use of ChatGPT."),
     ("claude-writing.html", "the-tells"): revised("2026-12-10"),
     ("workflows.html", "the-essential-three-scheduled-tasks-starter"): revised("2026-12-09"),
     ("beginner.html", "set-your-privacy"): sourced(

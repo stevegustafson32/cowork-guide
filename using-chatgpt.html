@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Using ChatGPT? Start Here - Steve's AI Guide</title>
+<meta name="description" content="Your company bought ChatGPT, or you already pay for it. Stay there. A plain map from what this site teaches for Claude to the same parts in ChatGPT, built from OpenAI's own help pages.">
+<link rel="canonical" href="https://stevesaiguide.com/using-chatgpt.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate icon" href="/favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Steve's AI Guide">
+<meta property="og:title" content="Using ChatGPT? Start Here - Steve's AI Guide">
+<meta property="og:description" content="Your company bought ChatGPT, or you already pay for it. Stay there. A plain map from what this site teaches for Claude to the same parts in ChatGPT, built from OpenAI's own help pages.">
+<meta property="og:url" content="https://stevesaiguide.com/using-chatgpt.html">
+<meta property="og:image" content="https://stevesaiguide.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Using ChatGPT? Start Here - Steve's AI Guide">
+<meta name="twitter:description" content="Your company bought ChatGPT, or you already pay for it. Stay there. A plain map from what this site teaches for Claude to the same parts in ChatGPT, built from OpenAI's own help pages.">
+<meta name="twitter:image" content="https://stevesaiguide.com/assets/og-image.png">
+  <link rel="stylesheet" href="design-system.css?v=ac98dedb">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #0f0f0f;
+      --surface: #1a1a1a;
+      --surface-2: #242424;
+      --surface-3: #2e2e2e;
+      --border: #333;
+      --text: #e8e8e8;
+      --text-muted: #999;
+      --text-dim: #a0a0a0;
+      --accent: #d4956a;
+      --accent-light: #e8b892;
+      --accent-dim: rgba(212,149,106,0.15);
+      --green: #5cb85c;
+      --blue: #5b9bd5;
+      --red: #e06666;
+      --yellow: #f0c040;
+      --orange: #d4956a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding: 100px 40px 80px;
+      text-align: center;
+      background: linear-gradient(180deg, #141018 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(212,149,106,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .gpt-toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin: 0 0 12px;
+      list-style: none;
+    }
+    .gpt-toc a {
+      display: inline-block;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--text-dim);
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .gpt-toc a:hover { border-color: var(--accent); color: var(--accent-light); }
+    .gpt-section {
+      padding: 44px 0 8px;
+      border-top: 1px solid var(--border);
+      margin-top: 36px;
+      scroll-margin-top: 90px;
+    }
+    .gpt-section:first-of-type { border-top: 0; margin-top: 0; }
+    .gpt-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .gpt-section h2 {
+      font-size: clamp(24px, 3.4vw, 32px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+    .gpt-section h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 28px 0 10px;
+    }
+    .gpt-section p { margin-bottom: 16px; font-size: 16px; }
+    .gpt-section a { color: var(--accent); text-decoration: none; }
+    .gpt-section a:hover { text-decoration: underline; }
+    .gpt-section ul, .gpt-section ol { margin: 0 0 18px 22px; }
+    .gpt-section li { margin-bottom: 8px; font-size: 16px; }
+
+    .gpt-box {
+      padding: 20px 24px;
+      border-radius: 10px;
+      margin: 22px 0;
+      font-size: 15px;
+      line-height: 1.65;
+      background: rgba(212,149,106,0.08);
+      border-left: 3px solid var(--accent);
+    }
+    .gpt-box.warn {
+      background: rgba(224,102,102,0.08);
+      border-left-color: var(--red);
+    }
+    .gpt-box strong:first-child {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .gpt-box ul { margin: 8px 0 0 20px; }
+    .gpt-box li { font-size: 15px; margin-bottom: 6px; }
+
+    .gpt-table-wrap { overflow-x: auto; margin: 20px 0 24px; }
+    .gpt-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    .gpt-table th {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .gpt-table td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .gpt-table td:first-child { font-weight: 600; }
+
+    .gpt-sources {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-top: 20px;
+    }
+    .gpt-next {
+      display: inline-block;
+      margin: 28px 0 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #1a1208 !important;
+      font-weight: 600;
+      text-decoration: none !important;
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 48px 24px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+    .footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .hero { padding: 60px 20px 48px; }
+      .hero h1 { font-size: 28px; }
+      .hero p { font-size: 16px; }
+      .gpt-table thead { display: none; }
+      .gpt-table, .gpt-table tbody, .gpt-table tr, .gpt-table td { display: block; width: 100%; }
+      .gpt-table tr { padding: 14px 0; border-bottom: 1px solid var(--border); }
+      .gpt-table td { padding: 3px 0; border-bottom: 0; }
+      .gpt-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-top: 8px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="nav.css?v=b2b8148e">
+</head>
+<body>
+<!-- SAG-NAV:START — generated by build-nav.py, do not hand-edit -->
+<header class="sag-nav">
+  <div class="sag-nav-inner">
+    <a class="sag-brand" href="index.html" aria-label="Steve's AI Guide, home">
+      <span class="sag-brand-mark" aria-hidden="true">S</span>
+      <span class="sag-brand-text"><b>Steve's</b> <i>AI</i> <b>Guide</b></span>
+    </a>
+
+    <nav class="sag-menu" aria-label="Main">
+      <div class="sag-dd">
+        <button class="sag-dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sagGuides">Guides <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sag-dd-panel sag-dd-guides" id="sagGuides" role="menu">
+          <span class="sag-dd-head">The path &middot; ten guides, in order</span>
+          <div class="sag-dd-cols">
+            <a class="sag-g" role="menuitem" href="prompting.html"><em>01</em><span>The Prompting Guide</span><i>45 min</i></a>
+            <a class="sag-g" role="menuitem" href="beginner.html"><em>02</em><span>Claude Beginner</span><i>35 min</i></a>
+            <a class="sag-g" role="menuitem" href="level-2.html"><em>03</em><span>Claude Advanced</span><i>50 min</i></a>
+            <a class="sag-g" role="menuitem" href="workflows.html"><em>04</em><span>Claude in Action</span><i>30 min</i></a>
+            <a class="sag-g" role="menuitem" href="claude-code-2.html"><em>05</em><span>Claude Code for Non-Coders</span><i>40 min</i></a>
+            <a class="sag-g" role="menuitem" href="claude-design.html"><em>06</em><span>Claude Design</span><i>35 min</i></a>
+            <a class="sag-g" role="menuitem" href="claude-office.html"><em>07</em><span>Claude in Office</span><i>30 min</i></a>
+            <a class="sag-g" role="menuitem" href="claude-writing.html"><em>08</em><span>Claude Writing</span><i>25 min</i></a>
+            <a class="sag-g" role="menuitem" href="claude-everywhere.html"><em>09</em><span>Claude Everywhere</span><i>20 min</i></a>
+            <a class="sag-g" role="menuitem" href="claude-plugins.html"><em>10</em><span>Claude Plugins<span class="sag-new">NEW</span></span><i>15 min</i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sag-dd">
+        <button class="sag-dd-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="sagApps">Apps <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sag-dd-panel sag-dd-apps" id="sagApps" role="menu">
+          <span class="sag-dd-head">Five working tools</span>
+          <a class="sag-a" role="menuitem" href="https://keyroom.stevesaiguide.com"><strong>Keyroom</strong><span>Residential real estate</span></a>
+          <a class="sag-a" role="menuitem" href="https://boardroom.stevesaiguide.com"><strong>Boardroom</strong><span>Commercial real estate</span></a>
+          <a class="sag-a" role="menuitem" href="https://toolroom.stevesaiguide.com"><strong>Toolroom</strong><span>Builders &amp; GCs</span></a>
+          <a class="sag-a" role="menuitem" href="https://righthand.stevesaiguide.com"><strong>Righthand<span class="sag-new">NEW</span></strong><span>Executive assistants</span></a>
+          <a class="sag-a" role="menuitem" href="https://students.stevesaiguide.com"><strong>Recall<span class="sag-new">NEW</span></strong><span>Students</span></a>
+        </div>
+      </div>
+
+      <a class="sag-link" href="index.html#trainer">Trainer</a>
+      <a class="sag-link" href="whats-changed.html">What&rsquo;s new</a>
+      <a class="sag-link" href="people.html">About</a>
+    </nav>
+
+    <div class="sag-right">
+      <button class="sag-search" type="button" aria-label="Search the guides"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span>Search</span><kbd>&#8984;K</kbd></button>
+      <a class="sag-cta" href="prompting.html">Read the guide &rarr;</a>
+      <button class="sag-burger" type="button" id="sagBurger" aria-label="Open menu" aria-expanded="false" aria-controls="sagSheet"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+
+</header>
+
+<!-- The sheet is a SIBLING of the header, not a child: .sag-nav sets
+     backdrop-filter, which makes it the containing block for any
+     position:fixed descendant, and the sheet collapsed to nav height. -->
+<div class="sag-sheet" id="sagSheet">
+  <span class="sag-sheet-group">The path &middot; ten guides, in order</span>
+      <a href="prompting.html"><em>01</em>The Prompting Guide<small>45 min</small></a>
+        <a href="beginner.html"><em>02</em>Claude Beginner<small>35 min</small></a>
+        <a href="level-2.html"><em>03</em>Claude Advanced<small>50 min</small></a>
+        <a href="workflows.html"><em>04</em>Claude in Action<small>30 min</small></a>
+        <a href="claude-code-2.html"><em>05</em>Claude Code for Non-Coders<small>40 min</small></a>
+        <a href="claude-design.html"><em>06</em>Claude Design<small>35 min</small></a>
+        <a href="claude-office.html"><em>07</em>Claude in Office<small>30 min</small></a>
+        <a href="claude-writing.html"><em>08</em>Claude Writing<small>25 min</small></a>
+        <a href="claude-everywhere.html"><em>09</em>Claude Everywhere<small>20 min</small></a>
+        <a href="claude-plugins.html"><em>10</em>Claude Plugins<span class="sag-new">NEW</span><small>15 min</small></a>
+  <span class="sag-sheet-group">The apps</span>
+      <a href="https://keyroom.stevesaiguide.com">Keyroom<small>Residential real estate</small></a>
+        <a href="https://boardroom.stevesaiguide.com">Boardroom<small>Commercial real estate</small></a>
+        <a href="https://toolroom.stevesaiguide.com">Toolroom<small>Builders &amp; GCs</small></a>
+        <a href="https://righthand.stevesaiguide.com">Righthand<span class="sag-new">NEW</span><small>Executive assistants</small></a>
+        <a href="https://students.stevesaiguide.com">Recall<span class="sag-new">NEW</span><small>Students</small></a>
+  <span class="sag-sheet-group">More</span>
+      <a href="index.html#trainer">Prompt Trainer</a>
+      <a href="whats-changed.html">What&rsquo;s new</a>
+      <a href="people.html">People I learn from</a>
+      <a class="sag-sheet-cta" href="prompting.html">Read the guide &rarr;</a>
+</div>
+<!-- SAG-NAV:END -->
+
+<!-- HERO SECTION -->
+  <div class="hero">
+    <div class="hero-badge">FOR CHATGPT USERS</div>
+    <h1>Using ChatGPT? <span>Start Here</span></h1>
+    <p>Your company bought ChatGPT, or you already pay for it. Stay there. This page maps what I teach for Claude onto ChatGPT, one row at a time.</p>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="container" style="padding-top: 48px;">
+
+    <ul class="gpt-toc">
+      <li><a href="#who">Who this is for</a></li>
+      <li><a href="#dictionary">The dictionary</a></li>
+      <li><a href="#carries-over">What carries over</a></li>
+      <li><a href="#does-not">What does not</a></li>
+      <li><a href="#privacy">Set your privacy</a></li>
+      <li><a href="#moving">Moving your setup</a></li>
+    </ul>
+
+    <div class="gpt-box">
+      <strong>How This Page Was Made</strong>
+      I work in Claude every day. I do not work in ChatGPT. Every ChatGPT fact below comes from an OpenAI help page read on December 12, 2026, and each row links to its page. Menus move. If a button is not where I say it is, trust OpenAI's page over mine.
+    </div>
+
+    <!-- 1 -->
+    <div class="gpt-section" id="who">
+      <div class="gpt-label">Part 1</div>
+      <h2>Who This Is For</h2>
+      <p>Two kinds of reader. Your employer rolled out ChatGPT and you have no say in it. Or you have paid for ChatGPT for a year, and your projects, history and habits live there.</p>
+      <p>My advice to both is the same. Do not switch for the sake of switching. The two apps now share most of their parts, often under the same names, and what you learn about giving clear instructions works in either one.</p>
+      <p>This is one page, not a second set of guides. I write the guides from daily use, and my daily use is Claude. A ChatGPT manual written from help pages would be the wrong kind of guide. A dictionary is the right kind.</p>
+      <p>You will find no verdict here on which one is better. Model rankings change monthly, and I have no honest way to keep one current.</p>
+      <p>The idea came from Ruben Hassid's December 4 post, <a href="https://ruben.substack.com/p/stay-on-chatgpt" target="_blank" rel="noopener">"Switch."</a> His answer to "ChatGPT or Claude?" is to stay where you are. I built the table below from OpenAI's pages, not from his. He is on the <a href="people.html">People page</a>.</p>
+    </div>
+
+    <!-- 2 -->
+    <div class="gpt-section" id="dictionary">
+      <div class="gpt-label">Part 2</div>
+      <h2>The Dictionary</h2>
+      <p>Left: the word this site uses, linked to where I teach it. Middle: what OpenAI calls it, linked to OpenAI's own page. Right: the one thing to know.</p>
+      <div class="gpt-table-wrap">
+      <table class="gpt-table">
+        <thead>
+          <tr><th>On this site (Claude)</th><th>In ChatGPT</th><th>What to know</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="On this site (Claude)">Chat</td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">Chat</a></td>
+            <td data-label="What to know">Same job in both: questions and quick help.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="beginner.html#what-is-claude-cowork">Handing Claude a task</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">Work</a></td>
+            <td data-label="What to know">OpenAI describes Work as an agent for longer, multi-step jobs and finished files. It is on web and mobile for eligible paid plans, and there it runs in the cloud.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="claude-code-2.html">Claude Code</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">Codex</a></td>
+            <td data-label="What to know">For software work. Codex is a separate view in the ChatGPT desktop app and keeps its own history.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="claude-plugins.html#choosing-connectors">Connectors</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener">Connected apps</a></td>
+            <td data-label="What to know">An app links ChatGPT to one outside service, such as Slack. You review and connect them under Settings, then Plugins.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="claude-plugins.html#what-a-plugin-is">Plugins</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener">Plugins</a></td>
+            <td data-label="What to know">Same word, same idea: a bundle. An OpenAI plugin can hold skills, connected apps, or both. Open Plugins in the sidebar to browse.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="level-2.html#build-your-own-skills">Skills</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener">Skills</a></td>
+            <td data-label="What to know">Same name. Find them under Plugins, on the Skills tab. Mind the plan gap: OpenAI's page lists skills for eligible Business, Enterprise, Healthcare and Edu users. It does not list Plus or Pro.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="beginner.html#create-your-first-project">Projects</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">Projects</a></td>
+            <td data-label="What to know">Chats, files and instructions kept together. Instructions you set in a project override your account-wide custom instructions.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="level-2.html#memory-architecture-mastery">Memory</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt" target="_blank" rel="noopener">Memory</a></td>
+            <td data-label="What to know">Settings, then Personalization, then Memory. You can also ask ChatGPT what it remembers about you.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="level-2.html#scheduled-tasks-recurring-automation">Scheduled tasks</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener">Scheduled tasks</a></td>
+            <td data-label="What to know">On the web, open Scheduled in the sidebar and select New task. Active tasks are capped: 3 on Free and Go, 5 on Plus, 10 on Business and Edu, 15 on Pro and Enterprise.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="beginner.html#set-your-privacy">Incognito chat</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">Temporary chat</a></td>
+            <td data-label="What to know">Not shown in your history and not used to train models. OpenAI may keep it for up to 30 days for safety.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="beginner.html#set-your-privacy">The training switch</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">"Improve the model for everyone"</a></td>
+            <td data-label="What to know">The most useful row here. See <a href="#privacy">Set Your Privacy</a>, below.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)"><a href="claude-office.html#excel">Claude in Excel</a></td>
+            <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets" target="_blank" rel="noopener">ChatGPT for Excel and Google Sheets</a></td>
+            <td data-label="What to know">A sidebar inside the spreadsheet that builds, updates and explains it.</td>
+          </tr>
+          <tr>
+            <td data-label="On this site (Claude)">Model names</td>
+            <td data-label="In ChatGPT">Not listed</td>
+            <td data-label="What to know">Left out on purpose. Both companies rename and reorder their models often. Open the model picker and read what it offers today.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="gpt-box">
+        <strong>Where the Words Do Not Line Up</strong>
+        One trap. In Claude, a connector is the link to an outside service. In ChatGPT that link is called an app, and it often arrives inside a plugin. OpenAI's page says installing a plugin may start an app-connection flow. So when a ChatGPT guide tells you to install a plugin, it may be asking you to sign in to Gmail or Slack.
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="gpt-section" id="carries-over">
+      <div class="gpt-label">Part 3</div>
+      <h2>What Carries Over As Written</h2>
+      <p>Three of my guides need no second version. Read them as they are.</p>
+      <h3><a href="prompting.html">The Prompting Guide</a></h3>
+      <p>It teaches how to give instructions, not where to click. Much of its research was run on OpenAI's models. Section 8 names the models behind its seven studies, and four of the seven used GPT-4o or GPT-4o-mini.</p>
+      <h3><a href="claude-writing.html">Claude Writing</a></h3>
+      <p>It is about prose. The eight tells, the banned list and the edit passes apply to any model's draft. The guide ends with <a href="claude-writing.html#writing-rules-file">a rules file</a>. In ChatGPT, open a project, select the three-dot menu, then Project settings, and paste the file into Instructions.</p>
+      <h3><a href="workflows.html">Claude in Action</a></h3>
+      <p>The eight workflows are ideas, and the ideas carry: a morning briefing, meeting prep, a follow-up list. The menu names will differ. Know two limits before you rebuild one in ChatGPT:</p>
+      <ul>
+        <li>The cap on active scheduled tasks is low. See the dictionary row above.</li>
+        <li>OpenAI says a task you create in a project cannot read the files you uploaded or stored in that project.</li>
+      </ul>
+    </div>
+
+    <!-- 4 -->
+    <div class="gpt-section" id="does-not">
+      <div class="gpt-label">Part 4</div>
+      <h2>What Does Not Carry Over</h2>
+      <p>The other guides are click paths through Anthropic's menus. The steps will not match your screen. Here is the nearest thing on your side, with OpenAI's page.</p>
+      <div class="gpt-table-wrap">
+      <table class="gpt-table">
+        <thead>
+          <tr><th>My guide</th><th>Nearest thing in ChatGPT</th><th>What to know</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="My guide">Claude Beginner and Claude Advanced</td>
+            <td data-label="Nearest thing in ChatGPT">No single page</td>
+            <td data-label="What to know">The setup steps and menu paths are Claude's. Use the dictionary to find each part, then read OpenAI's page for it. The privacy step has an exact twin, below.</td>
+          </tr>
+          <tr>
+            <td data-label="My guide">Claude Code for Non-Coders</td>
+            <td data-label="Nearest thing in ChatGPT"><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">Codex</a></td>
+            <td data-label="What to know">Codex works with local folders, repositories and terminals. Codex Cloud runs coding tasks on OpenAI's computers, so a task can continue while yours is asleep.</td>
+          </tr>
+          <tr>
+            <td data-label="My guide">Claude in Office</td>
+            <td data-label="Nearest thing in ChatGPT"><a href="https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets" target="_blank" rel="noopener">ChatGPT for Excel and Google Sheets</a></td>
+            <td data-label="What to know">The OpenAI page I read covers spreadsheets. I have not read one for Word or PowerPoint, so I make no claim about them.</td>
+          </tr>
+          <tr>
+            <td data-label="My guide">Claude Everywhere</td>
+            <td data-label="Nearest thing in ChatGPT"><a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">Work on web, mobile and desktop</a></td>
+            <td data-label="What to know">Work on web and mobile runs in the cloud. In the desktop app, Work can also use local files and desktop apps with your permission, where your plan and workspace allow it.</td>
+          </tr>
+          <tr>
+            <td data-label="My guide">Claude Plugins</td>
+            <td data-label="Nearest thing in ChatGPT"><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener">The plugin directory</a></td>
+            <td data-label="What to know">The habit carries even though the menus do not. Read what a plugin includes before you install it. OpenAI says its Verified badge does not replace your organization's own privacy and security review.</td>
+          </tr>
+          <tr>
+            <td data-label="My guide">Claude Design</td>
+            <td data-label="Nearest thing in ChatGPT">None I have verified</td>
+            <td data-label="What to know">I have not found one OpenAI page that matches it, so I am not guessing.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="gpt-section" id="privacy">
+      <div class="gpt-label">Part 5</div>
+      <h2>Set Your Privacy</h2>
+      <p>Do this before anything else. It is the twin of <a href="beginner.html#set-your-privacy">Claude Beginner, Step 3</a>.</p>
+      <p>OpenAI's help page says data sharing is on by default on personal ChatGPT Free, Plus and Pro accounts. One switch turns it off, and you keep your chat history.</p>
+      <ol>
+        <li>On the web, open your profile menu and select <strong>Settings</strong>. On your phone, open the sidebar and tap your profile icon.</li>
+        <li>Select <strong>Data controls</strong>.</li>
+        <li>Turn off <strong>Improve the model for everyone</strong>.</li>
+      </ol>
+      <p>While you are signed in, the setting follows your account across web and mobile.</p>
+      <h3>Six Details the Switch Does Not Settle</h3>
+      <div class="gpt-table-wrap">
+      <table class="gpt-table">
+        <thead>
+          <tr><th>Detail</th><th>What OpenAI says</th><th>What to do</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Detail">Thumbs up or down</td>
+            <td data-label="What OpenAI says">If you rate a reply after opting out, that whole conversation may still be used for training.</td>
+            <td data-label="What to do">Never rate a chat that holds something sensitive.</td>
+          </tr>
+          <tr>
+            <td data-label="Detail">Voice</td>
+            <td data-label="What OpenAI says">Voice mode has its own control for sharing data for training.</td>
+            <td data-label="What to do">Check it if you talk to ChatGPT.</td>
+          </tr>
+          <tr>
+            <td data-label="Detail">Codex</td>
+            <td data-label="What OpenAI says">On a personal account, Codex conversations follow the same switch.</td>
+            <td data-label="What to do">Nothing more to set.</td>
+          </tr>
+          <tr>
+            <td data-label="Detail">Temporary chat</td>
+            <td data-label="What OpenAI says">Not in your history, creates no memories, not used to train models. It may be kept for up to 30 days for safety.</td>
+            <td data-label="What to do">Use it for a one-off sensitive question. It is not the same as unstored.</td>
+          </tr>
+          <tr>
+            <td data-label="Detail">Memory</td>
+            <td data-label="What OpenAI says">A separate setting. Memory controls personalization. The training switch controls training.</td>
+            <td data-label="What to do">Set each one on purpose. Turning one off does not turn off the other.</td>
+          </tr>
+          <tr>
+            <td data-label="Detail">Work plans</td>
+            <td data-label="What OpenAI says">Business, Enterprise, Edu and Healthcare workspaces are not trained on by default.</td>
+            <td data-label="What to do">Your employer's policy decides what you may upload. This page does not.</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="gpt-box warn">
+        <strong>What Never to Paste or Upload</strong>
+        The switch controls training. It does not make a file safe to hand over. This list is my rule, not OpenAI's, and it is the same list I give Claude users.
+        <ul>
+          <li>Passwords, API keys and recovery codes. ChatGPT never needs them.</li>
+          <li>Full card, bank account, Social Security or passport numbers. The last four digits do the job.</li>
+          <li>Other people's medical, legal or HR records, unless your employer's plan and policy cover it.</li>
+          <li>Client files under a contract or NDA that bars sharing with outside vendors. Read the contract first.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="gpt-section" id="moving">
+      <div class="gpt-label">Part 6</div>
+      <h2>Moving Your Setup</h2>
+      <p>If you move work between the two, move it by hand and check each piece. Here is what OpenAI's pages say about each part.</p>
+      <h3>Instructions and context files</h3>
+      <p>Your ABOUT ME file and your writing rules are plain text. In ChatGPT, open a project, select the three-dot menu, then Project settings, and paste them into Instructions. Add longer reference files to the project as files. The never-paste list above still applies.</p>
+      <h3>Skills</h3>
+      <p>ChatGPT takes a skill from your computer: Plugins, then the Skills tab, then Add, then Upload from your computer. OpenAI scans each upload first and can mark one Needs Review or Blocked. I have not tested whether a skill written for Claude runs there unchanged, so test one before you count on it. And check the plan gap in the dictionary.</p>
+      <h3>Plugins</h3>
+      <p>On the web, a personal plugin can be shared as a ZIP file and added with Add ZIP file. OpenAI says the import is a copy. It gets no updates from the original, and you still connect any apps yourself.</p>
+      <h3>Memory</h3>
+      <p>I have not verified an import tool on either side, so I do not describe one. The slow way works. Ask each assistant what it remembers about you, read the answer, and paste what you want to keep into the other one's instructions.</p>
+      <h3>Scheduled tasks</h3>
+      <p>Rebuild them one at a time. Start with the one you would miss most, because the caps are low.</p>
+
+      <p class="gpt-sources">Sources, all OpenAI Help Center pages, read on December 12, 2026: <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt" target="_blank" rel="noopener">Data controls</a>, <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">ChatGPT Work and Codex</a>, <a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener">Plugins</a>, <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener">Skills</a>, <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener">Projects</a>, <a href="https://help.openai.com/en/articles/8590148-memory-in-chatgpt" target="_blank" rel="noopener">Memory</a>, <a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener">Scheduled tasks</a> and <a href="https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets" target="_blank" rel="noopener">ChatGPT for Excel and Google Sheets</a>.</p>
+
+      <a class="gpt-next" href="prompting.html">Next: The Prompting Guide &rarr;</a>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>Created by Steve Gustafson &bull; Updated <!-- SAG-STAMP -->December 2026<!-- /SAG-STAMP --></p>
+    <p style="margin-top: 16px; color: var(--text-dim);">Claude is a product of <a href="https://anthropic.com" target="_blank" rel="noopener">Anthropic</a>. ChatGPT is a product of <a href="https://openai.com" target="_blank" rel="noopener">OpenAI</a>. This is an independent guide, not official documentation from either company.</p>
+  </div>
+
+<script src="nav.js?v=5f1a1b11" defer></script>
+<script src="search.js?v=754909a4" defer></script>
+<script src="progress.js?v=08bbdec7" defer></script>
+</body>
+</html>
