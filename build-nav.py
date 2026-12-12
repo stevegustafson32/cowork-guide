@@ -17,7 +17,8 @@ import re
 from pathlib import Path
 
 from site_blocks import apply_blocks, render_sitemap
-from site_data import (ANALYTICS_TOKEN, APPS, CHANGELOG_PAGE, EXTRA_PAGES,
+from site_data import (ANALYTICS_TOKEN, APPS, CHANGELOG_PAGE, CHATGPT_HEAD,
+                       CHATGPT_PAGES, EXTRA_PAGES,
                        GUIDES, count_word)
 
 ROOT = Path(__file__).parent
@@ -94,6 +95,14 @@ def build_header(page):
             f'<em>{i + 1:02d}</em><span>{title}{badge}</span><i>{mins}</i></a>'
         )
     guides_html = "\n            ".join(items)
+    chatgpt_items = []
+    for f, title in CHATGPT_PAGES:
+        active = ' active' if f == page else ''
+        chatgpt_items.append(
+            f'<a class="sag-g{active}" role="menuitem" href="{f}">'
+            f'<em>&rarr;</em><span>{title}</span></a>'
+        )
+    chatgpt_html = "\n            ".join(chatgpt_items)
 
     # Apps dropdown
     apps = []
@@ -127,6 +136,11 @@ def build_header(page):
             f'<a href="{f}"{active}><em>{i + 1:02d}</em>{title}{badge}<small>{mins}</small></a>'
         )
     sheet_guides_html = "\n        ".join(sheet_guides)
+    sheet_chatgpt_items = []
+    for f, title in CHATGPT_PAGES:
+        active = ' class="active"' if f == page else ''
+        sheet_chatgpt_items.append(f'<a href="{f}"{active}><em>&rarr;</em>{title}</a>')
+    sheet_chatgpt = "\n        ".join(sheet_chatgpt_items)
 
     sheet_apps = "\n        ".join(
         f'<a href="{url}">{name}{NEW_BADGE if is_new else ""}<small>{who}</small></a>'
@@ -148,6 +162,10 @@ def build_header(page):
           <span class="sag-dd-head">{path_head}</span>
           <div class="sag-dd-cols">
             {guides_html}
+          </div>
+          <span class="sag-dd-head sag-dd-head-alt">{CHATGPT_HEAD}</span>
+          <div class="sag-dd-cols">
+            {chatgpt_html}
           </div>
         </div>
       </div>
@@ -180,6 +198,8 @@ def build_header(page):
 <div class="sag-sheet" id="sagSheet">
   <span class="sag-sheet-group">{path_head}</span>
       {sheet_guides_html}
+  <span class="sag-sheet-group">{CHATGPT_HEAD}</span>
+      {sheet_chatgpt}
   <span class="sag-sheet-group">The apps</span>
       {sheet_apps}
   <span class="sag-sheet-group">More</span>

@@ -86,6 +86,14 @@ EXTRAS = [
 # search or sitemap. The CHANGES entries that name them are history; leave them.
 EXTRA_PAGES = [page.file for page in EXTRAS]
 
+# For readers on ChatGPT. Listed under the ten guides in the Guides menu
+# and the mobile sheet. They are not steps on the path, so no number.
+CHATGPT_HEAD = "On ChatGPT"
+CHATGPT_PAGES = [
+    ("using-chatgpt.html", "Start in Work and Codex"),
+    ("claude-or-chatgpt.html", "Claude or ChatGPT?"),
+]
+
 GUIDE_KIND = "Guide"
 
 

@@ -140,6 +140,8 @@
 
 /* guides: two columns, numbered, with read times */
 .sag-dd-guides { width: 560px; }
+/* Second group in the Guides panel: pages off the numbered path. */
+.sag-dd-head-alt { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--sag-border); }
 .sag-dd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 10px; }
 .sag-g {
   display: grid;
