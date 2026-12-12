@@ -77,12 +77,22 @@ EXTRAS = [
     Page("index.html", "Home", "Home"),
     Page("people.html", "People I Learn From", "About"),
     Page("whats-changed.html", "What Changed", "Updates"),
+    Page("using-chatgpt.html", "Using ChatGPT? Start Here", "ChatGPT"),
+    Page("claude-or-chatgpt.html", "Claude or ChatGPT? Pick by the Job", "Compare"),
 ]
 # Retired 2026-11-03: the four plugin pages (follow-up-tracker and the three
 # linkedin-*) moved to _Archive-Review/retired-plugin-pages-2026-11-03/. Their
 # old addresses hold a short noindex notice that is not part of the nav,
 # search or sitemap. The CHANGES entries that name them are history; leave them.
 EXTRA_PAGES = [page.file for page in EXTRAS]
+
+# For readers on ChatGPT. Listed under the ten guides in the Guides menu
+# and the mobile sheet. They are not steps on the path, so no number.
+CHATGPT_HEAD = "On ChatGPT"
+CHATGPT_PAGES = [
+    ("using-chatgpt.html", "Start in Work and Codex"),
+    ("claude-or-chatgpt.html", "Claude or ChatGPT?"),
+]
 
 GUIDE_KIND = "Guide"
 
@@ -233,6 +243,21 @@ SECTION_CHECKS = {
     # One paragraph re-read against the permission-modes docs, not the section.
     ("claude-code-2.html", "your-first-task-plan-mode-walkthrough"): revised("2026-12-09"),
     ("claude-code-2.html", "five-reasons-it-s-not-scary-anymore"): revised("2026-12-09"),
+    # Not a guide, so no section stamp prints. Recorded so the page date
+    # and the audit trail say what was opened.
+    ("using-chatgpt.html", "dictionary"): sourced(
+        "2026-12-12",
+        "OpenAI pages read 2026-12-12. Help Center: Data controls (7730893), "
+        "ChatGPT Work and Codex (20001275), Using Codex with your ChatGPT plan "
+        "(11369540), Plugins (20001256), Skills (20001066), Projects (10169521), "
+        "Memory (8590148), Scheduled tasks (10291617), ChatGPT for Excel and "
+        "Google Sheets (20001063). Developer docs: Codex Cloud environments. "
+        "Written from the pages, not from use of Work."),
+    ("claude-or-chatgpt.html", "jobs"): sourced(
+        "2026-12-12",
+        "OpenAI pages as for using-chatgpt.html, read 2026-12-12. Anthropic: "
+        "code.claude.com/docs/en/routines and /desktop-scheduled-tasks, read "
+        "2026-12-09. Other Claude facts restate this site's guides."),
     ("claude-writing.html", "the-tells"): revised("2026-12-10"),
     ("workflows.html", "the-essential-three-scheduled-tasks-starter"): revised("2026-12-09"),
     ("beginner.html", "set-your-privacy"): sourced(

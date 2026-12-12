@@ -58,6 +58,8 @@ SOURCE_HOSTS = (
     "support.claude.com",
     "privacy.claude.com", "code.claude.com", "docs.claude.com",
     "platform.claude.com", "claude.com", "www.anthropic.com", "anthropic.com",
+    # using-chatgpt.html is built from these; watch them like Anthropic's.
+    "help.openai.com",
 )
 CITING_FILES = ("*.html", "site_data.py")
 URL_RE = re.compile(r"https?://[^\s\"'<>)\\]+")
@@ -65,7 +67,7 @@ SECTION_RE = re.compile(r'<div class="accordion" id="([^"]+)">')
 # Menus and footers change for reasons that have nothing to do with the page.
 SKIPPED_TAGS = ("script", "style", "noscript", "svg", "template", "nav", "header", "footer")
 # Lines that change on every fetch and say nothing about the product.
-VOLATILE_RE = re.compile(r"^(Updated (today|yesterday|over .* ago|this week|.* ago)|\d+ min read)$", re.I)
+VOLATILE_RE = re.compile(r"^(Updated:? (today|yesterday|over .* ago|this week|.* ago)|\d+ min read)$", re.I)
 USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 TIMEOUT_SECONDS = 30
 FETCH_ATTEMPTS = 3
@@ -111,7 +113,7 @@ def normalize_url(url):
 
 
 def is_source(url):
-    """An Anthropic or Claude page with a path. A bare home page says nothing."""
+    """A vendor page the site cites, with a path. A bare home page says nothing."""
     host, _, path = re.sub(r"^https?://", "", url).partition("/")
     wanted = host in SOURCE_HOSTS and bool(path)
     return wanted

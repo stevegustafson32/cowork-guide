@@ -56,6 +56,19 @@ class PageTextTest(unittest.TestCase):
         other = PAGE.replace("abc123", "zzz999").replace("over a week ago", "today")
         self.assertEqual(watch.page_text(PAGE), watch.page_text(other))
 
+    def test_an_updated_line_with_a_colon_is_volatile_too(self):
+        page = "<html><body><p>Updated: 11 days ago</p><p>Skills are reusable.</p></body></html>"
+        self.assertEqual(watch.page_text(page), "Skills are reusable.")
+
+
+class SourceHostTest(unittest.TestCase):
+    def test_an_openai_help_article_is_a_source(self):
+        self.assertTrue(watch.is_source("https://help.openai.com/en/articles/1-a"))
+
+    def test_a_bare_host_or_an_unlisted_host_is_not(self):
+        self.assertFalse(watch.is_source("https://help.openai.com"))
+        self.assertFalse(watch.is_source("https://openai.com/enterprise-privacy"))
+
 
 class CitedSourcesTest(unittest.TestCase):
     def test_maps_each_source_to_the_sections_that_cite_it(self):
