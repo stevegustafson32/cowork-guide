@@ -185,8 +185,9 @@ SECTION_CHECKS = {
     ("claude-writing.html", "cheat-sheet"): revised("2026-12-03"),
     ("level-2.html", "computer-use-desktop-control"): revised("2026-12-09"),
     ("level-2.html", "dispatch-amp-mobile-control"): sourced(
-        "2026-12-03",
-        "Rewritten from Anthropic's Dispatch and surfaces help pages."),
+        "2026-12-12",
+        "Re-read against Anthropic's Dispatch retirement changelog entry and "
+        "its Dispatch, surfaces, computer use and memory help pages."),
     ("claude-everywhere.html", "one-way-mirror"): sourced(
         "2026-12-03",
         "Rewritten for the October 6 cloud change from Anthropic's Dispatch "
@@ -969,5 +970,19 @@ CHANGES = [
         "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
         ("workflows.html",),
         "2026-12-07",
+    ),
+    Change(
+        "2026-12-11",
+        "Dispatch is retired",
+        "Anthropic retired Dispatch for everyone on December 11. You can no "
+        "longer send Dispatch messages, and scheduled tasks created in Dispatch "
+        "no longer run on your computer. Where your organization allows it, "
+        "you can save your Dispatch memory and chats: open Settings > Desktop "
+        "app on the computer you used with Dispatch. The options stay at least "
+        "30 days after your notice appeared.",
+        "https://claude.com/changelog/dispatch-is-now-retired",
+        ("level-2.html",),
+        "2026-12-12",
+        (("level-2.html", "dispatch-amp-mobile-control"),),
     ),
 ]
