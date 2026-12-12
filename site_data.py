@@ -78,6 +78,7 @@ EXTRAS = [
     Page("people.html", "People I Learn From", "About"),
     Page("whats-changed.html", "What Changed", "Updates"),
     Page("using-chatgpt.html", "Using ChatGPT? Start Here", "ChatGPT"),
+    Page("claude-or-chatgpt.html", "Claude or ChatGPT? Pick by the Job", "Compare"),
 ]
 # Retired 2026-11-03: the four plugin pages (follow-up-tracker and the three
 # linkedin-*) moved to _Archive-Review/retired-plugin-pages-2026-11-03/. Their
@@ -238,7 +239,17 @@ SECTION_CHECKS = {
     # and the audit trail say what was opened.
     ("using-chatgpt.html", "dictionary"): sourced(
         "2026-12-12",
-        "OpenAI Help Center pages read 2026-12-12: Data controls (7730893), ChatGPT Work and Codex (20001275), Plugins (20001256), Skills (20001066), Projects (10169521), Memory (8590148), Scheduled tasks (10291617), ChatGPT for Excel and Google Sheets (20001063). Written from the pages, not from use of ChatGPT."),
+        "OpenAI pages read 2026-12-12. Help Center: Data controls (7730893), "
+        "ChatGPT Work and Codex (20001275), Using Codex with your ChatGPT plan "
+        "(11369540), Plugins (20001256), Skills (20001066), Projects (10169521), "
+        "Memory (8590148), Scheduled tasks (10291617), ChatGPT for Excel and "
+        "Google Sheets (20001063). Developer docs: Codex Cloud environments. "
+        "Written from the pages, not from use of Work."),
+    ("claude-or-chatgpt.html", "jobs"): sourced(
+        "2026-12-12",
+        "OpenAI pages as for using-chatgpt.html, read 2026-12-12. Anthropic: "
+        "code.claude.com/docs/en/routines and /desktop-scheduled-tasks, read "
+        "2026-12-09. Other Claude facts restate this site's guides."),
     ("claude-writing.html", "the-tells"): revised("2026-12-10"),
     ("workflows.html", "the-essential-three-scheduled-tasks-starter"): revised("2026-12-09"),
     ("beginner.html", "set-your-privacy"): sourced(
