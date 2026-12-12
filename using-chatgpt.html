@@ -202,6 +202,23 @@
     }
     .gpt-table td:first-child { font-weight: 600; }
 
+    .gpt-brief {
+      margin: 14px 0 18px;
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .gpt-brief strong:first-child {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
     .gpt-sources {
       font-size: 13px;
       color: var(--text-dim);
@@ -373,7 +390,7 @@
 
     <div class="gpt-box">
       <strong>How This Page Was Made</strong>
-      I work in Claude every day. My ChatGPT use is narrower: I run Codex as a second reviewer on code. So every ChatGPT fact below comes from an OpenAI page read on December 12, 2026, with a link beside it. Menus move. If a button is not where I say it is, trust OpenAI's page over mine.
+      I work in Claude every day. My ChatGPT use is narrower: I run Codex as a second reviewer on code. So the ChatGPT facts below come from OpenAI pages read on December 12, 2026, with a link beside each. The exceptions are Part 3, which reports three test tasks run that day, and a few notes from the same session in the dictionary and privacy parts. Menus move. If a button is not where I say it is, trust OpenAI's page over mine.
     </div>
 
     <!-- 1 -->
@@ -413,6 +430,10 @@
       <div class="gpt-label">Part 3</div>
       <h2>Work: Hand ChatGPT a Task</h2>
       <p>Work is OpenAI's agent for longer, multi-step jobs that end in a finished file. It is the twin of <a href="beginner.html#what-is-claude-cowork">handing Claude a task</a>.</p>
+      <div class="gpt-box">
+        <strong>This Part Was Run, Not Only Read</strong>
+        On December 12, 2026 I had Claude drive my browser and run three test tasks: a spreadsheet from a file and a research document in Work, then one scheduled task. Claude wrote the briefs. The tasks ran on the web, on a Plus account, on the default model and effort. Anything below that says "in the run" comes from those three tasks. Every other fact comes from an OpenAI page, linked at the end of this part.
+      </div>
       <h3>Where It Runs</h3>
       <div class="gpt-table-wrap">
       <table class="gpt-table">
@@ -431,20 +452,80 @@
         <li>Describe the outcome you want. Add the files, the constraints and how you will judge the result. The <a href="prompting.html">Prompting Guide</a> teaches that brief.</li>
         <li>Review the result, then ask for changes in the same chat.</li>
       </ol>
+      <p>In the run, the web showed a <strong>Chat</strong> and <strong>Work</strong> toggle at the top of a new chat. The row under the message box held Choose project, Files, Plugins and Open desktop app.</p>
+      <h3>Three Things to Know First</h3>
+      <ul>
+        <li><strong>Approvals.</strong> Work pauses for you to approve important actions. If you talk to Work on the web or your phone, you still approve on screen. Spoken approval is not supported.</li>
+        <li><strong>Usage.</strong> On plans with a shared allowance, Work draws from the same pool as Codex and ChatGPT for Excel. A long task can use far more than a short one. OpenAI's Codex plan page says a task can use your allowance even when it fails or the result is unusable.</li>
+        <li><strong>Agent mode is gone.</strong> If you used ChatGPT agent mode, OpenAI's page says to give those jobs to Work.</li>
+      </ul>
+      <h3>Three Test Tasks, Brief to File</h3>
+      <p>Here are the three tasks from the run, with the exact brief, the time each took and what came back.</p>
+      <p><strong>Task 1. A spreadsheet from a file.</strong> The file was an invented year of client billing, 73 rows. Two errors were planted in it: one row billed $0 for 21.5 hours of work, and one row appeared twice.</p>
+      <div class="gpt-brief">
+        <strong>The brief</strong>
+        The attached CSV is a sample year of client billing for a small bookkeeping firm. Build an Excel workbook with three sheets: the cleaned data, a summary by client and by service with totals that use formulas, and a monthly billed chart. Before you build anything, check the data for errors and list every problem you find. Tell me the total billed for the year and how many rows are unpaid, and say how you handled each problem.
+      </div>
+      <p>Work finished in 59 seconds. Here is what came back:</p>
+      <ul>
+        <li>Both planted errors, and no false ones.</li>
+        <li>A three-sheet workbook with a chart and working formulas, SUMIF and SUM.</li>
+        <li>A total billed of $150,768.50 and 12 unpaid rows. Both matched totals Claude computed separately from the same file. So did all nine client and service totals.</li>
+        <li>One judgment call, stated plainly. It removed the repeated row. It kept the $0 and flagged it for review, because the file could not say whether the fee was waived.</li>
+      </ul>
+      <p>The brief asked for the error list before the build. Keep that line in yours.</p>
+      <p><strong>Task 2. A research document.</strong></p>
+      <div class="gpt-brief">
+        <strong>The brief</strong>
+        Research how small professional-services firms (under 50 people) are using AI assistants for client reporting in 2026. Deliver a two-page Word document with: five findings, each with a source link and the source's date; a short list of what to try first; and a list of any claims you could not verify. Use only sources published in the last 12 months. Plain language, no hype.
+      </div>
+      <p>Work finished in 2 minutes 20 seconds. Here is what came back:</p>
+      <ul>
+        <li>A two-page Word document in the shape the brief asked for: five findings with dated source links, three things to try and a list of unverified claims.</li>
+        <li>Thin evidence. The five findings rested on two firms and three sources: a vendor press release, a webinar recap and a blog post.</li>
+        <li>A plain warning about that. Its summary said the evidence was limited to two firms, and that adoption rates and time savings were unverified.</li>
+      </ul>
+      <p>Claude did not open the three sources, so this page makes no claim the findings are true. The brief asked for a list of claims it could not verify, and that list is where the weakness showed. Ask for it every time.</p>
+      <p><strong>Task 3. A scheduled task.</strong> In the run, the path was <strong>More</strong> in the sidebar, then <strong>Scheduled</strong>, then <strong>Add</strong>. The form asked for instructions, how often to repeat, a day, a time and when to stop. Under Advanced it offered a time zone, a switch to start each run in a new chat, a model and an effort level. It had no name field. The first words of the instructions became the title.</p>
+      <div class="gpt-brief">
+        <strong>The instructions</strong>
+        Search for product changes that OpenAI and Anthropic announced in the past seven days that affect ChatGPT Work, Codex, Claude tasks or Claude Code. Report at most five, each with a link and the date. If nothing changed, say so in one line. Report only. Do not take any action in any connected app.
+      </div>
+      <ul>
+        <li>The schedule was weekly, Sunday at 9:00 AM, ending on a date one month out.</li>
+        <li>The task's three-dot menu held Run now, Share, Pause and Delete.</li>
+        <li>Run now returned a five-row table in about a minute. Each row had a date and a link to a company changelog. Claude did not check the five claims.</li>
+      </ul>
+      <p>Give a new task an end date. That rule is mine, not OpenAI's.</p>
+      <h3>What the Run Showed</h3>
+      <ul>
+        <li><strong>In the run, Work restated the job first.</strong> Tasks 1 and 2 each opened with one line saying what Work was about to do. Read that line. It is the cheapest place to catch a brief it misread.</li>
+        <li><strong>A side panel tracks the work.</strong> Outputs lists the files it made. Sources lists your uploads and any web search. A finished file opens in a preview beside the chat, with a download button.</li>
+        <li><strong>Two tasks ran at once.</strong> Tasks 1 and 2 ran side by side in two browser tabs.</li>
+        <li><strong>No approval prompt appeared.</strong> None of the three tasks used a connected app or a local folder, so the run did not test approvals.</li>
+        <li><strong>The model picker matched OpenAI's page.</strong> It showed GPT-6.3 Astra at Light effort, which is where OpenAI says a new Work chat on Plus can start. Both chats and the schedule form showed that setting, and Claude left it alone.</li>
+        <li><strong>The usage meter is a button beside your name.</strong> It shows a 5-hour limit and a weekly limit, each as a percent left. After the first two tasks, with the third already started, it read 93% and 99%. Claude did not read it before the run, so that is not a price per task.</li>
+        <li><strong>Two Work settings sit in Data controls.</strong> Work network access lets Work reach the internet during a task. Reset ChatGPT Work deletes the files and data in your Work environment.</li>
+      </ul>
+      <h3>What the Run Did Not Cover</h3>
+      <ul>
+        <li>The desktop app, and any file on a computer.</li>
+        <li>The phone.</li>
+        <li>A task that reads or writes in a connected app such as Gmail or Slack.</li>
+        <li>An event trigger.</li>
+        <li>A project as context.</li>
+        <li>A long task, and what one costs.</li>
+      </ul>
+      <p>For those six, this page has OpenAI's word and no test behind it.</p>
       <h3>While You Are Away</h3>
       <p>Work can run a task once, repeat it on a schedule, or start it when something happens. The caps on scheduled tasks are in <a href="#dictionary">the table below</a>.</p>
       <p>The third kind is an event trigger. OpenAI lists new Gmail messages, new Slack channel messages and GitHub pull request activity. It is for eligible Plus, Pro, Business, Enterprise, Edu and Healthcare users, not Free or Go. You create or edit a trigger on the web or in a supported phone app. The desktop app can show one and cannot change it. Enterprise, Edu and Healthcare workspaces need an admin to turn the setting on, and a Slack trigger needs @ChatGPT added to each channel it watches.</p>
+      <p>The schedule form in the run had no trigger option. OpenAI's page says to connect the app under Settings, then Plugins, then describe the event and the action in a Work chat and review the trigger before you rely on it.</p>
       <div class="gpt-box warn">
         <strong>My Rule for Triggers</strong>
         An email is text a stranger wrote. A task that starts on one should report to you, not act. <a href="workflows.html#reliability">When Automations Go Wrong</a> explains why. That rule is mine, not OpenAI's.
       </div>
-      <h3>Three Things to Know First</h3>
-      <ul>
-        <li><strong>Approvals.</strong> Work pauses for you to approve important actions. If you talk to Work on the web or your phone, you still approve on screen. Spoken approval is not supported.</li>
-        <li><strong>Usage.</strong> On plans with a shared allowance, Work draws from the same pool as Codex and ChatGPT for Excel. A long task can use far more than a short one, and a task that fails can still use it.</li>
-        <li><strong>Agent mode is gone.</strong> If you used ChatGPT agent mode, OpenAI's page says to give those jobs to Work.</li>
-      </ul>
-      <p class="gpt-sources">Sources: <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">ChatGPT Work and Codex</a>, <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">Using Codex with your ChatGPT plan</a> and <a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener">Scheduled tasks in ChatGPT</a>, read on December 12, 2026.</p>
+      <p class="gpt-sources">Sources: <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex" target="_blank" rel="noopener">ChatGPT Work and Codex</a>, <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener">Using Codex with your ChatGPT plan</a> and <a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener">Scheduled tasks in ChatGPT</a>, read on December 12, 2026. The run: December 12, 2026, on the web, on a Plus account.</p>
     </div>
 
     <div class="gpt-section" id="codex">
@@ -506,7 +587,7 @@
           <tr>
             <td data-label="On this site (Claude)"><a href="level-2.html#build-your-own-skills">Skills</a></td>
             <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener">Skills</a></td>
-            <td data-label="What to know">Same name. Find them under Plugins, on the Skills tab. Mind the plan gap: OpenAI's Skills page lists them for eligible Business, Enterprise, Healthcare and Edu users, and does not list Plus or Pro. Its spreadsheet add-in, which Plus and Pro can use, comes with built-in Skills.</td>
+            <td data-label="What to know">Same name. Find them under Plugins, on the Skills tab. Mind the plan gap: OpenAI's Skills page lists them for eligible Business, Enterprise, Healthcare and Edu users, and does not list Plus or Pro. The Plus account Claude checked on December 12, 2026 did show the Skills tab, with one skill installed, so look before you assume. Its spreadsheet add-in, which Plus and Pro can use, comes with built-in Skills.</td>
           </tr>
           <tr>
             <td data-label="On this site (Claude)"><a href="beginner.html#create-your-first-project">Projects</a></td>
@@ -521,7 +602,7 @@
           <tr>
             <td data-label="On this site (Claude)"><a href="level-2.html#scheduled-tasks-recurring-automation">Scheduled tasks</a></td>
             <td data-label="In ChatGPT"><a href="https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt" target="_blank" rel="noopener">Scheduled tasks</a></td>
-            <td data-label="What to know">On the web, open Scheduled in the sidebar and select New task. Active tasks are capped: 3 on Free and Go, 5 on Plus, 10 on Business and Edu, 15 on Pro and Enterprise.</td>
+            <td data-label="What to know">On the web, open Scheduled in the sidebar and add a task. In the run it sat under More, and the button read Add. Active tasks are capped: 3 on Free and Go, 5 on Plus, 10 on Business and Edu, 15 on Pro and Enterprise.</td>
           </tr>
           <tr>
             <td data-label="On this site (Claude)"><a href="beginner.html#set-your-privacy">Incognito chat</a></td>
@@ -626,7 +707,7 @@
         <li>Select <strong>Data controls</strong>.</li>
         <li>Turn off <strong>Improve the model for everyone</strong>.</li>
       </ol>
-      <p>While you are signed in, the setting follows your account across web and mobile.</p>
+      <p>While you are signed in, the setting follows your account across web and mobile. On December 12, 2026, the web showed this switch under Settings, then Data controls.</p>
       <h3>Six Details the Switch Does Not Settle</h3>
       <div class="gpt-table-wrap">
       <table class="gpt-table">
