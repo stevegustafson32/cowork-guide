@@ -261,6 +261,15 @@ SECTION_CHECKS = {
         "2026-12-09. Other Claude facts restate this site's guides."),
     ("claude-writing.html", "the-tells"): revised("2026-12-10"),
     ("workflows.html", "the-essential-three-scheduled-tasks-starter"): revised("2026-12-09"),
+    # Freshness run, 2026-12-20. One sentence changed from Anthropic's plugins
+    # help page ("available on all plans"); the rest of the section not re-read.
+    ("claude-plugins.html", "what-a-plugin-is"): revised("2026-12-20"),
+    # Audit, 2026-12-20. The section is a table of the author's substitutions
+    # and one instruction to Claude.
+    ("claude-writing.html", "swap-list"): sourced(
+        "2026-12-20",
+        "No checkable claims: the swaps are the author's own advice. Nothing "
+        "to open."),
     ("beginner.html", "set-your-privacy"): sourced(
         "2026-12-04",
         "Four Anthropic Privacy Center pages read in full: changing the "
@@ -785,8 +794,9 @@ CHANGES = [
         "Claude Dashboards becomes Claude Data",
         "Claude Dashboards is generally available under a new name, Claude Data. "
         "It adds data stories, certified queries, live sharing, design systems, "
-        "caching and tracked changes. Certified queries and live sharing are in "
-        "beta.",
+        "caching and tracked changes. Certified queries and live sharing "
+        "launched in beta and became generally available on Team and Enterprise "
+        "plans on December 17.",
         "https://claude.com/changelog/claude-data-generally-available",
         ("workflows.html", "claude-office.html", "claude-design.html", "level-2.html"),
         "2026-12-03",
@@ -890,7 +900,9 @@ CHANGES = [
         "Sonnet 4.6 chats start moving to Claude Sonnet 5.5 or your default model "
         "as you continue them. Some chats, tasks and scheduled tasks will not "
         "switch on their own, so pick Sonnet 5.5 in each one before December 8. "
-        "Claude Code and Team and Enterprise plans are not part of this change.",
+        "Anthropic later added that on Pro, Max and Ultra plans Sonnet 4.6 also "
+        "left the model list in Claude Code on December 17. Team and Enterprise "
+        "plans, including Claude Code, are not part of this change.",
         "https://claude.com/changelog/claude-sonnet-4-6-leaves-the-model-selector",
         (),
         "2026-12-04",
@@ -915,7 +927,9 @@ CHANGES = [
         "2.1.331 or later; for Team and Enterprise members it stays off until an "
         "Owner turns it on. The desktop app does not support skills from "
         "connectors. A server can change its skills at any time, and a skill can "
-        "direct Claude to run code, so use servers you trust.",
+        "direct Claude to run code, so use servers you trust. Out of beta since "
+        "December 18. On January 21, 2027 it turns on by default for eligible "
+        "Team and Enterprise members.",
         "https://claude.com/changelog/mcp-servers-now-deliver-skills",
         ("claude-plugins.html",),
     ),
@@ -937,6 +951,19 @@ CHANGES = [
         "in beta on Team and Enterprise plans.",
         "https://claude.com/changelog/claude-projects-beta-team-enterprise",
         ("beginner.html",),
+    ),
+    Change(
+        "2026-11-30",
+        "Ask Claude from inside an artifact",
+        "In beta, you can ask Claude to change an artifact from inside it: select "
+        "the Claude icon in the corner of an artifact you can edit and type what "
+        "you want changed. Each edit saves as a new version you can reverse with "
+        "Undo. It is rolling out to some Pro, Max and Ultra accounts on the web, "
+        "in Claude Desktop and in mobile browsers, and requests count toward your "
+        "plan's usage limits.",
+        "https://claude.com/changelog/ask-claude-inside-artifacts-beta",
+        (),
+        "2026-12-20",
     ),
     Change(
         "2026-12-01",
@@ -961,6 +988,19 @@ CHANGES = [
         "2026-12-04",
     ),
     Change(
+        "2026-12-04",
+        "Computer use in Claude Code on Team and Enterprise",
+        "In beta on Team and Enterprise plans, Claude Code can click and type in "
+        "desktop apps you approve, from the Code tab in Claude Desktop on Mac and "
+        "Windows or from the terminal on Mac. It is rolling out gradually and is "
+        "off by default; an Owner or Primary Owner turns it on in Organization "
+        "settings > Capabilities. If computer use is already on for your "
+        "organization, nothing else needs turning on.",
+        "https://claude.com/changelog/computer-use-in-claude-code-team-enterprise",
+        (),
+        "2026-12-20",
+    ),
+    Change(
         "2026-12-07",
         "Google Drive connector changes only files Claude created",
         "Anthropic's help page now says the Google Drive connector can share, "
@@ -970,6 +1010,33 @@ CHANGES = [
         "https://support.claude.com/en/articles/10166901-use-google-workspace-connectors",
         ("workflows.html",),
         "2026-12-07",
+    ),
+    Change(
+        "2026-12-07",
+        "The Plugins page reaches Enterprise",
+        "Enterprise members now find skills and connectors as plugins on one "
+        "Plugins page, which takes the place of Customize in the sidebar. It is "
+        "rolling out to Enterprise plans in the web and desktop apps and is on by "
+        "default.",
+        "https://claude.com/changelog/plugins-page-on-enterprise-plans",
+        ('claude-plugins.html',),
+        "2026-12-20",
+        (('claude-plugins.html', 'where-plugins-come-from'),),
+    ),
+    Change(
+        "2026-12-07",
+        "QuickBooks moves to a new plugin",
+        "The new Intuit QuickBooks plugin replaces the older QuickBooks "
+        "connector, which leaves Claude Marketplace on December 22, 2026 and "
+        "stops working in January 2027. The plugin categorizes transactions, "
+        "matches them with invoices and bills, and reconciles accounts with your "
+        "bank statements. Add it from Plugins and connect your Intuit account. It "
+        "is available in the US on every Claude plan, on web and desktop. Once "
+        "you have switched, move your automations and skills over and disconnect "
+        "the older connector.",
+        "https://claude.com/changelog/bringing-quickbooks-financial-platform-into-claude",
+        (),
+        "2026-12-20",
     ),
     Change(
         "2026-12-11",
@@ -984,5 +1051,231 @@ CHANGES = [
         ("level-2.html",),
         "2026-12-12",
         (("level-2.html", "dispatch-amp-mobile-control"),),
+    ),
+    Change(
+        "2026-12-11",
+        "Give Claude tasks in voice mode",
+        "In voice mode you can now give Claude a task, such as making a "
+        "presentation, writing a document or updating a spreadsheet, and keep "
+        "talking while it works. You open the finished work in the same chat. In "
+        "beta on Pro, Max, Ultra and Team plans in Claude for iOS and Android, "
+        "Claude Desktop, the web and CarPlay. Tasks count toward your usage "
+        "limits.",
+        "https://claude.com/changelog/request-work-in-voice-mode",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-14",
+        "Claude Design's standalone site has closed",
+        "Anthropic closed claude.ai/design on December 14, 2026, and going there "
+        "now opens Claude. Start a design in any chat, in Claude Code or from the "
+        "Artifacts page. Anthropic's help page says you can still move or "
+        "download projects from the old site before they are deleted, and names "
+        "no date. Chats and comments from the old site do not move over and can "
+        "no longer be read.",
+        "https://claude.com/changelog/claude-design-built-into-claude",
+        ('claude-design.html',),
+        "2026-12-20",
+        (('claude-design.html', 'what-claude-design-actually-is'),
+         ('claude-design.html', 'step-two-hand-off-to-claude-design'),
+         ('claude-design.html', 'brand-consistency-upload-once-use-forever'),
+         ('claude-design.html', 'resources-and-next-steps')),
+    ),
+    Change(
+        "2026-12-14",
+        "Artifacts becomes Your library",
+        "On Free, Pro, Max and Ultra plans, the sidebar's Artifacts row is now "
+        "Your library, which keeps chats and artifacts together on the web and in "
+        "Claude Desktop. Your existing chats and artifacts are all still there. "
+        "Team and Enterprise plans and the mobile apps keep the Artifacts row.",
+        "https://claude.com/changelog/your-library",
+        ('claude-design.html',),
+        "2026-12-20",
+        (('claude-design.html', 'step-two-hand-off-to-claude-design'),
+         ('claude-design.html', 'brand-consistency-upload-once-use-forever')),
+    ),
+    Change(
+        "2026-12-14",
+        "Move a chat into a project",
+        "In beta, you can move your own chats into your private projects: in a "
+        "chat's options menu, select Move to project, then choose a project. "
+        "Moving a chat cannot be undone. It is rolling out to Pro, Max and Ultra "
+        "users who have the new version of Projects.",
+        "https://claude.com/changelog/move-chats-into-projects",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-14",
+        "Ask Claude for a Home Screen widget",
+        "In the Claude app for iPhone, iPad and Android, you can ask Claude in a "
+        "chat to make a widget for your Home Screen. After you allow access, the "
+        "widget can use a connector or websites and ask Claude, even when the app "
+        "is closed. Asking Claude counts toward your usage limits. In beta on "
+        "Pro, Max and Ultra plans, on iOS 26.4 and later and Android 12 and "
+        "later.",
+        "https://claude.com/changelog/home-screen-widgets-from-claude",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-14",
+        "Claude Docs links open without an account",
+        "Most new Claude Docs you share with Anyone with the link now open for "
+        "people who have no Claude account. They can only view the doc. To share "
+        "one, open the doc, click Share and choose Anyone with the link. "
+        "Available on Free, Pro, Max and Ultra plans and on eligible Team and "
+        "Enterprise plans, where an Owner decides whether members can share this "
+        "way.",
+        "https://claude.com/changelog/claude-docs-links-open-without-an-account",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-15",
+        "Voice conversations in Claude Code",
+        "You can have a voice conversation with Claude in Claude Code on the web "
+        "and in the desktop app: select Talk to Claude in a session. Claude Code "
+        "does what you ask and reports back. It works in cloud and local "
+        "sessions, in beta on Pro, Max, Ultra and Team plans.",
+        "https://claude.com/changelog/voice-conversations-in-claude-code",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-16",
+        "Connect more than one Google account",
+        "In beta on Free, Pro and Max plans, you can connect more than one Gmail, "
+        "Google Calendar or Google Drive account, so one chat can search all your "
+        "inboxes or find a time across your calendars. Open Gmail, Google "
+        "Calendar or Google Drive in Customize and choose Add another account. It "
+        "works on claude.ai, the desktop app and the iOS and Android apps. "
+        "Anthropic's entry does not list Ultra.",
+        "https://claude.com/changelog/connect-multiple-google-accounts",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-16",
+        "Claude for Word lists its redlines in one place",
+        "You can ask Claude for Word to work through a counterparty's markup. In "
+        "tracked changes mode, each edit Claude makes comes back as a tracked "
+        "change, listed in one place so you accept or reject each one yourself. "
+        "Available in the Claude for Word add-in on Pro, Max, Team and Enterprise "
+        "plans.",
+        "https://claude.com/changelog/claude-for-word-redlining",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-17",
+        "Claude Motion is generally available",
+        "Claude Motion is out of beta on Team and Enterprise plans. On Enterprise "
+        "it turns on by default on January 6, 2027 for eligible organizations "
+        "that have not chosen a setting. Anthropic's help page now lists MP4 and "
+        "GIF export, and adds music, voiceover, your own video and screen "
+        "recording.",
+        "https://claude.com/changelog/claude-motion-is-now-generally-available",
+        ('claude-design.html', 'claude-office.html'),
+        "2026-12-20",
+        (('claude-design.html', 'what-claude-design-actually-is'),
+         ('claude-office.html', 'which-tool')),
+    ),
+    Change(
+        "2026-12-17",
+        "Claude Sheets is generally available",
+        "Claude Sheets is out of beta and rolling out on all plans, including "
+        "Free. Ask for a tracker, budget or model in any chat and you get a "
+        "spreadsheet with tabs and formulas that you and your team keep editing "
+        "with Claude. New: connected sheets that fill a tab from a connector and "
+        "refresh with a click, sliders for testing scenarios, charts on the grid, "
+        "walkthroughs of large sheets, pivot tables and filter views. On "
+        "Enterprise it turns on by default on January 6, 2027 for eligible "
+        "organizations that have not chosen a setting.",
+        "https://claude.com/changelog/claude-sheets-is-generally-available",
+        ('claude-office.html',),
+    ),
+    Change(
+        "2026-12-17",
+        "Claude Whiteboards is generally available",
+        "Claude Whiteboards is out of the beta it entered in November and is "
+        "rolling out to Free, Pro, Max, Ultra, Team and Enterprise plans. Your "
+        "team brainstorms with Claude on one shared board, and Claude can map out "
+        "a plan, group notes by theme, or turn the board into a doc or deck. On "
+        "the Free plan, boards cannot be shared by link or invite. It is on by "
+        "default on Team plans; on Enterprise it turns on by default on January "
+        "6, 2027 for eligible organizations that have not chosen a setting.",
+        "https://claude.com/changelog/claude-whiteboards-is-now-generally-available",
+        ('claude-office.html',),
+    ),
+    Change(
+        "2026-12-17",
+        "Dictate into any app with quick write",
+        "In Claude Desktop for macOS, Windows and Linux (X11), quick write lets "
+        "you dictate into other apps: hold Right Command on macOS, or Right Ctrl "
+        "on Windows and Linux, and what you say is typed where your cursor is. It "
+        "cleans up what you say unless you turn off Clean up dictation. Turn it "
+        "on in Settings > Desktop app, under Quick write, with Dictate anywhere. "
+        "Rolling out in beta on Free, Pro, Max and Ultra plans.",
+        "https://claude.com/changelog/dictate-with-quick-write",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-17",
+        "Live translation on your phone",
+        "In beta, you and someone who speaks another language can share one phone "
+        "while Claude translates out loud for both of you. On iPhone and Android, "
+        "for Pro, Max and Ultra plans, in all 50 voice mode languages. Update the "
+        "app, start a chat and ask Claude to help you talk with someone who "
+        "speaks that language. Anthropic says to double-check anything important, "
+        "since it can make mistakes.",
+        "https://claude.com/changelog/claude-translates-face-to-face-conversations",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-18",
+        "Send and save files through connectors",
+        "You can ask Claude to send a file to a connected app, or save a file the "
+        "app offers, such as putting a deck Claude made into your cloud storage. "
+        "It works with directory connectors whose developers have added file "
+        "support, and Claude asks before it sends the first file to each app. "
+        "Generally available on the web, Claude Desktop, iOS and Android. On for "
+        "Pro, Max and Ultra plans; on the Free plan it works in chats only and is "
+        "still rolling out; on Team and Enterprise it stays off until an owner "
+        "turns it on.",
+        "https://claude.com/changelog/files-now-work-with-connectors",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-18",
+        "Saved logins for the cloud browser",
+        "During a browser task you can select Save for next time when you sign in "
+        "to a site, and on later visits Claude's cloud browser can sign in for "
+        "you. The browser enters your password, and password fields are hidden "
+        "from Claude. By default a saved password is locked with your passkey and "
+        "you approve each sign-in. If you set a login to Always allow, Claude can "
+        "sign in without asking in most cases, and for those logins Anthropic "
+        "holds the encryption key and can open the password. Many banks and "
+        "single sign-on providers cannot be saved. In beta, rolling out on Pro, "
+        "Max and Ultra plans in the US.",
+        "https://claude.com/changelog/saved-logins-for-browser-tasks",
+        (),
+        "2026-12-20",
+    ),
+    Change(
+        "2026-12-18",
+        "Auto mode needs an updated app by February 16, 2027",
+        "From February 16, 2027, auto mode will require server-side safety "
+        "checks, and client-side checks will stop working. To keep using auto "
+        "mode, update to Claude Desktop 19.9903.1 or later and Claude Code "
+        "2.1.345 or later before then. Anthropic says that otherwise you may lose "
+        "access to auto mode.",
+        "https://claude.com/changelog/auto-mode-changes-february-16",
+        (),
+        "2026-12-20",
     ),
 ]
